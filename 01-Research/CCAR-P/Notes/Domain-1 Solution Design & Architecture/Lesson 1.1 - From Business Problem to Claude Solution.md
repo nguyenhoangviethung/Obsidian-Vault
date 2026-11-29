@@ -39,12 +39,12 @@ tags:
 
 ### Task Ownership Matrix — Ma trận 4 Chủ sở hữu (Bước 3)
 
-| Owner | Best Suited For (Nên giao) | Never Use For (Tuyệt đối KHÔNG giao) |
-| :--- | :--- | :--- |
-| **Claude** | Unstructured text, summarization, nuanced classification, drafting, synthesis *(Văn bản phi cấu trúc, tóm tắt, phân loại sắc thái, soạn thảo, tổng hợp)* | Exact math, auth/RBAC, strict PII redaction, deterministic state rules *(Tính toán chính xác, phân quyền, xóa PII tuyệt đối)* |
-| **Deterministic Code** | JSON/schema validation, math/dates, routing rules, retries, rate limiting, PII masking, audit logging, guardrails *(Kiểm tra schema, toán học, logic ngày tháng, retry, che PII, ghi log)* | Messy natural language, open-ended ambiguity *(Ngôn ngữ tự nhiên lộn xộn, mơ hồ)* |
-| **Specialized System** | SQL DB, search engines, ERP/CRM APIs, fraud/OCR/tabular ML *(Tra cứu DB gốc, hệ thống nghiệp vụ, model ML chuyên dụng)* | General conversational reasoning *(Lập luận hội thoại tổng quát)* |
-| **Person (HITL)** | High-stakes irreversible actions: payouts, legal/medical sign-off, exceptions *(Hành động rủi ro cao không đảo ngược được: duyệt tiền lớn, pháp lý/y tế)* | High-volume repetitive triage *(Phân loại lặp đi lặp lại số lượng lớn)* |
+| Owner                  | Best Suited For (Nên giao)                                                                                                                                                                 | Never Use For (Tuyệt đối KHÔNG giao)                                                                                          |
+| :--------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| **Claude**             | Unstructured text, summarization, nuanced classification, drafting, synthesis *(Văn bản phi cấu trúc, tóm tắt, phân loại sắc thái, soạn thảo, tổng hợp)*                                   | Exact math, auth/RBAC, strict PII redaction, deterministic state rules *(Tính toán chính xác, phân quyền, xóa PII tuyệt đối)* |
+| **Deterministic Code** | JSON/schema validation, math/dates, routing rules, retries, rate limiting, PII masking, audit logging, guardrails *(Kiểm tra schema, toán học, logic ngày tháng, retry, che PII, ghi log)* | Messy natural language, open-ended ambiguity *(Ngôn ngữ tự nhiên lộn xộn, mơ hồ)*                                             |
+| **Specialized System** | SQL DB, search engines, ERP/CRM APIs, fraud/OCR/tabular ML *(Tra cứu DB gốc, hệ thống nghiệp vụ, model ML chuyên dụng)*                                                                    | General conversational reasoning *(Lập luận hội thoại tổng quát)*                                                             |
+| **Person (HITL)**      | High-stakes irreversible actions: payouts, legal/medical sign-off, exceptions *(Hành động rủi ro cao không đảo ngược được: duyệt tiền lớn, pháp lý/y tế)*                                  | High-volume repetitive triage *(Phân loại lặp đi lặp lại số lượng lớn)*                                                       |
 
 ---
 
