@@ -83,14 +83,36 @@ tags:
 > **VI:** Sếp đòi làm *"AI agent"*, nhưng sau khi phân tích, **chỉ 2/6 việc cần Claude**, còn cả hệ thống thực ra là **Workflow cố định + HITL** chứ **KHÔNG** phải Autonomous Agent!
 
 ### Step 4 — Build Path (`HOW`: Hard Constraints First)
-- *0% math error* $\rightarrow$ loại phương án để Claude tự tính tiền trong prompt.
-- *>$200 cần duyệt* $\rightarrow$ thêm cổng **HITL** bằng code trước khi gọi API thanh toán.
-- *P95 < 5 giây* $\rightarrow$ loại multi-agent cồng kềnh, dùng phân loại nhẹ + 1 bước soạn thảo có **Prompt Caching** trên tài liệu chính sách.
+
+**Nguyên tắc "Phễu loại trừ 2 vòng" (*2-Round Elimination Funnel*):**
+- **Build Path** là tổ hợp quyết định kỹ thuật để xây hệ thống: *Hạ tầng* (Direct API vs. Bedrock/Vertex), *Kiến trúc* (Prompt đơn vs. Workflow vs. RAG vs. Agent), *Chế độ gọi* (Sync+Streaming vs. Batch), và *Lớp kiểm soát* (Prompt vs. Code Guardrails/HITL).
+- **Vòng 1 — Lọc bằng Hard Constraints trước:** Lấy từng ràng buộc cứng từ Step 1 làm bộ lọc. Phương án nào vi phạm **dù chỉ 1 điều kiện** $\rightarrow$ **loại ngay**, bất kể rẻ hơn hay "xịn" hơn.
+- **Vòng 2 — Tối ưu Soft Preferences sau:** Trong các phương án *sống sót*, mới cân nhắc chi phí, độ dễ bảo trì $\rightarrow$ chọn phương án **đơn giản nhất đạt yêu cầu**.
+
+| Hard Constraint *(từ Step 1)* | Phương án bị LOẠI *(và lý do chết)* | Build Path SỐNG SÓT *(được chọn)* |
+| :--- | :--- | :--- |
+| **`0% math error`** *(tính tiền sai 0%)* | ~~Để Claude tự cộng trừ giá/thuế trong prompt~~ *(LLM mang tính xác suất, luôn có rủi ro tính sai)* | Chuyển toàn bộ logic hạn 30 ngày & tính tiền sang **Deterministic Code** (có unit test 100%). |
+| **`> $200` cần quản lý duyệt** | ~~Autonomous Agent tự gọi Payment API~~; ~~chỉ dặn trong System Prompt~~ *(có thể bị model bỏ qua hoặc prompt injection)* | Đặt **cổng HITL cứng bằng Code** chặn trước Payment API (`if amount > 200: require manager_approval`). |
+| **`P95 latency < 5s`** *(SLA tốc độ)* | ~~Multi-agent loop nhiều vòng~~ *(trễ cộng dồn 10–20s)*; ~~Batch API~~ *(bất đồng bộ, không real-time)* | Luồng cố định gọn nhẹ: 1 bước phân loại nhẹ + 1 bước soạn thảo bật **Prompt Caching** trên tài liệu chính sách. |
+| **`PII protection + Audit log`** | ~~Gửi raw PII ra ngoài không kiểm soát~~; ~~không lưu vết phê duyệt~~ | **Code Gateway** che/mask PII trước khi gọi API + ghi **Immutable Audit Log** cho mọi lần tính tiền & duyệt HITL. |
+
+> **Chốt Build Path cuối cùng:** *Fixed Deterministic Workflow + Code Guardrails/HITL/PII Gateway + 2 lời gọi Claude gọn nhẹ có Prompt Caching* (không phải Autonomous Agent).
 
 ### Step 5 — Falsifiable Success Criteria (`PROOF`)
-1. Reduce AHT on in-scope tickets from **14 min (baseline)** to **$\le$ 5 min** over a 30-day pilot.
-2. Reduce policy-error rate from **8% (baseline)** to **$\le$ 2%**, with **0%** payout math discrepancies.
-3. Achieve **$\ge$ 95%** recall routing out-of-scope fraud/chargeback tickets to humans.
+
+**Thế nào là "Falsifiable" *(Có thể chứng minh là trượt)*?**
+- Tiêu chí phải sắc bén đến mức sau khi chạy thử (*pilot*), nhìn số liệu chốt được ngay **ĐẠT (Go)** hay **TRƯỢT (No-Go)** — không thể diễn giải mơ hồ (như *"trải nghiệm tốt hơn"*, *"khách hàng hài lòng"*).
+- **Công thức 4 thành phần bắt buộc:** `Metric (Chỉ số)` + `Baseline (Mốc gốc Step 1)` + `Threshold (Ngưỡng Đạt/Trượt)` + `Scope & Timeframe (Phạm vi & Thời gian đo)`.
+- **Tư duy đối trọng (*Counter-Metrics*):** Không bao giờ chỉ đo 1 chỉ số tốc độ (dễ bị "lách luật" trả lời siêu nhanh nhưng sai chính sách); phải khóa chéo bằng **3 nhóm tiêu chí**:
+
+| # | Tiêu chí cụ thể *(Worked Example)* | Vai trò (*Metric Type*) | Ý nghĩa & Điểm bẫy thi CCAR-P |
+| :-: | :--- | :--- | :--- |
+| **1** | Reduce AHT on **in-scope tickets** from **14 min (baseline)** to **$\le$ 5 min** over a **30-day pilot**. | **Primary Business Metric** *(Giá trị kinh doanh)* | Chứng minh giải quyết đúng bài toán quá tải; chỉ đo trên *in-scope* (vì ca ngoài phạm vi đẩy cho người). |
+| **2** | Reduce policy-error rate from **8% (baseline)** to **$\le$ 2%**, with **0%** payout math discrepancies. | **Quality & Safety Guardrail** *(Khóa chất lượng & an toàn)* | Ngăn hệ thống chạy nhanh bằng cách trả lời sai chính sách; xác minh lại Hard Constraint `0% math error` từ Step 1. |
+| **3** | Achieve **$\ge$ 95% recall** routing out-of-scope fraud/chargeback tickets to humans. | **Scope / Escalation Guardrail** *(Khóa ranh giới phạm vi)* | **Tại sao dùng *Recall* thay vì *Precision*?** Với gian lận, **bỏ sót (False Negative)** làm mất tiền thật nghiêm trọng hơn báo nhầm sang người (False Positive) $\rightarrow$ ưu tiên Recall cao để không lọt ca rủi ro. |
+
+> [!tip] Exam Rule — Kiểm tra nhanh Step 5 trong đề thi
+> Loại ngay các đáp án: **(1)** Mơ hồ không có số (*"better UX"*), **(2)** Thiếu Baseline so sánh, **(3)** Chỉ đo lựa chọn công nghệ thay vì kết quả nghiệp vụ (*"use flagship model / multi-agent"*), hoặc **(4)** Chỉ có chỉ số tốc độ mà thiếu guardrail chất lượng/an toàn.
 
 ---
 
