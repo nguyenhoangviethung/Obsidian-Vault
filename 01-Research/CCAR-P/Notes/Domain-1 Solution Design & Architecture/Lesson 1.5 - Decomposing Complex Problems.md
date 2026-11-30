@@ -37,12 +37,12 @@ Khi nhồi 5–6 nhiệm vụ vào cùng 1 prompt khổng lồ (*đọc hồ sơ
 ## 2. The 4 Rules of Clean Decomposition — 4 Nguyên tắc Phân rã Chuẩn
 
 ```mermaid
-flowchart LR
-    IN["Raw Input<br/>(Unstructured Claim)"] --> S1["Stage 1: Extract<br/>(Claude - Fast Tier)<br/>Output: ClaimJSON"]
-    S1 --> V1{"Code Gate:<br/>Schema Valid?"}
-    V1 --> S2["Stage 2: Policy & Math<br/>(Deterministic Code + DB)<br/>Output: DecisionJSON"]
-    S2 --> S3["Stage 3: Draft Letter<br/>(Claude - Writing Tier)<br/>Output: CustomerEmail"]
-    S3 --> V2{"Code Gate:<br/>Numbers Match DecisionJSON?"}
+flowchart TD
+    IN["Raw Input (Unstructured Claim)"] --> S1["Stage 1: Extract (Claude - Fast Tier)<br/>Output: ClaimJSON"]
+    S1 --> V1{"Code Gate: Schema Valid?"}
+    V1 --> S2["Stage 2: Policy & Math (Deterministic Code + DB)<br/>Output: DecisionJSON"]
+    S2 --> S3["Stage 3: Draft Letter (Claude - Writing Tier)<br/>Output: CustomerEmail"]
+    S3 --> V2{"Code Gate: Numbers Match DecisionJSON?"}
     V2 --> OUT["Verified Output"]
 ```
 

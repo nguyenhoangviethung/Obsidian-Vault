@@ -29,13 +29,13 @@ tags:
 **VI:** Trong đề thi CCAR-P, một cái prompt **không bao giờ** là kiến trúc. Hệ thống production phải bọc Claude trong **4 lớp kiểm soát bằng code**:
 
 ```mermaid
-flowchart LR
-    U["User / Trigger"] --> PRE["1. Pre-Processing Layer<br/>Auth/RBAC · Input Validation<br/>PII Redaction · Cache Lookup"]
-    PRE --> ORCH["2. Orchestration & Execution<br/>Sync/Stream OR Queue/Batch<br/>Rate-Limit Backoff · Routing"]
-    ORCH --> LLM["3. Claude Inference<br/>Prompt Caching · Structured Output<br/>Context Budget · Tool Calls"]
-    LLM --> POST["4. Post-Processing Layer<br/>Schema Validation · Fact/Math Check<br/>Safety Classifier · Audit Log"]
-    POST --> OUT["Response / Action<br/>(or Human Fallback)"]
-    ORCH -. "On 429/529 or Low Confidence" .-> FB["Graceful Degradation /<br/>Human Escalation"]
+flowchart TD
+    U["User / Trigger"] --> PRE["1. Pre-Processing Layer<br/>Auth/RBAC · Input Validation · PII Redaction · Cache Lookup"]
+    PRE --> ORCH["2. Orchestration & Execution<br/>Sync/Stream OR Queue/Batch · Rate-Limit Backoff · Routing"]
+    ORCH --> LLM["3. Claude Inference<br/>Prompt Caching · Structured Output · Context Budget · Tool Calls"]
+    LLM --> POST["4. Post-Processing Layer<br/>Schema Validation · Fact/Math Check · Safety Classifier · Audit Log"]
+    POST --> OUT["Response / Action (or Human Fallback)"]
+    ORCH -. "On 429/529 or Low Confidence" .-> FB["Graceful Degradation / Human Escalation"]
 ```
 
 ---

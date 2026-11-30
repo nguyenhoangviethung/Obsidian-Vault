@@ -66,10 +66,10 @@ Một hệ thống Claude "xịn" về công nghệ nhưng tốn kém hơn giá 
 ## 4. Phased Rollout & De-Risking — Triển khai Từng bước (Cấm Big-Bang!)
 
 ```mermaid
-flowchart LR
-    P1["Phase 1: Offline Eval<br/>Golden dataset +<br/>Representative sample"] --> P2["Phase 2: Shadow Mode<br/>Run on live traffic silently;<br/>compare vs. human baseline"]
-    P2 --> P3["Phase 3: Copilot / HITL Pilot<br/>Narrow scope + small cohort;<br/>human approves outputs"]
-    P3 --> P4["Phase 4: Scaled Production<br/>Expand scope only after<br/>Step 5 SMART gates pass"]
+flowchart TD
+    P1["Phase 1: Offline Eval<br/>Golden dataset + Representative sample"] --> P2["Phase 2: Shadow Mode<br/>Run on live traffic silently; compare vs. human baseline"]
+    P2 --> P3["Phase 3: Copilot / HITL Pilot<br/>Narrow scope + small cohort; human approves outputs"]
+    P3 --> P4["Phase 4: Scaled Production<br/>Expand scope only after Step 5 SMART gates pass"]
 ```
 
 - **Phase 1 — Offline Validation:** Chứng minh độ chính xác, độ trễ và chi phí đơn vị trên tập golden dataset trước khi chạm dữ liệu thật.

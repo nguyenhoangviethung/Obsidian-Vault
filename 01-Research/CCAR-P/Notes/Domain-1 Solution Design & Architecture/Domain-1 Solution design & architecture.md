@@ -55,10 +55,10 @@ Internalize these **5 mental models** before memorizing any individual pattern (
 | **1.6** | [[Lesson 1.6 - Tying Solutions to Business Value]] | Dịch chỉ số kỹ thuật sang Business KPI, tính đủ **TCO (5 khoản)**, Build vs. Buy vs. Không dùng LLM, lộ trình rollout an toàn (`Offline Eval → Shadow Mode → Pilot HITL → Scale`) |
 
 ```mermaid
-flowchart LR
-    A["Vague Ask<br/>('Build an AI agent')"] --> B["1. PROBLEM (WHY)<br/>Now · Target · Limits · Scope"]
-    B --> C["2. TASKS (WHAT)<br/>Split into units<br/>(one test each)"]
-    C --> D["3. OWNERS (WHAT)<br/>Claude · Code ·<br/>Specialized System · Person"]
+flowchart TD
+    A["Vague Ask ('Build an AI agent')"] --> B["1. PROBLEM (WHY)<br/>Now · Target · Limits · Scope"]
+    B --> C["2. TASKS (WHAT)<br/>Split into units (one test each)"]
+    C --> D["3. OWNERS (WHAT)<br/>Claude · Code · Specialized System · Person"]
     D --> E["4. BUILD PATH (HOW)<br/>Apply hard constraints first"]
     E --> F["5. SUCCESS (PROOF)<br/>Falsifiable SMART metrics"]
     F -. "Metrics tie back to Step 1 baseline" .-> B
