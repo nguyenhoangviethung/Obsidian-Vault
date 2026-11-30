@@ -44,12 +44,12 @@ flowchart LR
 
 ### A. Execution Mode Selection — Chọn Chế độ Thực thi
 
-| Execution Mode | Best Used When (Khi nào dùng) | Trade-Offs (Đánh đổi) | Exam Keywords (Từ khóa đề thi) |
-| :--- | :--- | :--- | :--- |
-| **Synchronous (Non-Streaming)** *(Đồng bộ)* | Gọi giữa các backend service cần trọn vẹn JSON rồi mới chạy bước tiếp | Đơn giản; phía gọi phải đợi sinh xong toàn bộ | *"API microservice"*, *"strict JSON downstream"*, *"fast classification"* |
-| **Synchronous + Streaming** *(Đồng bộ + Stream chữ)* | Chat/soạn thảo trực tiếp trên UI có SLA tốc độ chặt | Giảm mạnh **TTFT** (*thời gian thấy chữ đầu*); khó chạy hậu kiểm toàn văn bản trước khi hiển thị | *"Interactive UI"*, *"user waiting live"*, *"perceived latency / TTFT"* |
-| **Asynchronous Queue** *(Hàng đợi bất đồng bộ)* | Lưu lượng tăng đột biến (*burst*), tác vụ dài, trả kết quả sau qua email/webhook | Làm mượt đỉnh tải, né lỗi `HTTP 429`; thêm hạ tầng queue/state | *"Traffic spikes"*, *"rate limit 429"*, *"background job"*, *"webhook"* |
-| **Message Batch API** *(Xử lý lô bất đồng bộ)* | Tập dữ liệu offline khổng lồ (hàng chục nghìn file), nhạy cảm chi phí, không cần real-time | Chi phí thấp hơn nhiều & throughput cao (SLA tối đa 24h); **KHÔNG** dùng cho user đang chờ trực tiếp | *"50,000 documents"*, *"overnight"*, *"non-real-time"*, *"cost optimization"* |
+| Execution Mode                                       | Best Used When (Khi nào dùng)                                                              | Trade-Offs (Đánh đổi)                                                                                | Exam Keywords (Từ khóa đề thi)                                                |
+| :--------------------------------------------------- | :----------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| **Synchronous (Non-Streaming)** *(Đồng bộ)*          | Gọi giữa các backend service cần trọn vẹn JSON rồi mới chạy bước tiếp                      | Đơn giản; phía gọi phải đợi sinh xong toàn bộ                                                        | *"API microservice"*, *"strict JSON downstream"*, *"fast classification"*     |
+| **Synchronous + Streaming** *(Đồng bộ + Stream chữ)* | Chat/soạn thảo trực tiếp trên UI có SLA tốc độ chặt                                        | Giảm mạnh **TTFT** (*thời gian thấy chữ đầu*); khó chạy hậu kiểm toàn văn bản trước khi hiển thị     | *"Interactive UI"*, *"user waiting live"*, *"perceived latency / TTFT"*       |
+| **Asynchronous Queue** *(Hàng đợi bất đồng bộ)*      | Lưu lượng tăng đột biến (*burst*), tác vụ dài, trả kết quả sau qua email/webhook           | Làm mượt đỉnh tải, né lỗi `HTTP 429`; thêm hạ tầng queue/state                                       | *"Traffic spikes"*, *"rate limit 429"*, *"background job"*, *"webhook"*       |
+| **Message Batch API** *(Xử lý lô bất đồng bộ)*       | Tập dữ liệu offline khổng lồ (hàng chục nghìn file), nhạy cảm chi phí, không cần real-time | Chi phí thấp hơn nhiều & throughput cao (SLA tối đa 24h); **KHÔNG** dùng cho user đang chờ trực tiếp | *"50,000 documents"*, *"overnight"*, *"non-real-time"*, *"cost optimization"* |
 
 > [!warning] Golden Rule for Batch API — Luật vàng cho Batch API
 > **EN:** Always **refine and validate prompts/schemas on a small representative sample interactively first**, then submit the full workload to the **Batch API**.
