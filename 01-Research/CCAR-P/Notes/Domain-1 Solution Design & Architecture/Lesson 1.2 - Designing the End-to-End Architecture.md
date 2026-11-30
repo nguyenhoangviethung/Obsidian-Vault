@@ -93,13 +93,13 @@ flowchart LR
 
 ## 4. Exam Keywords & Traps — Bẫy đề thi Bài 1.2
 
-| Exam Trap (Bẫy) | Why It Fails (Tại sao sai) | Correct Architecture (Cách làm đúng) |
-| :--- | :--- | :--- |
-| **Tight retry loop (every 50ms)** khi gặp `429` | Gây **Thundering Herd**, làm lỗi 429 nặng hơn | **Exponential backoff with jitter** + async queue + response cache |
-| **Batch API cho chatbot trực tiếp** | Batch API chạy bất đồng bộ (nhiều phút/giờ), vỡ SLA real-time | Dùng **Synchronous + Streaming** + Prompt Caching |
-| **Đổi sang LLM local chưa kiểm duyệt lúc cao điểm** | Hành vi/chất lượng và an toàn không đồng nhất | Dùng **Queue, Caching và Graceful Degradation** |
-| **Stream thẳng chữ lên màn hình dù có luật compliance nghiêm ngặt** | Nội dung sai/nguy hiểm đã hiện trước mắt user trước khi hậu kiểm chạy xong | **Buffer (chờ sinh xong) + hậu kiểm bằng code** rồi mới hiển thị |
-| **Kiểm tra phân quyền user trong System Prompt** | Phi tất định, dễ bị prompt injection rò rỉ dữ liệu người khác | Lọc dữ liệu theo **RBAC ở lớp DB/Retrieval** trước khi lắp vào prompt |
+| Exam Trap (Bẫy)                                                     | Why It Fails (Tại sao sai)                                                 | Correct Architecture (Cách làm đúng)                                  |
+| :------------------------------------------------------------------ | :------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
+| **Tight retry loop (every 50ms)** khi gặp `429`                     | Gây **Thundering Herd**, làm lỗi 429 nặng hơn                              | **Exponential backoff with jitter** + async queue + response cache    |
+| **Batch API cho chatbot trực tiếp**                                 | Batch API chạy bất đồng bộ (nhiều phút/giờ), vỡ SLA real-time              | Dùng **Synchronous + Streaming** + Prompt Caching                     |
+| **Đổi sang LLM local chưa kiểm duyệt lúc cao điểm**                 | Hành vi/chất lượng và an toàn không đồng nhất                              | Dùng **Queue, Caching và Graceful Degradation**                       |
+| **Stream thẳng chữ lên màn hình dù có luật compliance nghiêm ngặt** | Nội dung sai/nguy hiểm đã hiện trước mắt user trước khi hậu kiểm chạy xong | **Buffer (chờ sinh xong) + hậu kiểm bằng code** rồi mới hiển thị      |
+| **Kiểm tra phân quyền user trong System Prompt**                    | Phi tất định, dễ bị prompt injection rò rỉ dữ liệu người khác              | Lọc dữ liệu theo **RBAC ở lớp DB/Retrieval** trước khi lắp vào prompt |
 
 ---
 
