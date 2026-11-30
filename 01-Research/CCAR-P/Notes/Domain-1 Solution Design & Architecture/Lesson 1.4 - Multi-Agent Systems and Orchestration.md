@@ -58,11 +58,11 @@ flowchart TD
     end
 ```
 
-| Topology (EN) | Mechanism (Cơ chế) | Best For (Phù hợp nhất) | Watch Out For (Coi chừng) |
-| :--- | :--- | :--- | :--- |
-| **Coordinator–Subagent (Hierarchical)** *(Điều phối – Subagent)* | Agent trưởng lập kế hoạch, giao việc có giới hạn cho subagent chuyên biệt; subagent trả về kết quả cô đọng | Nghiên cứu sâu, điều tra code phức tạp, cô lập log tool ồn ào | Coordinator quên truyền ràng buộc quan trọng; subagent làm trùng việc |
-| **Parallel Fan-Out / Fan-In** *(Phát tán song song – Gom kết quả)* | Giao các nhánh độc lập chạy đồng thời rồi đưa cho 1 bộ tổng hợp (*Synthesizer*) | Thẩm định đa nguồn (M&A), audit codebase lớn, giảm độ trễ | Kết quả mâu thuẫn giữa các nhánh; chi phí token nhân theo `N` worker |
-| **Explicit Handoff / Router** *(Chuyển giao quyền điều khiển)* | Chuyển luồng hội thoại từ agent này sang agent chuyên môn khác theo trạng thái/ý định | CSKH nhiều bộ phận (Phân loại $\rightarrow$ Chuyên viên Hóa đơn vs. Kỹ thuật) | Vòng lặp ping-pong (A đẩy sang B, B đẩy lại A); rớt thông tin user khi chuyển giao |
+| Topology (EN)                                                      | Mechanism (Cơ chế)                                                                                         | Best For (Phù hợp nhất)                                                       | Watch Out For (Coi chừng)                                                          |
+| :----------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
+| **Coordinator–Subagent (Hierarchical)** *(Điều phối – Subagent)*   | Agent trưởng lập kế hoạch, giao việc có giới hạn cho subagent chuyên biệt; subagent trả về kết quả cô đọng | Nghiên cứu sâu, điều tra code phức tạp, cô lập log tool ồn ào                 | Coordinator quên truyền ràng buộc quan trọng; subagent làm trùng việc              |
+| **Parallel Fan-Out / Fan-In** *(Phát tán song song – Gom kết quả)* | Giao các nhánh độc lập chạy đồng thời rồi đưa cho 1 bộ tổng hợp (*Synthesizer*)                            | Thẩm định đa nguồn (M&A), audit codebase lớn, giảm độ trễ                     | Kết quả mâu thuẫn giữa các nhánh; chi phí token nhân theo `N` worker               |
+| **Explicit Handoff / Router** *(Chuyển giao quyền điều khiển)*     | Chuyển luồng hội thoại từ agent này sang agent chuyên môn khác theo trạng thái/ý định                      | CSKH nhiều bộ phận (Phân loại $\rightarrow$ Chuyên viên Hóa đơn vs. Kỹ thuật) | Vòng lặp ping-pong (A đẩy sang B, B đẩy lại A); rớt thông tin user khi chuyển giao |
 
 ---
 
@@ -77,12 +77,12 @@ flowchart TD
 
 ## 4. The 4 Classic Multi-Agent Failure Modes — 4 Lỗi Kinh điển Rất Hay Ra Thi
 
-| Failure Mode (EN) | What Goes Wrong (Hậu quả) | Architectural Fix (Cách khắc phục chuẩn) |
-| :--- | :--- | :--- |
-| **1. Compounded Latency & Token Cost** *(Đội độ trễ & tiền token)* | Mỗi chặng chuyển tiếp lại gửi lại system prompt + lịch sử; chuỗi 5 agent tốn gấp 5–15 lần token và vỡ SLA | Gộp bớt agent thừa; dùng model nhỏ/nhanh cho worker; chạy song song nhánh độc lập; bật Prompt Caching |
-| **2. Context Drift ("Telephone Game")** *(Trôi ngữ cảnh / Tam sao thất bản)* | Ràng buộc cứng của user (VD: *"chỉ khách hàng EU"*, *"ngân sách < $50k"*) bị rớt mất khi Agent A tóm tắt cho Agent B | Đóng gói **ràng buộc toàn cục bất biến** thành structured envelope truyền thẳng tới mọi subagent |
-| **3. Infinite Ping-Pong / Retry Loops** *(Vòng lặp vô hạn)* | Agent A liên tục bác bỏ bài của B hoặc hai agent đẩy qua đẩy lại mãi không dừng | Chặn bằng **`max_turns` toàn cục**, trần số bước từng agent, trần token và **chuyển về người (HITL)** |
-| **4. Conflicting Writes / Race Conditions** *(Xung đột ghi dữ liệu)* | Hai subagent chạy song song cùng ghi đè lên 1 dòng DB / 1 ticket / 1 file | Giữ mọi subagent song song ở chế độ **chỉ đọc (read-only)**; dồn toàn bộ thao tác ghi qua **1 lớp code/coordinator tuần tự duy nhất** |
+| Failure Mode (EN)                                                            | What Goes Wrong (Hậu quả)                                                                                            | Architectural Fix (Cách khắc phục chuẩn)                                                                                              |
+| :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| **1. Compounded Latency & Token Cost** *(Đội độ trễ & tiền token)*           | Mỗi chặng chuyển tiếp lại gửi lại system prompt + lịch sử; chuỗi 5 agent tốn gấp 5–15 lần token và vỡ SLA            | Gộp bớt agent thừa; dùng model nhỏ/nhanh cho worker; chạy song song nhánh độc lập; bật Prompt Caching                                 |
+| **2. Context Drift ("Telephone Game")** *(Trôi ngữ cảnh / Tam sao thất bản)* | Ràng buộc cứng của user (VD: *"chỉ khách hàng EU"*, *"ngân sách < $50k"*) bị rớt mất khi Agent A tóm tắt cho Agent B | Đóng gói **ràng buộc toàn cục bất biến** thành structured envelope truyền thẳng tới mọi subagent                                      |
+| **3. Infinite Ping-Pong / Retry Loops** *(Vòng lặp vô hạn)*                  | Agent A liên tục bác bỏ bài của B hoặc hai agent đẩy qua đẩy lại mãi không dừng                                      | Chặn bằng **`max_turns` toàn cục**, trần số bước từng agent, trần token và **chuyển về người (HITL)**                                 |
+| **4. Conflicting Writes / Race Conditions** *(Xung đột ghi dữ liệu)*         | Hai subagent chạy song song cùng ghi đè lên 1 dòng DB / 1 ticket / 1 file                                            | Giữ mọi subagent song song ở chế độ **chỉ đọc (read-only)**; dồn toàn bộ thao tác ghi qua **1 lớp code/coordinator tuần tự duy nhất** |
 
 ---
 
