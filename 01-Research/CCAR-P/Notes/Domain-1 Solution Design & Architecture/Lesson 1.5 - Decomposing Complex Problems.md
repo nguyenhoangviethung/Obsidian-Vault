@@ -81,31 +81,39 @@ Phân rã là một bài toán **đánh đổi (trade-off)**, không phải cứ
 
 ---
 
-## 5. Mini Practice Scenarios — Luyện tập nhanh
+## 5. Mini Practice Scenarios (Exam-Hard Mode) — Luyện tập Khó (Có bẫy sát đề thật)
 
-### Practice Q1 — Diagnosing a Failing Mega-Prompt
-A team built a single-prompt contract analyzer that extracts dates/amounts, calculates late penalties, checks compliance exceptions, and generates an executive summary. Quality recently dropped from 90% to 78%, and engineers cannot tell why. What is the most architecturally sound next step?
-- **A.** Double the prompt length with more emphatic instructions and switch to a higher temperature.
-- **B.** Decompose the pipeline into distinct stages with structured JSON contracts—moving penalty calculation to deterministic code and separating extraction, compliance evaluation, and summarization so each stage can be independently tested and monitored.
-- **C.** Add an autonomous critic agent that re-runs the same mega-prompt up to 10 times until it sounds confident.
-- **D.** Fine-tune the model on 100 recent failing contracts without changing the architecture.
+### Practice Q1 — Breaking a Regressing Mega-Prompt
+A property-insurance claims pipeline uses one 3,800-token mega-prompt on Claude Opus to: (1) extract damage items from adjuster field notes, (2) verify policy coverage exclusions, (3) compute depreciation and deductible math, and (4) generate a customer settlement letter. Overall pass rate dropped from 89% to 76% after a minor tone update, and engineers cannot isolate which sub-task regressed.
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
+What is the strongest architectural remedy?
+- **A.** Roll back the tone update, add 15 diverse few-shot end-to-end claim examples to the single prompt, and keep all four steps together so cross-step context is preserved in one inference call.
+- **B.** Keep the single prompt structure but attach an LLM-as-a-judge after the settlement letter to score overall accuracy and automatically re-run the mega-prompt up to 5 times whenever scores fall below 85%.
+- **C.** Decompose the pipeline into 9 sequential Claude Opus calls—one per field and letter paragraph—passing free-form text summaries between steps so engineers can inspect every sentence individually.
+- **D.** Decompose into bounded stages with strict JSON contracts: extract damage items in a focused Claude call, move depreciation/deductible math to deterministic code, evaluate policy exclusions in an isolated stage, and draft the letter grounded in validated stage outputs—with independent evals per stage.
+
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: D**
+> - **Tại sao D đúng:** Cô lập hoàn toàn từng miền lỗi (**Failure Domain Isolation**) bằng hợp đồng JSON chặt, tách toán học khấu hao/miễn thường sang **code tất định**, và gắn eval độc lập cho từng chặng (lần sau sửa giọng văn sẽ không làm hỏng trích xuất hay toán!).
+> - **Cú lừa ở A (Rất giống phản xạ thực tế):** Rollback + thêm 15 few-shot chỉ chữa cháy tạm thời — hệ thống vẫn là **hộp đen không cô lập được lỗi** và vẫn để LLM làm toán khấu hao!
+> - **Cú lừa ở B (Bẫy "LLM-as-a-judge"):** Dùng đúng thuật ngữ hot (*LLM-as-a-judge + retry loop*), nhưng chạy lại cái mega-prompt bị lỗi tới 5 lần trên Opus vừa **đốt tiền gấp 5 lần** vừa không chỉ ra được lỗi nằm ở bước trích xuất, tra điều khoản hay tính toán!
+> - **Cú lừa ở C:** Sa vào bẫy **Over-Decomposition** (9 call Opus nối tiếp) lại còn truyền văn xuôi tự do thay vì JSON contract, và vẫn chưa tách toán ra code.
+
+### Practice Q2 — Spotting Over-Decomposition Under a Tight SLA
+A live e-commerce support router must classify incoming customer messages under a **1.8-second P95 SLA**. Each short 2-sentence message requires extracting 5 tightly coupled metadata fields: `language`, `intent`, `sentiment`, `urgency_level`, and `order_id`. An engineer proposes splitting these into **5 sequential Claude Haiku calls** so that *"every field has one clear test."*
+
+Why should you reject this proposal?
+- **A.** Because `sentiment` and `intent` are deterministic classification tasks that belong in regular expressions rather than Claude calls.
+- **B.** Because splitting 5 tightly coupled fields over one short message into 5 sequential LLM calls causes over-decomposition—compounding network latency and repeated input token costs to breach the 1.8s SLA when a single Structured Output call (plus deterministic regex validation on `order_id`) achieves both speed and per-field evaluation.
+- **C.** Because Claude Haiku cannot reliably maintain JSON schema conformance across chained stages, requiring 5 sequential Claude Opus calls instead.
+- **D.** Because sequential prompt chaining is only architecturally valid inside an Autonomous Agent with dynamic tool selection, not inside a static workflow.
+
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** isolates failure domains, moves deterministic penalty math out to code, and introduces independent per-stage evals. **A** worsens dilution; **C** wastes cost/latency without diagnosing the root cause; **D** cannot solve black-box debuggability or deterministic math.
-> - **VI:** **B** cô lập từng miền lỗi bằng hợp đồng JSON, tách phần tính phạt trễ hạn sang code tất định và đo kiểm độc lập từng chặng. **A** càng làm loãng prompt; **C** đốt tiền lặp lại cái sai; **D** không giải quyết lỗi toán học và hộp đen.
-
-### Practice Q2 — Over-Decomposition Trap
-A real-time customer support widget has a strict **2.5-second P95 latency SLA**. An engineer proposes decomposing a simple ticket-triage step into **7 sequential Claude calls**: detect language $\rightarrow$ detect sentiment $\rightarrow$ extract product name $\rightarrow$ extract order ID $\rightarrow$ classify intent $\rightarrow$ assess urgency $\rightarrow$ format JSON. What is the main flaw with this design?
-- **A.** Claude cannot output JSON without a separate formatting call.
-- **B.** Over-decomposition into 7 sequential calls compounds network/inference latency and repeated input token costs, violating the 2.5s SLA when a single well-defined structured output call (or parallel calls) can extract these tightly coupled fields together.
-- **C.** Deterministic code should perform sentiment analysis and intent classification instead of Claude.
-- **D.** The design should replace the 7 sequential calls with 7 autonomous agents talking in a group chat.
-
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** catches classic **over-decomposition**: extracting tightly coupled triage fields from one short ticket belongs in **one structured JSON call** to meet the 2.5s SLA. **A** is false; **C** misassigns nuanced NLP to static code; **D** ruins latency completely.
-> - **VI:** **B** chỉ đúng lỗi **chia quá vụn (over-decomposition)**: 7 bước gọi nối tiếp sẽ cộng dồn độ trễ và tiền gửi lại input, chắc chắn vỡ SLA 2.5 giây — trong khi tất cả các trường phân loại ticket ngắn này nên gom vào **1 lần gọi Structured Output duy nhất**. **A** sai; **C** giao sai việc NLP cho code; **D** càng chậm khủng khiếp.
+> - **Tại sao B đúng:** Đánh trúng lỗi **Over-Decomposition**! 5 trường metadata này gắn bó chặt trên cùng 1 tin nhắn ngắn $\rightarrow$ gom vào **1 lần gọi Structured Output duy nhất** (vẫn chấm điểm độc lập từng field trong JSON trên bộ eval được!), cộng thêm regex/code kiểm tra định dạng `order_id`, giữ vững SLA 1.8 giây.
+> - **Cú lừa ở A:** Đảo ngược khái niệm — `sentiment` và `intent` là NLP sắc thái (thuộc về Claude), không phải regex!
+> - **Cú lừa ở C:** Sai thực tế về Haiku và nâng lên 5 call Opus nối tiếp sẽ phá nát SLA 1.8s.
+> - **Cú lừa ở D:** Đảo ngược định nghĩa Bài 1.3 — Prompt Chaining chính là một pattern của **Static Workflow**, không phải Autonomous Agent.
 
 ---
 

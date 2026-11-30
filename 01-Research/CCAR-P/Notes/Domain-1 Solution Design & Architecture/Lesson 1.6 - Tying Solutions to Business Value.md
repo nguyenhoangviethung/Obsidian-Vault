@@ -90,31 +90,41 @@ flowchart LR
 
 ---
 
-## 6. Mini Practice Scenarios — Luyện tập nhanh
+## 6. Mini Practice Scenarios (Exam-Hard Mode) — Luyện tập Khó (Có bẫy sát đề thật)
 
-### Practice Q1 — Evaluating Real ROI & TCO
-An operations leader proposes replacing a $3,000/month deterministic rule-based invoice validator with an autonomous Claude multi-agent system because *"API token costs will only be $800/month."* The current rule engine has 99.99% accuracy and zero maintenance issues. What should you recommend?
-- **A.** Approve immediately because $800/month is much cheaper than $3,000/month.
-- **B.** Recommend keeping the deterministic rule engine (or restricting Claude only to unstructured exception handling if needed), because API token fees ignore full TCO (engineering, evals, monitoring, HITL review) and replacing a 99.99% deterministic system with a probabilistic multi-agent introduces unnecessary accuracy and compliance risk.
-- **C.** Deploy the multi-agent system to 100% of invoices next week and monitor complaints.
-- **D.** Switch to a smaller Claude model to bring API token costs down to $200/month so ROI looks even better.
+### Practice Q1 — TCO Fallacy & Build vs. Buy Portfolio Decision
+A CFO asks you to prioritize two AI proposals for next quarter:
+- **Proposal 1:** Replace an existing, bug-free deterministic SQL/rules payroll tax engine ($4,000/month SaaS license) with a custom Claude workflow because projected API token spend is only $650/month.
+- **Proposal 2:** Build a custom Claude-assisted workflow to analyze proprietary commercial real-estate lease clauses across 800 properties (no off-the-shelf SaaS supports the firm's internal risk rubric; manual review currently costs $1.4M/year).
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** applies both **TCO discipline** (token price $\neq$ full cost) and **"Don't replace working deterministic systems with probabilistic LLMs."** **A & D** fall for the token-only fallacy; **C** is a reckless big-bang launch.
-> - **VI:** **B** áp dụng đúng cả tư duy **TCO đầy đủ** (tiền token không phải toàn bộ chi phí) lẫn nguyên tắc **không thay hệ thống tất định đang chạy 99.99% bằng LLM xác suất**. **A & D** bị lừa bởi tiền token bề nổi; **C** triển khai ồ ạt quá rủi ro.
+Which recommendation reflects CCAR-P business-value principles?
+- **A.** Prioritize Proposal 1 first because cutting $4,000/month down to $650/month delivers immediate, guaranteed monthly savings with low scope, then fund Proposal 2 next quarter.
+- **B.** Approve both proposals on a single shared custom multi-agent platform so engineering amortizes infrastructure, monitoring, and evaluation overhead across Payroll and Real Estate simultaneously.
+- **C.** Reject Proposal 1 (retain the deterministic payroll tax engine—raw token fees ignore full TCO and LLMs add unacceptable compliance risk to deterministic tax math) and prioritize Proposal 2 as a narrow-scope MVP starting with offline golden-set validation and Shadow Mode.
+- **D.** Buy a generic commercial contract-summary SaaS for Proposal 2 to accelerate Time-to-Value, and fine-tune a custom Claude model for Proposal 1 so payroll tax calculations become deterministic.
 
-### Practice Q2 — Low-Risk Rollout Strategy
-A healthcare insurer built a Claude-assisted prior-authorization drafting workflow that passed offline golden-dataset tests. Leadership wants to prove real-world accuracy and time savings without exposing patients to unverified AI decisions. Which rollout plan best balances value proof and risk?
-- **A.** Launch straight to 100% automated approval for all claims to maximize ROI on day one.
-- **B.** Run a brief **Shadow Mode** phase on live claims to compare against human baselines with zero patient impact, then launch a **narrow-scope HITL pilot** with a subset of clinicians measuring handle-time reduction and edit rate before scaling.
-- **C.** Delay launch for 12 months to build a custom fine-tuned LLM from scratch before testing with any clinicians.
-- **D.** Launch to 100% of patients with a disclaimer banner saying *"AI may make mistakes."*
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: C**
+> - **Tại sao C đúng:** Chặn đúng **2 bẫy kinh điển**: (1) Không bao giờ thay thế hệ thống tính thuế tất định đang chạy hoàn hảo bằng LLM xác suất chỉ vì nhìn tiền token bề nổi ($650 vs $4,000 bỏ quên toàn bộ **TCO**: kỹ sư, eval, HITL, rủi ro phạt thuế); (2) Tập trung **Build** vào Proposal 2 — nơi có giá trị lõi độc quyền ($1.4M/năm) và không SaaS nào làm được, triển khai theo lộ trình MVP + Shadow Mode.
+> - **Cú lừa ở A:** Bẫy "tiết kiệm ảo" chỉ nhìn tiền API token.
+> - **Cú lừa ở B (Nghe rất "giám đốc tài chính"):** Lập luận *"khấu hao chung hạ tầng"* nghe rất bùi tai, nhưng vẫn đưa AI xác suất vào tính thuế lương tất định và tự rước thêm độ phức tạp multi-agent!
+> - **Cú lừa ở D:** Fine-tuning **KHÔNG BAO GIỜ** biến toán học của LLM thành 100% tất định, và đề đã nói rõ **không có SaaS nào hỗ trợ bộ tiêu chí nội bộ** cho Proposal 2!
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** uses **Shadow Mode $\rightarrow$ Narrow HITL Pilot** to prove real-world value vs. baseline with minimal blast radius. **A & D** create unacceptable patient/compliance risk; **C** destroys Time-to-Value.
-> - **VI:** **B** dùng đúng lộ trình **Shadow Mode $\rightarrow$ Pilot HITL phạm vi hẹp** để kiểm chứng hiệu quả thực tế so với baseline mà không gây rủi ro cho bệnh nhân. **A & D** cực kỳ nguy hiểm về y tế/pháp lý; **C** làm chậm Time-to-Value vô ích.
+### Practice Q2 — Rollout De-Risking Trap (Shadow Mode vs. Canary vs. Optional Beta)
+Your team built a Claude workflow that drafts prior-authorization medical necessity letters for nurses to submit to insurers. Offline golden-dataset evaluation reached 94% accuracy. Leadership wants real-world proof of handle-time savings with **zero regulatory exposure** before expanding to all 400 nurses.
+
+Which rollout strategy is most defensible?
+- **A.** Run a time-boxed **Shadow Mode** phase on live cases to compare AI drafts silently against nurse baselines with zero patient/insurer impact, then launch a narrow-scope **HITL Copilot pilot** with 20 nurses measuring handle-time reduction and edit rates before scaling.
+- **B.** Deploy directly to a 10% **Canary Rollout** where Claude automatically submits prior-authorization letters for low-value claims without nurse review, measuring insurer denial rates over 14 days to prove true end-to-end ROI.
+- **C.** Launch immediately to all 400 nurses in optional "beta copilot" mode with a prominent UI banner stating *"Verify all AI outputs before submission"*, gathering voluntary satisfaction surveys after 30 days.
+- **D.** Extend offline testing for 6 more months using 10,000 LLM-generated synthetic cases until offline accuracy reaches 99.9% before allowing any nurse to interact with the tool.
+
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: A**
+> - **Tại sao A đúng:** Đi đúng lộ trình giảm thiểu **Blast Radius**: **Shadow Mode** (đo thực tế trên dữ liệu thật với 0 rủi ro pháp lý) $\rightarrow$ **Pilot HITL phạm vi hẹp** (20 y tá, đo thời gian xử lý & tỷ lệ phải sửa so với Baseline) $\rightarrow$ đủ chứng cứ mới mở rộng.
+> - **Cú lừa ở B (Bẫy từ khóa "Canary Rollout"):** Nghe *"10% Canary"* rất chuẩn DevOps, nhưng để AI **tự nộp hồ sơ y tế không qua y tá duyệt** vi phạm thẳng ràng buộc cứng *"zero regulatory exposure"*!
+> - **Cú lừa ở C (Bẫy "Beta có cảnh báo"):** Mở thẳng cho **100% (400 y tá)** kèm dòng cảnh báo và chỉ thu khảo sát tự nguyện $\rightarrow$ không có khoanh vùng rủi ro, không đo định lượng so với Baseline, dễ tạo "automation bias" (y tá bấm duyệt ẩu vì tin AI).
+> - **Cú lừa ở D:** Dữ liệu giả lập (synthetic) 6 tháng không phát hiện được trôi dữ liệu thực tế hay ma sát quy trình thật của y tá, đồng thời hủy hoại **Time-to-Value**.
 
 ---
 

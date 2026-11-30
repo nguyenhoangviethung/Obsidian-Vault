@@ -117,33 +117,39 @@ tags:
 
 ---
 
-## 3. Mini Practice Scenarios — Luyện tập nhanh (Đề tiếng Anh chuẩn thi + Giải thích song ngữ)
+## 3. Mini Practice Scenarios (Exam-Hard Mode) — Luyện tập Khó (Có bẫy sát đề thật)
 
-### Practice Q1 — Ownership Split
-A legal ops team wants Claude to review incoming vendor NDAs: extract non-standard clauses, check whether the vendor exists on the company's sanctions blocklist, calculate total contract liability across 15 line items, and flag high-risk exceptions for General Counsel review.
+### Practice Q1 — Ownership Split & Hidden Probabilistic Trap
+A commercial bank wants to automate parts of its corporate credit-limit increase review: (1) extract revenue justifications from unstructured CFO cover letters, (2) verify whether the client's debt-to-equity ratio exceeds the 3.5x policy threshold using core banking figures, (3) check whether the client appears on the bank's internal credit-watchlist, and (4) approve limit increases up to $5M. The Risk Committee mandates **zero calculation variance** and an **auditable human approval chain**.
 
-Which task ownership split follows CCAR-P best practices?
-- **A.** Let Claude handle all four tasks in a single prompt with strict instructions to double-check arithmetic and blocklist names.
-- **B.** Use Claude to extract non-standard clauses; use a specialized sanctions DB/code lookup for blocklist checks; use deterministic code to sum liability across line items; route flagged high-risk exceptions to a human (General Counsel).
-- **C.** Deploy four autonomous Claude agents—one per task—communicating in an open-ended loop until all four agree.
-- **D.** Build a custom fine-tuned Claude model trained on past NDAs so it memorizes the sanctions blocklist and addition rules.
+Which architecture best satisfies these constraints?
+- **A.** Use Claude with Structured Outputs and Extended Thinking to parse the cover letter and compute the debt-to-equity ratio from retrieved records, run a deterministic watchlist lookup via MCP, and route approvals above $1M to a human credit officer.
+- **B.** Build a deterministic regex parser to extract justifications from CFO letters, query the core banking DB and watchlist via API, compute the debt-to-equity ratio in code, and let Claude issue conditional approvals under $5M with full audit logging.
+- **C.** Use Claude to extract cover-letter justifications and perform semantic vector RAG search over the credit-watchlist PDF to detect client matches, calculate the debt-to-equity ratio in Python, and require human credit-officer approval for all increases.
+- **D.** Use Claude to extract structured justifications from the unstructured cover letter, query the core banking and watchlist systems via deterministic APIs, evaluate the 3.5x ratio threshold in deterministic code, and route final credit-limit approvals to a human credit officer.
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** assigns each task to its rightful owner (Claude for unstructured legal text; specialized DB/code for exact blocklist; deterministic code for arithmetic; human HITL for legal risk). **A & D** misuse probabilistic LLMs for deterministic checks (and fine-tuning goes stale). **C** over-engineers a fixed SOP.
-> - **VI:** **B** chia đúng chủ: Claude trích xuất điều khoản văn bản; DB/Code tra cứu danh sách cấm vận chính xác 100%; Code cộng tổng 15 khoản tiền; Con người (General Counsel) duyệt rủi ro pháp lý cao. **A & D** sai vì dùng LLM xác suất cho việc tất định; **C** lạm dụng multi-agent cho quy trình cố định.
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: D**
+> - **Tại sao D đúng:** Chia đúng 100% Owner theo ma trận: **Claude** đọc văn bản phi cấu trúc (thư CFO); **Specialized System / API** tra cứu DB lõi & danh sách theo dõi chính xác; **Deterministic Code** tính tỷ lệ 3.5x (0% sai số); **Person (HITL)** duyệt hạn mức tín dụng rủi ro cao.
+> - **Cú lừa ở A:** Nghe rất "xịn" (*Structured Outputs + Extended Thinking*), nhưng **Extended Thinking vẫn là suy luận xác suất của LLM** $\rightarrow$ không đảm bảo **zero calculation variance** cho phép tính tài chính!
+> - **Cú lừa ở B:** Đảo ngược chủ sở hữu — dùng regex để đọc thư CFO viết tự do (rất dễ vỡ) lại để Claude tự duyệt hạn mức $5M (vi phạm yêu cầu *auditable human approval chain*).
+> - **Cú lừa ở C (Bẫy cực tinh vi):** Phần toán và HITL đều đúng, nhưng lại dùng **semantic vector RAG trên file PDF** để tra cứu *credit-watchlist*! Tra cứu danh sách cấm/cảnh báo đòi hỏi khớp định danh chính xác (**deterministic DB lookup**), không thể dùng độ tương đồng ngữ nghĩa vector dễ sót tên công ty!
 
-### Practice Q2 — Falsifiable Success Criteria
-An enterprise sponsor asks to *"deploy Claude to make internal HR policy Q&A much better for employees."* Which success criterion is properly designed for Step 5?
-- **A.** "Employees report feeling generally positive about the new AI assistant after launch."
-- **B.** "Claude answers HR policy questions accurately and helpfully."
-- **C.** "Reduce HR helpdesk repeat policy tickets from 450/month (baseline) to $\le$ 225/month within 60 days while maintaining $\ge$ 97% citation-verified factual accuracy on a 300-question HR golden set."
-- **D.** "Ensure the system uses the newest flagship Claude model with an autonomous multi-agent architecture."
+### Practice Q2 — Falsifiable Criteria & Proxy-Metric Trap
+A VP of Operations emails your architecture team: *"We need a Claude-powered autonomous agent to cut our vendor invoice dispute backlog. We process 4,000 disputes/month; currently each takes 22 minutes with a 9% misrouting rate. Budget is capped at $15k/month and ERP writebacks require Finance sign-off. Aim to make dispute handling faster and higher quality."*
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: C**
-> - **EN:** **C** is **SMART**, **falsifiable**, and tied directly to the **Step 1 baseline** (450 tickets/month) plus a quality guardrail ($\ge$ 97% factual accuracy). **A & B** are vague; **D** measures tech choices, not business outcomes.
-> - **VI:** **C** đạt chuẩn **SMART**, **có thể fail** khi đo thực tế, bám sát **Baseline** (450 ticket/tháng) và có rào chất lượng ($\ge$ 97% chính xác có trích dẫn). **A & B** mơ hồ; **D** chỉ nói về công nghệ chứ không phải kết quả kinh doanh.
+Which Step 5 Success Criteria specification is properly structured for CCAR-P?
+- **A.** Reduce average handle time for in-scope domestic invoice disputes from 22 minutes (baseline) to $\le$ 9 minutes and cut misrouting from 9% to $\le$ 2.5% over a 45-day pilot, while keeping total operating TCO $\le$ $15k/month and 0 unapproved ERP writebacks.
+- **B.** Achieve $\ge$ 96% LLM-as-a-judge helpfulness score on 500 synthetic dispute emails, maintain P95 Claude API latency below 2.0 seconds, and keep monthly Anthropic API token spend under $15k/month across all dispute categories.
+- **C.** Automate 80% of all 4,000 monthly vendor disputes end-to-end through an autonomous agent within 30 days, reducing Finance team headcount hours by 50% while achieving at least 4.5/5 internal satisfaction ratings.
+- **D.** Reduce average dispute handle time by 50% compared to industry benchmarks, ensure Claude accurately identifies invoice discrepancies on pilot tickets, and keep user adoption above 70% during the first quarter.
+
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: A**
+> - **Tại sao A đúng:** Đạt chuẩn **SMART + Falsifiable**, bám chặt **Baseline Bước 1** (22 phút, 9% misrouting), nêu rõ **Scope** (domestic in-scope), tính đúng **TCO** ($\le$ $15k/tháng) và kiểm soát ràng buộc cứng (0 ERP writeback chưa duyệt).
+> - **Cú lừa ở B (Bẫy chỉ số kỹ thuật thay thế — Proxy Metrics):** Đầy con số trông rất chuyên nghiệp (96%, 500 mẫu, 2.0s, $15k), nhưng toàn đo **synthetic helpfulness & API latency** mà **không đo Baseline kinh doanh (22 phút & 9% misrouting)**, đồng thời chỉ tính *API token spend* thay vì tổng ngân sách $15k/tháng!
+> - **Cú lừa ở C:** Vi phạm thẳng ràng buộc cứng (*ERP writebacks require Finance sign-off*) khi lao vào tự động hóa 80% đầu-cuối, và tin mù quáng yêu cầu *"autonomous agent"* của VP.
+> - **Cú lừa ở D:** So với *"industry benchmarks"* thay vì **Baseline 22 phút của chính công ty**, và cụm *"accurately identifies"* không có ngưỡng số nên **không falsifiable**.
 
 ---
 

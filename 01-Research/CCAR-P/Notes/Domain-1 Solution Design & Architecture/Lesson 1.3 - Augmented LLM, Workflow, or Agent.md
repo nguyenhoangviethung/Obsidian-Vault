@@ -90,31 +90,36 @@ Chỉ chọn **Autonomous Agent** khi hội đủ **cả 3 điều kiện**:
 
 ---
 
-## 6. Mini Practice Scenarios — Luyện tập nhanh
+## 6. Mini Practice Scenarios (Exam-Hard Mode) — Luyện tập Khó (Có bẫy sát đề thật)
 
-### Practice Q1 — Workflow Pattern Selection
-A content platform needs to screen every user-submitted article for **three independent checks** before publishing: (1) brand tone compliance, (2) factual claim verification against an internal knowledge base, and (3) legal disclaimer presence. Currently, all three are stuffed into one giant prompt, causing frequent missed checks; running them sequentially violates the 3-second SLA. What architecture best solves this?
-- **A.** Replace the prompt with an autonomous agent that decides which checks to run in any order.
-- **B.** Use **Parallelization (Sectioning)**: run three focused, independent Claude checks concurrently (or code for exact disclaimer regex + two parallel Claude calls) and aggregate results deterministically.
-- **C.** Use an Evaluator–Optimizer loop that rewrites the article five times sequentially.
-- **D.** Increase the context window and add 30 few-shot examples to the single monolithic prompt.
+### Practice Q1 — Choosing Among Canonical Workflow Patterns
+An enterprise publishing platform screens every incoming investor press release through **three independent mandatory checks** before release: (1) brand-voice alignment, (2) factual claim verification against the approved quarterly earnings sheet, and (3) verification that the exact 42-word statutory safe-harbor footer appears verbatim. The current single mega-prompt misses subtle factual errors 18% of the time, while chaining all three checks sequentially averages 5.2 seconds—violating the **3.0-second editorial SLA**.
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** splits independent checks (**Parallelization / Sectioning**) to keep each prompt focused while running concurrently inside the **3-second SLA** (with deterministic code/regex optionally handling exact disclaimer checks). **A** adds unpredictability to a fixed SOP; **C & D** break the SLA and worsen bloat.
-> - **VI:** **B** tách 3 kiểm tra độc lập chạy **song song (Sectioning)** để từng prompt tập trung (chính xác hơn) mà tổng thời gian vẫn nằm trong **SLA 3 giây** (thậm chí phần kiểm tra dòng miễn trừ trách nhiệm dùng regex/code còn chuẩn hơn). **A** biến quy trình cố định thành agent khó kiểm soát; **C & D** phá vỡ SLA 3 giây.
+Which architecture best resolves both accuracy and latency?
+- **A.** Implement an **Evaluator–Optimizer** loop where one Claude call evaluates all three checks and a second call refines the draft until passing, strictly bounded at 3 iterations.
+- **B.** Deploy an **Orchestrator–Workers** workflow where a lead Claude model dynamically decides which of the three compliance checks to trigger based on each press release's topic and length.
+- **C.** Use **Prompt Chaining** with a faster, smaller Claude model tier (Haiku) for all three sequential steps so total end-to-end latency drops below 3.0 seconds while keeping step isolation.
+- **D.** Use **Parallelization (Sectioning)** combined with deterministic code: verify the verbatim 42-word footer programmatically in code while running brand-voice alignment and factual claim verification as two concurrent focused Claude calls, then merge deterministically.
 
-### Practice Q2 — Justifying an Autonomous Agent
-Which enterprise use case most legitimately justifies an **Autonomous Agent** rather than a static Workflow?
-- **A.** Classifying incoming support tickets into 6 categories and routing them to Zendesk queues.
-- **B.** Translating product descriptions from English into French, German, and Japanese every night.
-- **C.** Debugging flaky CI build failures across a large microservice monorepo where the root cause could be a dependency change, flaky test, or environment config, verified by running the test suite after each hypothesis.
-- **D.** Extracting 5 fixed fields from standardized W-2 tax forms and writing them to a SQL table.
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: D**
+> - **Tại sao D đúng:** Tách 2 việc độc lập (brand voice + factual verification) chạy **song song (Sectioning)** để cắt độ trễ xuống dưới SLA 3.0s mà mỗi prompt vẫn đủ sức tập trung, đồng thời kéo việc kiểm tra đúng từng chữ đoạn footer 42 từ sang **code tất định** (chính xác 100%, tốn 1ms!).
+> - **Cú lừa ở A:** Nhìn thấy *"strictly bounded at 3 iterations"* rất đúng chuẩn Evaluator–Optimizer, nhưng vòng lặp nối tiếp càng **phá vỡ nặng SLA 3.0 giây**!
+> - **Cú lừa ở B:** Dùng đúng tên pattern *Orchestrator–Workers*, nhưng đề ghi cả 3 kiểm tra đều **BẮT BUỘC (mandatory)** — để LLM tự quyết nên chạy bước nào vừa tốn thêm 1 bước gọi orchestrator vừa có rủi ro bỏ sót bước bắt buộc!
+> - **Cú lừa ở C (Bẫy cực tinh vi):** Giữ *Prompt Chaining* và hạ xuống *Haiku* để đạt < 3.0s, nhưng hạ cấp model cho bài toán **kiểm chứng sự thật tinh vi (factual claim verification)** đang sai 18% sẽ làm chất lượng tệ hơn, trong khi 3 việc này hoàn toàn độc lập để chạy song song được!
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: C**
-> - **EN:** **C** is genuinely open-ended (unknown investigative path) and has **grounded environment feedback** (test suite execution). **A** is Routing; **B** is Parallelization/Batch API; **D** is an Augmented LLM + code validation.
-> - **VI:** **C** đúng chuẩn Agent vì không biết trước số bước điều tra và có **phản hồi thật** từ việc chạy bộ test. **A** là Routing; **B** là Batch/Parallelization; **D** chỉ cần 1 Augmented LLM + validate bằng code.
+### Practice Q2 — Justifying an Autonomous Agent & Guardrails *(Choose TWO)*
+You are reviewing four enterprise proposals to determine when an **Autonomous Agent** is truly justified over a Workflow and what operational controls must accompany it. Which **two** statements align with CCAR-P best practices? *(Choose TWO.)*
+- **A.** An accounts-payable pipeline that parses vendor PDFs, matches PO numbers against SAP, checks 3-way tolerance rules, and queues variances for Finance review justifies an Autonomous Agent because it integrates across multiple enterprise systems.
+- **B.** A production incident root-cause investigator that queries logs, inspects unfamiliar microservice repositories, runs read-only diagnostics, and adapts its next hypothesis based on live telemetry findings justifies an Autonomous Agent because the step sequence is unpredictable and yields grounded feedback.
+- **C.** Once an Autonomous Agent achieves $\ge$ 95% accuracy on offline evaluations, removing `max_iterations` caps is recommended so the agent can resolve unusually complex production edge cases without premature truncation.
+- **D.** Any production Autonomous Agent must enforce bounded execution at the orchestration/code layer—including hard iteration limits, token/cost ceilings, least-privilege tool allow-lists, and deterministic human escalation when limits are reached.
+
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answers / Đáp án đúng: B và D**
+> - **Tại sao B & D đúng:** **B** thỏa mãn đủ 2 tiêu chí cốt lõi của Autonomous Agent (*không biết trước đường đi/số bước* + *có phản hồi thật từ môi trường: log/telemetry*). **D** nêu đúng quy tắc **Bounded Execution** thực thi ở lớp code/harness.
+> - **Cú lừa ở A (Bẫy "Nhiều hệ thống = Agent"):** Rất nhiều người thấy tích hợp SAP + PDF + 3-way match thì tưởng cần Agent — thực chất thứ tự các bước đã **cố định hoàn toàn (Fixed SOP)** $\rightarrow$ phải là **Deterministic Workflow**, không phải Agent!
+> - **Cú lừa ở C:** Bẫy rất thuyết phục (*đạt 95% eval thì bỏ giới hạn để xử lý ca khó*) — **KHÔNG BAO GIỜ** bỏ `max_iterations` trên production vì 1 ca biên bị kẹt sẽ lặp vô hạn và đốt sạch ngân sách token!
 
 ---
 

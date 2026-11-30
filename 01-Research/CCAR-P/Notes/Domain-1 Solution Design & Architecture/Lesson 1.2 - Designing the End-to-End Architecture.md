@@ -103,31 +103,39 @@ flowchart LR
 
 ---
 
-## 5. Mini Practice Scenarios — Luyện tập nhanh
+## 5. Mini Practice Scenarios (Exam-Hard Mode) — Luyện tập Khó (Có bẫy sát đề thật)
 
-### Practice Q1 — Peak Traffic & Compliance
-A banking support assistant answers customer policy questions in real time (P95 SLA < 4 seconds). On month-end billing days, traffic surges 6x, triggering frequent `HTTP 429` errors. Most questions ask the exact same 20 billing policy questions. What is the best architectural adjustment?
-- **A.** Switch the live assistant to the Message Batch API on billing days to get higher rate limits.
-- **B.** Add a response cache for frequent static billing FAQs, enable prompt caching on the policy manual prefix, and implement exponential backoff with jitter plus a graceful fallback to static help articles.
-- **C.** Configure the frontend to retry failed API calls every 100ms until Claude responds.
-- **D.** Increase the system prompt to ask Claude to answer more concisely so rate limits stop occurring.
+### Practice Q1 — Peak Spikes, Caching Scope & Failover Trap
+A global SaaS provider runs an interactive customer billing assistant with a strict **P95 latency SLA of 3.5 seconds**. On the 1st of every month, traffic spikes 8x causing frequent `HTTP 429` errors. Profiling shows **65%** of spike queries ask variations of 15 recurring generic billing-cycle FAQs, while **35%** are personalized account queries referencing an identical 9,000-token billing handbook and live account balances.
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** cuts redundant calls via response caching, lowers latency/cost via prompt caching, and handles residual 429s safely within the `< 4s` live SLA. **A** breaks real-time SLA; **C** causes Thundering Herd; **D** ignores request-rate spikes.
-> - **VI:** **B** triệt tiêu phần lớn request trùng bằng response cache, giảm tải token bằng prompt caching và xử lý 429 an toàn bằng backoff+jitter + fallback, vẫn giữ SLA `< 4s`. **A** sai vì Batch API không real-time; **C** gây nghẽn thêm; **D** không giải quyết số lượng request/phút.
+Which architectural change best resolves the spikes while respecting SLA and data-isolation constraints?
+- **A.** Route month-end burst traffic through the Message Batch API with an asynchronous webhook push to the chat widget, while enabling Prompt Caching on the 9,000-token handbook to reduce token consumption.
+- **B.** Deploy a global semantic response cache across all customer billing queries with a 24-hour TTL so repeated billing questions return instantly, and apply exponential backoff with jitter on cache misses.
+- **C.** Cache only non-personalized static billing FAQs at the application layer, enable Prompt Caching on the static 9,000-token handbook for personalized queries, and apply exponential backoff with jitter plus a circuit breaker falling back to static help articles and human chat.
+- **D.** Pre-warm a secondary open-weight LLM cluster inside your VPC to automatically absorb overflow requests whenever Anthropic returns `HTTP 429`, reusing the exact same system prompt for seamless failover.
 
-### Practice Q2 — Streaming vs. Compliance Guardrail
-A healthcare portal displays AI-drafted medication instructions to patients. Legal compliance mandates that **no response containing unverified dosage numbers** may ever be shown to a patient, even for a fraction of a second. How should the response boundary be designed?
-- **A.** Stream tokens directly to the patient's screen for lowest TTFT, and append a warning message at the end if a post-check finds an error.
-- **B.** Generate the full structured response server-side, run a deterministic post-processing validator comparing every dosage number against the verified pharmacy DB record, and only render the response to the patient after validation passes (otherwise escalate to a pharmacist).
-- **C.** Add *"Never output an incorrect dosage"* in bold at the top of the system prompt and stream directly.
-- **D.** Lower temperature to `0` and stream directly to eliminate all numerical errors.
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: C**
+> - **Tại sao C đúng:** Tách bạch rạch ròi 2 loại tải: cache ứng dụng **chỉ cho 65% FAQ tĩnh chung** (triệt tiêu phần lớn lượng gọi API mà không rò rỉ dữ liệu cá nhân), dùng **Prompt Caching** cho 35% câu hỏi cá nhân hóa có tài liệu 9,000 token tĩnh, kết hợp backoff+jitter và circuit breaker hạ cấp êm — thỏa mãn trọn vẹn SLA 3.5 giây!
+> - **Cú lừa ở A:** Nhắc đến *Prompt Caching* đúng chỗ nhưng dùng **Message Batch API** cho chat tương tác trực tiếp $\rightarrow$ vỡ SLA 3.5 giây (Batch API chạy bất đồng bộ nhiều phút đến 24 giờ).
+> - **Cú lừa ở B (Bẫy bảo mật cực hiểm):** Nghe *global semantic cache + backoff with jitter* rất "chuẩn bài", nhưng **cache chung toàn cục cho TẤT CẢ truy vấn (bao gồm cả 35% câu hỏi tài khoản cá nhân có số dư real-time)** với TTL 24h sẽ gây **rò rỉ số dư tài khoản giữa các khách hàng khác nhau** và trả dữ liệu cũ!
+> - **Cú lừa ở D (Bẫy "Cloud HA"):** Nghe rất giống mô hình dự phòng đa vùng truyền thống, nhưng **đẩy prompt của Claude sang một open-weight LLM khác** gây lệch hành vi, hỏng cấu trúc và rủi ro tư vấn sai chính sách thanh toán.
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** obeys the **hard compliance constraint** (zero unverified dosages ever shown) by buffering and running deterministic DB validation before rendering. **A** exposes the patient to wrong text first; **C & D** rely on probabilistic behavior (`temperature = 0` does NOT guarantee factual accuracy).
-> - **VI:** **B** tôn trọng **ràng buộc cứng** (cấm hiện liều thuốc chưa xác minh dù 0.1 giây): phải sinh trọn vẹn trên server, đối chiếu bằng code với DB nhà thuốc rồi mới cho hiển thị (lỗi thì chuyển dược sĩ). **A** để bệnh nhân thấy số sai trước khi cảnh báo; **C & D** vẫn mang tính xác suất (`temperature = 0` không đảm bảo đúng sự thật).
+### Practice Q2 — Streaming vs. Deterministic Compliance Gate
+A clinical pharmacy app uses Claude to convert physician discharge notes into patient-friendly medication schedules. Regulatory compliance strictly forbids displaying **any unverified dosage or drug-interaction claim** to a patient, even transiently. Product managers also want to minimize user-perceived wait time.
+
+Which response boundary design is architecturally defensible?
+- **A.** Generate a structured JSON schedule server-side without streaming to the patient UI, run deterministic code verifying every drug name, dosage, and interaction flag against the EHR/pharmacy database while showing a progress indicator, and render only validated schedules (escalating mismatches to a pharmacist).
+- **B.** Stream tokens directly to the patient UI using `temperature = 0` and Extended Thinking to maximize precision, while running an asynchronous post-validator that retracts and replaces the card within 500ms if a dosage discrepancy is detected.
+- **C.** Stream the narrative explanation immediately to optimize TTFT while holding back only numeric dosage fields in placeholders until a parallel LLM-as-a-judge confirms the extracted numbers match the physician's note.
+- **D.** Fine-tune a dedicated model on 50,000 pharmacist-approved discharge summaries so dosage formatting is internalized, enabling safe direct token streaming without server-side validation delay.
+
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: A**
+> - **Tại sao A đúng:** **Ràng buộc cứng về y tế/pháp lý** (*không bao giờ hiện liều lượng/tương tác thuốc chưa xác minh dù chỉ thoáng qua*) phủ quyết mong muốn mềm (giảm TTFT bằng streaming). Do đó phải **buffer trên server + đối chiếu tất định với DB nhà thuốc/EHR** rồi mới hiển thị (dùng thanh tiến trình UX để xử lý cảm nhận chờ).
+> - **Cú lừa ở B (Rất dễ bị dụ!):** Cố ghép đủ từ khóa hay (*`temperature = 0` + Extended Thinking + hậu kiểm thu hồi sau 500ms*), nhưng bệnh nhân **đã kịp nhìn thấy con số sai trong 500ms đó** $\rightarrow$ vi phạm trực tiếp cụm *"even transiently"*!
+> - **Cú lừa ở C (Cực kỳ tinh vi):** Nghe có vẻ thông minh (*giữ lại số liều, stream phần chữ*), nhưng vướng **2 lỗi**: (1) đề cấm cả *drug-interaction claim* trong phần chữ chưa xác minh, và (2) dùng **LLM-as-a-judge (xác suất)** thay vì đối chiếu tất định với EHR DB!
+> - **Cú lừa ở D:** Fine-tuning trên 50,000 ca cũ không bao giờ loại bỏ 100% ảo giác số liệu cho đơn thuốc mới của bệnh nhân hôm nay.
 
 ---
 

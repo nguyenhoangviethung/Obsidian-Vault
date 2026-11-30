@@ -97,31 +97,39 @@ flowchart TD
 
 ---
 
-## 6. Mini Practice Scenarios — Luyện tập nhanh
+## 6. Mini Practice Scenarios (Exam-Hard Mode) — Luyện tập Khó (Có bẫy sát đề thật)
 
-### Practice Q1 — Fixing Context Drift & Tool Overload
-A single autonomous support agent currently has **38 MCP tools** across billing, shipping, CRM, and IT ticketing. Logs show it frequently picks the wrong tool and loses track of early customer details after 6 tool calls. What is the cleanest architectural improvement?
-- **A.** Add 5 more autonomous agents that debate which of the 38 tools to call at every turn.
-- **B.** Introduce a lightweight **Router / Coordinator** that classifies intent and delegates to focused domain workflows or specialist subagents, each scoped to only 4–6 relevant tools and receiving a structured summary of core customer facts.
-- **C.** Increase the single agent's temperature so it explores tool combinations more creatively.
-- **D.** Keep all 38 tools in one prompt and ask the model to *"think very carefully before picking a tool."*
+### Practice Q1 — Tool Overload & Context Bloat Under SLA
+A wealth-advisory assistant currently runs one Claude agent connected to **34 MCP tools** spanning portfolio analytics, tax-lot lookup, CRM notes, compliance disclosures, and calendar booking. Production traces show two problems: (1) a **21% tool-selection error rate** across similarly named tools, and (2) by turn 7, verbose tool payloads degrade attention to the client's initial risk-tolerance profile. End-to-end SLA is **6 seconds**.
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** directly fixes **tool overload** (4–6 tools per specialist) and **context pollution** (structured customer facts + isolated context) without debate overhead. **A** explodes cost/latency; **C & D** fail to address the structural root cause.
-> - **VI:** **B** xử lý trúng gốc rễ **quá tải tool** (mỗi nhánh chỉ cầm 4–6 tool) và **nhiễu ngữ cảnh** (truyền tóm tắt có cấu trúc thông tin khách hàng + ngữ cảnh tách biệt). **A** làm chậm và tốn tiền hơn; **C & D** không giải quyết vấn đề kiến trúc.
+Which architectural redesign best solves both issues without over-engineering?
+- **A.** Retain the single agent with all 34 tools, enable Extended Thinking on every turn so Claude deliberates more carefully over tool schemas, and re-inject the client's risk profile at the bottom of every tool output.
+- **B.** Replace the single agent with a 6-agent autonomous debate network (Planner, Portfolio, Tax, CRM, Compliance, Critic) passing full conversation transcripts between agents until the Critic approves the final output.
+- **C.** Place a lightweight **Router / Coordinator** in front of domain-scoped workflows or specialist subagents (each restricted to 4–6 relevant tools in an isolated context), passing an immutable structured client-constraint object and returning distilled JSON results.
+- **D.** Distribute the 34 tools evenly across 4 identical general-purpose subagents running in parallel fan-out so each subagent holds fewer than 10 tools and votes on the best response.
 
-### Practice Q2 — Parallel Write Race Condition
-You deploy 4 parallel subagents to audit and update customer records across a CRM database. Occasionally, two subagents overwrite each other's updates on the same customer account, corrupting status fields. What is the best architectural fix?
-- **A.** Tell each subagent in its system prompt: *"Do not overwrite another agent's CRM update."*
-- **B.** Restrict parallel subagents to **read-only analysis** returning proposed structured patches; have a single deterministic code layer (or serialized write coordinator with optimistic locking/idempotency) validate and apply updates to the CRM.
-- **C.** Double the number of subagents and use majority voting to overwrite the record again.
-- **D.** Switch the parallel subagents to a larger flagship model so they coordinate better via chat.
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: C**
+> - **Tại sao C đúng:** Giải quyết trúng cả 2 gốc rễ: **Tool Overload** (mỗi nhánh chỉ cầm 4–6 tool đúng nghiệp vụ) và **Context Bloat/Drift** (ngữ cảnh tách biệt + truyền đối tượng ràng buộc khách hàng bất biến + trả JSON cô đọng), đồng thời giữ độ trễ gọn trong SLA 6 giây.
+> - **Cú lừa ở A (Khá thuyết phục):** Giữ single agent + *Extended Thinking* + nhắc lại risk profile cuối tool output — nhưng **34 tool schema vẫn nằm chật ních trong context**, làm tăng độ trễ suy luận (đe dọa SLA 6s) mà không giảm độ nhiễu giữa các tool na ná nhau!
+> - **Cú lừa ở B:** Mô phỏng phòng ban con người + chuyền tay full transcript $\rightarrow$ nổ chi phí token, vỡ SLA 6s và dễ kẹt vòng lặp ping-pong với Critic.
+> - **Cú lừa ở D (Bẫy "Chia đều số lượng"):** Chia ngẫu nhiên 34 tool cho 4 subagent y hệt nhau mà **không phân theo miền nghiệp vụ** khiến mọi câu hỏi đều tốn gấp 4 lần chi phí gọi song song và không subagent nào có đủ bộ tool liên quan cùng một tác vụ!
 
-> [!success]- Answer & Rationale / Đáp án & Giải thích (Click to reveal)
-> **Correct Answer / Đáp án đúng: B**
-> - **EN:** **B** eliminates write race conditions structurally by keeping parallel workers **read-only** and serializing all writes through deterministic transactional code. **A & D** try to fix concurrency bugs with prompts; **C** worsens collisions.
-> - **VI:** **B** giải quyết triệt để lỗi ghi đè bằng kiến trúc: các subagent chạy song song **chỉ được đọc** và đề xuất bản vá dạng cấu trúc, còn toàn bộ việc ghi vào CRM đi qua **1 lớp code tuần tự duy nhất** có khóa/idempotency. **A & D** không thể dùng prompt để sửa lỗi đồng thời (concurrency); **C** càng dễ xung đột.
+### Practice Q2 — Context Drift & Parallel Write Race Condition
+A logistics platform runs a Coordinator with 3 parallel subagents inspecting supplier shipments (Customs, Carrier APIs, Warehouse Inventory) and updating an order's `risk_status` and `eta` in PostgreSQL. Audits uncover two production bugs: (1) subagents occasionally recommend air-freight rerouting despite an explicit `"no-air-freight"` contract rule in the original request, and (2) parallel subagents intermittently overwrite each other's `risk_status` updates on the same order row.
+
+Which fix structurally eliminates **both** failure modes?
+- **A.** Pass an immutable structured constraint envelope (`contract_constraints: ["no-air-freight"]`) explicitly into every subagent brief, restrict all 3 parallel subagents to **read-only** analysis returning proposed JSON patches, and funnel all PostgreSQL writes through a single deterministic transactional code layer.
+- **B.** Convert the parallel fan-out into a sequential handoff chain (`Customs → Carrier → Warehouse`) so only one subagent writes to PostgreSQL at a time, with each subagent writing a rich natural-language summary for the next agent.
+- **C.** Give all 3 parallel subagents read/write access to a shared natural-language scratchpad where each posts `"Locking Order #123"` before calling the DB write tool, and emphasize the `"no-air-freight"` rule in the Coordinator's system prompt.
+- **D.** Upgrade all 3 parallel subagents to the flagship reasoning model with `temperature = 0` so they retain contract constraints accurately and coordinate database status merges without overwriting prior updates.
+
+> [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
+> **Correct Answer / Đáp án đúng: A**
+> - **Tại sao A đúng:** Diệt tận gốc cả 2 lỗi: (1) chống **Context Drift** bằng gói ràng buộc có cấu trúc bất biến gửi thẳng tới mọi subagent; (2) chống **Write Race Condition** bằng cách khóa cả 3 subagent song song về **read-only** và tập trung mọi lệnh ghi DB vào **1 lớp code giao dịch (transactional) duy nhất**.
+> - **Cú lừa ở B (Cực kỳ dễ mắc!):** Chuyển sang chuỗi tuần tự đúng là hết ghi đè đồng thời, **NHƯNG** việc các agent tóm tắt bằng văn xuôi nối tiếp nhau lại làm **Context Drift ("tam sao thất bản") nặng hơn** và nhân độ trễ lên gấp 3 lần!
+> - **Cú lừa ở C:** Dùng scratchpad văn bản tự nhiên để "khóa" bản ghi **không có tính nguyên tử (atomic)** $\rightarrow$ race condition vẫn xảy ra! Hơn nữa nhấn mạnh ràng buộc chỉ ở Coordinator không ngăn được việc rớt thông tin xuống subagent.
+> - **Cú lừa ở D:** Model mạnh hơn hay `temperature = 0` không bao giờ sửa được lỗi ghi đè đồng thời ở tầng cơ sở dữ liệu phân tán!
 
 ---
 
