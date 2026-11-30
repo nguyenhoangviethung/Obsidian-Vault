@@ -43,13 +43,25 @@ flowchart TD
 
 ## 2. The 5 Composable Workflow Patterns — 5 Mẫu Workflow Chuẩn Anthropic
 
-| Pattern (EN) | How It Works (Cơ chế) | Best Used For (Khi nào dùng) | Trade-Off (Đánh đổi) |
-| :--- | :--- | :--- | :--- |
-| **1. Prompt Chaining** *(Chuỗi nối tiếp)* | Gọi LLM tuần tự (`Bước 1 → Code Gate → Bước 2 → Bước 3`), có kiểm tra giữa các bước | Tác vụ tách gọn thành các bước cố định (*Lập dàn ý $\rightarrow$ Kiểm tra ràng buộc $\rightarrow$ Viết bài $\rightarrow$ Dịch*) | Đổi **độ trễ cao hơn** lấy **độ chính xác cao hơn** ở từng bước |
-| **2. Routing** *(Định tuyến)* | Phân loại đầu vào trước rồi rẽ nhánh sang prompt chuyên biệt, workflow riêng hoặc **cỡ model phù hợp** (Haiku cho câu dễ, Sonnet/Opus cho câu khó) | Đầu vào đa dạng cần xử lý khác nhau (CSKH: hóa đơn vs. kỹ thuật vs. hoàn tiền; tối ưu chi phí theo độ khó) | Phụ thuộc độ chính xác bước phân loại; phân loại sai sẽ đi nhầm luồng |
-| **3. Parallelization** *(Song song hóa)* | Chạy nhiều lời gọi LLM cùng lúc:<br>• **Sectioning:** Chia việc độc lập chạy song song<br>• **Voting:** Chạy cùng 1 việc nhiều lần/nhiều góc nhìn | • *Sectioning:* Chạy kiểm duyệt an toàn song song với sinh câu trả lời; check bảo mật + hiệu năng + style cùng lúc<br>• *Voting:* Kiểm duyệt nội dung/bắt bug độ tin cậy cao | **Giảm mạnh thời gian chờ** (Sectioning) hoặc **tăng độ chắc chắn** (Voting), tốn thêm token chạy đồng thời |
-| **4. Orchestrator–Workers** *(Điều phối – Thực thi)* | 1 LLM trung tâm tự chia bài toán phức tạp thành các việc con không cố định sẵn, giao cho các Worker LLM rồi tổng hợp | Sửa code trên nhiều file chưa biết trước; nghiên cứu đa nguồn mà số nhánh thay đổi tùy câu hỏi | Linh hoạt hơn Parallelization cố định nhưng ít dự đoán hơn chuỗi tĩnh |
-| **5. Evaluator–Optimizer** *(Đánh giá – Tối ưu)* | LLM 1 sinh kết quả, LLM 2 chấm theo tiêu chí rõ ràng (*rubric*) và phản hồi để LLM 1 sửa theo vòng lặp | Dịch văn học, tối ưu SQL/code khó, soạn tài liệu tuân thủ có bộ tiêu chí chấm rõ ràng | Tăng latency & token theo mỗi vòng $\rightarrow$ **bắt buộc chặn `max_iterations`** |
+| Pattern (EN)                                         | How It Works (Cơ chế)                                                                                                                              | Best Used For (Khi nào dùng)                                                                                                                                                 | Trade-Off (Đánh đổi)                                                                                        |
+| :--------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
+| **1. Prompt Chaining** *(Chuỗi nối tiếp)*            | Gọi LLM tuần tự (`Bước 1 → Code Gate → Bước 2 → Bước 3`), có kiểm tra giữa các bước                                                                | Tác vụ tách gọn thành các bước cố định (*Lập dàn ý → Kiểm tra ràng buộc → Viết bài → Dịch*)                                              | Đổi **độ trễ cao hơn** lấy **độ chính xác cao hơn** ở từng bước                                             |
+| **2. Routing** *(Định tuyến)*                        | Phân loại đầu vào trước rồi rẽ nhánh sang prompt chuyên biệt, workflow riêng hoặc **cỡ model phù hợp** (Haiku cho câu dễ, Sonnet/Opus cho câu khó) | Đầu vào đa dạng cần xử lý khác nhau (CSKH: hóa đơn vs. kỹ thuật vs. hoàn tiền; tối ưu chi phí theo độ khó)                                                                   | Phụ thuộc độ chính xác bước phân loại; phân loại sai sẽ đi nhầm luồng                                       |
+| **3. Parallelization** *(Song song hóa)*             | Chạy nhiều lời gọi LLM cùng lúc:<br>• **Sectioning:** Chia việc độc lập chạy song song<br>• **Voting:** Chạy cùng 1 việc nhiều lần/nhiều góc nhìn  | • *Sectioning:* Chạy kiểm duyệt an toàn song song với sinh câu trả lời; check bảo mật + hiệu năng + style cùng lúc<br>• *Voting:* Kiểm duyệt nội dung/bắt bug độ tin cậy cao | **Giảm mạnh thời gian chờ** (Sectioning) hoặc **tăng độ chắc chắn** (Voting), tốn thêm token chạy đồng thời |
+| **4. Orchestrator–Workers** *(Điều phối – Thực thi)* | 1 LLM trung tâm tự chia bài toán phức tạp thành các việc con không cố định sẵn, giao cho các Worker LLM rồi tổng hợp                               | Sửa code trên nhiều file chưa biết trước; nghiên cứu đa nguồn mà số nhánh thay đổi tùy câu hỏi                                                                               | Linh hoạt hơn Parallelization cố định nhưng ít dự đoán hơn chuỗi tĩnh                                       |
+| **5. Evaluator–Optimizer** *(Đánh giá – Tối ưu)*     | LLM 1 sinh kết quả, LLM 2 chấm theo tiêu chí rõ ràng (*rubric*) và phản hồi để LLM 1 sửa theo vòng lặp                                             | Dịch văn học, tối ưu SQL/code khó, soạn tài liệu tuân thủ có bộ tiêu chí chấm rõ ràng                                                                                        | Tăng latency & token theo mỗi vòng → **bắt buộc chặn `max_iterations`**                         |
+
+> [!question] Crucial Distinction — Tại sao #4 (Orchestrator–Workers) & #5 (Evaluator–Optimizer) trông rất giống Autonomous Agent?
+> **EN:** Both #4 and #5 sit right at the upper boundary of **Workflows**, so they are easy to confuse with **Autonomous Agents**. The exact dividing line is **who controls the outer loop / topology** and whether the LLM **explores an external environment with open-ended tool calls**:
+>
+> **VI:** Mẫu #4 và #5 nằm sát ranh giới trên cùng của Workflow nên cực dễ nhầm với Autonomous Agent. Ranh giới phân tách chuẩn Anthropic nằm ở **ai cầm vô-lăng bộ khung luồng (Control Flow)**:
+>
+> | Tiêu chí phân biệt | Composable Workflow (#4 Orchestrator–Workers, #5 Evaluator–Optimizer) | Autonomous Agent (Agent Tự chủ) |
+> | :--- | :--- | :--- |
+> | **Ai vẽ khung đồ thị (Control Flow)?** | **Code của bạn viết cứng khung chạy từ đầu:**<br>• `#4`: `plan = Orchestrator()` → `for task in plan: Worker(task)` → `Synthesizer()` → **DỪNG**.<br>• `#5`: `while not pass: draft = Gen(); fb = Eval(draft)` → **DỪNG**. | **Chính LLM tự cầm vô-lăng vòng lặp mở:**<br>`while not done: action = LLM(state)` → gọi tool bất kỳ → đọc kết quả môi trường → tự quyết bước tiếp theo hoặc tự dừng. |
+> | **Độ mở của hành động** | LLM chỉ điền *nội dung* vào các **ô cố định** đã định trước (chia danh sách việc, hoặc viết ↔ chấm). Không tự ý gọi tool ngoài kịch bản. | LLM tự chọn **tool nào, thứ tự nào, bao nhiêu bước** — có thể quay đầu đổi chiến lược giữa chừng. |
+> | **Phản hồi môi trường thật** | Chủ yếu là **LLM trao đổi với LLM** trong khung cố định. | Nhận **grounded feedback từ môi trường thật** (chạy unit test, đọc stack trace, tra DB/log thực) để tự điều chỉnh kế hoạch. |
+> | **Hình ảnh dễ nhớ** | **Bếp trưởng chia đơn 1 lượt cho phụ bếp nấu rồi bưng lên** (#4), hoặc **tác giả ↔ biên tập viên sửa tối đa 3 vòng** (#5). | **Thám tử điều tra hiện trường:** đi tới đâu thu manh mối tới đó, tự quyết hướng đi tiếp theo cho tới khi phá án. |
 
 ---
 
@@ -80,13 +92,13 @@ Chỉ chọn **Autonomous Agent** khi hội đủ **cả 3 điều kiện**:
 
 ## 5. Exam Keywords & Traps — Bẫy đề thi Bài 1.3
 
-| Trap (Bẫy trong đề) | Why It Fails (Tại sao sai) | Correct Choice (Chọn đúng) |
-| :--- | :--- | :--- |
-| Chọn **Autonomous Agent** cho **Fixed SOP** | Tốn tiền, chậm, khó kiểm toán khi các bước đã cố định sẵn | Chọn **Workflow** (Chaining / Routing / Parallelization) |
-| Dùng **Prompt Chaining** (nối tiếp) cho các việc độc lập khi SLA thời gian gắt | Độ trễ bị cộng dồn (`T1 + T2 + T3`) | Dùng **Parallelization (Sectioning)** (`max(T1, T2, T3)`) |
-| Dùng **Evaluator–Optimizer** mà không có tiêu chí chấm rõ hoặc không có `max_iterations` | Vòng lặp sửa qua sửa lại vô nghĩa, đốt token | Đặt rubric rõ ràng + giới hạn vòng lặp |
-| Dùng **1 model đắt nhất cho mọi query** dù 70% là FAQ dễ | Lãng phí chi phí và chậm | Dùng **Routing** (phân loại để đẩy câu dễ sang model nhanh/rẻ) |
-| Triển khai **Autonomous Agent không có điều kiện dừng** | Nguy cơ lặp vô hạn, đội hóa đơn token | Luôn kèm **Bounded Execution** (`max_iterations`, budget, HITL) |
+| Trap (Bẫy trong đề)                                                                      | Why It Fails (Tại sao sai)                                | Correct Choice (Chọn đúng)                                      |
+| :--------------------------------------------------------------------------------------- | :-------------------------------------------------------- | :-------------------------------------------------------------- |
+| Chọn **Autonomous Agent** cho **Fixed SOP**                                              | Tốn tiền, chậm, khó kiểm toán khi các bước đã cố định sẵn | Chọn **Workflow** (Chaining / Routing / Parallelization)        |
+| Dùng **Prompt Chaining** (nối tiếp) cho các việc độc lập khi SLA thời gian gắt           | Độ trễ bị cộng dồn (`T1 + T2 + T3`)                       | Dùng **Parallelization (Sectioning)** (`max(T1, T2, T3)`)       |
+| Dùng **Evaluator–Optimizer** mà không có tiêu chí chấm rõ hoặc không có `max_iterations` | Vòng lặp sửa qua sửa lại vô nghĩa, đốt token              | Đặt rubric rõ ràng + giới hạn vòng lặp                          |
+| Dùng **1 model đắt nhất cho mọi query** dù 70% là FAQ dễ                                 | Lãng phí chi phí và chậm                                  | Dùng **Routing** (phân loại để đẩy câu dễ sang model nhanh/rẻ)  |
+| Triển khai **Autonomous Agent không có điều kiện dừng**                                  | Nguy cơ lặp vô hạn, đội hóa đơn token                     | Luôn kèm **Bounded Execution** (`max_iterations`, budget, HITL) |
 
 ---
 
