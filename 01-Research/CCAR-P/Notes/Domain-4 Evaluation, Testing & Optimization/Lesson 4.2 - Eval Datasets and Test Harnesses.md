@@ -43,10 +43,10 @@ Một Golden Dataset đạt chuẩn CCAR-P **không phải** tập hợp ngẫu 
 
 ## 2. Sourcing Data Safely: Real Logs vs. Synthetic Data — Nguồn Dữ liệu Chuẩn
 
-| Data Source (Nguồn dữ liệu) | Pros (Ưu điểm) | Risks & Mitigations (Rủi ro & Cách hóa giải) |
-| :--- | :--- | :--- |
-| **Anonymized Production Logs** | Phản ánh đúng ngôn ngữ lộn xộn, lỗi chính tả và phân phối thật của người dùng | **Rủi ro PII/Compliance:** Bắt buộc chạy pipeline **ẩn danh hóa / redaction** trước khi đưa vào kho eval |
-| **SME-Curated Examples** | Độ chính xác nghiệp vụ cao, bao phủ được các ca luật lệ hiếm gặp | Tốn thời gian chuyên gia → tập trung SME vào ca khó, ca ranh giới và duyệt đáp án mẫu |
+| Data Source (Nguồn dữ liệu)           | Pros (Ưu điểm)                                                                  | Risks & Mitigations (Rủi ro & Cách hóa giải)                                                                                                                  |
+| :------------------------------------ | :------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Anonymized Production Logs**        | Phản ánh đúng ngôn ngữ lộn xộn, lỗi chính tả và phân phối thật của người dùng   | **Rủi ro PII/Compliance:** Bắt buộc chạy pipeline **ẩn danh hóa / redaction** trước khi đưa vào kho eval                                                      |
+| **SME-Curated Examples**              | Độ chính xác nghiệp vụ cao, bao phủ được các ca luật lệ hiếm gặp                | Tốn thời gian chuyên gia → tập trung SME vào ca khó, ca ranh giới và duyệt đáp án mẫu                                                                         |
 | **Synthetic Data (Claude-generated)** | Mở rộng nhanh độ phủ cho kịch bản mới chưa ra mắt hoặc các biến thể adversarial | **Rủi ro Model Echo / Blindspot:** Model tự sinh đề và tự giải sẽ bỏ sót chính điểm mù của nó → **bắt buộc có Human SME kiểm duyệt** và trộn với dữ liệu thực |
 
 ---
