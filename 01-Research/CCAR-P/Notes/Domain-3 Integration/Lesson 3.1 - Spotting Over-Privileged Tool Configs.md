@@ -66,12 +66,12 @@ flowchart TD
 
 ## 3. Exam Keywords & Traps — Bẫy đề thi Bài 3.1
 
-| Trap (Bẫy trong đề) | Why It Fails (Tại sao sai) | Correct Mindset (Tư duy đúng) |
-| :--- | :--- | :--- |
-| **"Add a strict system prompt rule: 'Never execute DELETE or UPDATE in `run_sql`'"** | Prompt chỉ là hướng dẫn xác suất; Indirect Prompt Injection dễ dàng vượt qua, hoặc DB vẫn giữ quyền ghi | Loại bỏ `run_sql` tự do → thay bằng **parameterized read-only tool** + tài khoản DB chỉ có quyền `SELECT` |
-| **"Restrict parameters using JSON Schema `enum` and `maximum` so server validation isn't needed"** | JSON Schema chỉ hướng dẫn phía client/model; tool server vẫn có thể nhận payload sai từ lỗi tích hợp hoặc tấn công | **Defense in Depth:** Dùng JSON Schema cho model **VÀ** ép validation/allowlist cứng ở phía server |
-| **"Give the agent one versatile `http_fetch(url)` tool to integrate faster"** | Mở toang lỗ hổng **SSRF** (truy cập metadata cloud `169.254.169.254`, dịch vụ nội bộ) và tuồn dữ liệu qua query string (`?leak=...`) | Chỉ cấp tool đích danh tới **domain/endpoint allowlist** cố định, chặn outbound tùy ý |
-| **"Use a read-only agent? Then you don't need to worry about tool configs"** | Ngay cả tool "chỉ đọc" vẫn có thể quá quyền nếu đọc được bảng lương, PII toàn công ty, hoặc không giới hạn số dòng trả về | Áp PoLP cho cả Read Tools: giới hạn đúng tập bảng/cột cần thiết, giới hạn pagination/row cap |
+| Trap (Bẫy trong đề)                                                                                | Why It Fails (Tại sao sai)                                                                                                           | Correct Mindset (Tư duy đúng)                                                                             |
+| :------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| **"Add a strict system prompt rule: 'Never execute DELETE or UPDATE in `run_sql`'"**               | Prompt chỉ là hướng dẫn xác suất; Indirect Prompt Injection dễ dàng vượt qua, hoặc DB vẫn giữ quyền ghi                              | Loại bỏ `run_sql` tự do → thay bằng **parameterized read-only tool** + tài khoản DB chỉ có quyền `SELECT` |
+| **"Restrict parameters using JSON Schema `enum` and `maximum` so server validation isn't needed"** | JSON Schema chỉ hướng dẫn phía client/model; tool server vẫn có thể nhận payload sai từ lỗi tích hợp hoặc tấn công                   | **Defense in Depth:** Dùng JSON Schema cho model **VÀ** ép validation/allowlist cứng ở phía server        |
+| **"Give the agent one versatile `http_fetch(url)` tool to integrate faster"**                      | Mở toang lỗ hổng **SSRF** (truy cập metadata cloud `169.254.169.254`, dịch vụ nội bộ) và tuồn dữ liệu qua query string (`?leak=...`) | Chỉ cấp tool đích danh tới **domain/endpoint allowlist** cố định, chặn outbound tùy ý                     |
+| **"Use a read-only agent? Then you don't need to worry about tool configs"**                       | Ngay cả tool "chỉ đọc" vẫn có thể quá quyền nếu đọc được bảng lương, PII toàn công ty, hoặc không giới hạn số dòng trả về            | Áp PoLP cho cả Read Tools: giới hạn đúng tập bảng/cột cần thiết, giới hạn pagination/row cap              |
 
 ---
 
