@@ -74,12 +74,12 @@ flowchart TD
 
 ## 4. Exam Keywords & Traps — Bẫy đề thi Bài 2.2
 
-| Exam Trap (Bẫy) | Why It Fails (Tại sao sai) | Correct Architecture (Cách làm đúng) |
-| :--- | :--- | :--- |
-| **Concatenating raw user text directly into System Prompt** | Phá vỡ **Prompt Caching** + làm mờ ranh giới tin cậy (dễ bị Prompt Injection) | Giữ System Prompt tĩnh sạch; đặt dữ liệu user/RAG vào User message bọc **XML tags** |
-| **Adding stronger ALL-CAPS warnings (`"NEVER DO X!"`) to fix security leaks** | Vẫn mang tính xác suất, không vượt qua được kiểm toán bảo mật/adversarial testing | Chuyển kiểm soát sang **Code/Gateway/RBAC/Hooks** ngoài model |
-| **Negative-only instructions without telling Claude what TO do** | Chỉ cấm (*"Don't guess"*) mà không hướng dẫn fallback khiến model lúng túng | Luôn ghi rõ **hành vi mong muốn khi thiếu dữ liệu** (*"Trả về `status: insufficient_data` và liệt kê thông tin còn thiếu"*) |
-| **Editing prompts directly in a production DB/UI without versioning** | Không truy vết được lỗi hồi quy, không rollback được nhanh khi sự cố | Quản lý Prompt Template như **code trong Git**, có version ID và CI/CD eval |
+| Exam Trap (Bẫy)                                                               | Why It Fails (Tại sao sai)                                                        | Correct Architecture (Cách làm đúng)                                                                                        |
+| :---------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| **Concatenating raw user text directly into System Prompt**                   | Phá vỡ **Prompt Caching** + làm mờ ranh giới tin cậy (dễ bị Prompt Injection)     | Giữ System Prompt tĩnh sạch; đặt dữ liệu user/RAG vào User message bọc **XML tags**                                         |
+| **Adding stronger ALL-CAPS warnings (`"NEVER DO X!"`) to fix security leaks** | Vẫn mang tính xác suất, không vượt qua được kiểm toán bảo mật/adversarial testing | Chuyển kiểm soát sang **Code/Gateway/RBAC/Hooks** ngoài model                                                               |
+| **Negative-only instructions without telling Claude what TO do**              | Chỉ cấm (*"Don't guess"*) mà không hướng dẫn fallback khiến model lúng túng       | Luôn ghi rõ **hành vi mong muốn khi thiếu dữ liệu** (*"Trả về `status: insufficient_data` và liệt kê thông tin còn thiếu"*) |
+| **Editing prompts directly in a production DB/UI without versioning**         | Không truy vết được lỗi hồi quy, không rollback được nhanh khi sự cố              | Quản lý Prompt Template như **code trong Git**, có version ID và CI/CD eval                                                 |
 
 ---
 
