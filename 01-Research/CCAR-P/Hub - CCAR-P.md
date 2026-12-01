@@ -43,14 +43,19 @@ tags:
 ## Vault Navigation
 
 ### Domain Notes (`01-Research/CCAR-P/Notes/`)
-- [[Domain-1 Solution design & architecture]] (17%)
+- [x] [[Domain-1 Solution design & architecture]] (17%)
   - [[Lesson 1.1 - From Business Problem to Claude Solution]]
   - [[Lesson 1.2 - Designing the End-to-End Architecture]]
   - [[Lesson 1.3 - Augmented LLM, Workflow, or Agent]]
   - [[Lesson 1.4 - Multi-Agent Systems and Orchestration]]
   - [[Lesson 1.5 - Decomposing Complex Problems]]
   - [[Lesson 1.6 - Tying Solutions to Business Value]]
-- [ ] Domain-2 Models, Prompting & Context Engineering (13%)
+- [ ] [[Domain-2 Models, Prompting & Context Engineering]] (13%)
+  - [[Lesson 2.1 - Choosing a Claude Model by Trade-Off]]
+  - [[Lesson 2.2 - System Prompts, Templates and Guardrails]]
+  - [[Lesson 2.3 - Zero-Shot, Few-Shot and Chain-of-Thought]]
+  - [[Lesson 2.4 - Context Windows and Token Management]]
+  - [[Lesson 2.5 - Reuse with Caching, Modules and Skills]]
 - [ ] Domain-3 Integration (19%)
 - [ ] Domain-4 Evaluation, Testing & Optimization (16%)
 - [ ] Domain-5 Governance, Safety & Risk Management (14%)
