@@ -29,13 +29,13 @@ Một hệ thống Claude "xịn" về công nghệ nhưng tốn kém hơn giá 
 
 ### Translating Technical Metrics $\rightarrow$ Business KPIs — Dịch Chỉ số Kỹ thuật sang KPI Kinh doanh
 
-| Technical Metric *(Kỹ thuật)* | Business KPI *(Lãnh đạo / Kinh doanh)* |
-| :--- | :--- |
-| Token cost per request + cache hit rate | **Cost per resolved ticket / Unit economics (ROI)** *(Chi phí trên mỗi ticket)* |
-| P95 Latency / TTFT | **Conversion rate / Agent productivity (AHT)** *(Tỷ lệ chuyển đổi / Thời gian xử lý)* |
-| Precision / Recall on golden dataset | **Compliance penalties avoided / Rework hours saved** *(Tránh tiền phạt / Giảm giờ làm lại)* |
-| Hallucination rate / Citation accuracy | **Brand trust / Legal liability risk reduction** *(Uy tín thương hiệu / Giảm rủi ro pháp lý)* |
-| Escalation / Fallback rate to humans | **Net labor capacity unlocked (hours saved/week)** *(Số giờ nhân sự tiết kiệm thực tế)* |
+| Technical Metric *(Kỹ thuật)*           | Business KPI *(Lãnh đạo / Kinh doanh)*                                                        |
+| :-------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| Token cost per request + cache hit rate | **Cost per resolved ticket / Unit economics (ROI)** *(Chi phí trên mỗi ticket)*               |
+| P95 Latency / TTFT                      | **Conversion rate / Agent productivity (AHT)** *(Tỷ lệ chuyển đổi / Thời gian xử lý)*         |
+| Precision / Recall on golden dataset    | **Compliance penalties avoided / Rework hours saved** *(Tránh tiền phạt / Giảm giờ làm lại)*  |
+| Hallucination rate / Citation accuracy  | **Brand trust / Legal liability risk reduction** *(Uy tín thương hiệu / Giảm rủi ro pháp lý)* |
+| Escalation / Fallback rate to humans    | **Net labor capacity unlocked (hours saved/week)** *(Số giờ nhân sự tiết kiệm thực tế)*       |
 
 ---
 
