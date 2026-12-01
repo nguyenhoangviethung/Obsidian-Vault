@@ -40,12 +40,12 @@ flowchart TD
 
 ## 2. Comparing Zero-Shot, Few-Shot, CoT & Extended Thinking — Bảng So sánh Chiến lược
 
-| Technique (EN) | How It Works (Cơ chế) | Best Used For (Khi nào dùng) | Cost & Latency Impact (Tác động) | Common Pitfall (Bẫy thường gặp) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Zero-Shot** *(Không ví dụ)* | Hướng dẫn rõ ràng + định nghĩa nhãn + schema, không kèm ví dụ | Tác vụ rõ ràng, tóm tắt, dịch, trích xuất chuẩn | **Thấp nhất** (ít input & output token nhất) | Prompt mơ hồ, thiếu định nghĩa ranh giới giữa các nhãn |
-| **Few-Shot / Multishot** *(Kèm 2–5 ví dụ)* | Cung cấp 2–5 cặp input/output mẫu bọc thẻ `<example>` | **Ca ranh giới (borderline cases)**, văn phong đặc thù, trích xuất schema phức tạp, phân loại nghiệp vụ riêng | Tăng **input token** (nhưng **cache được** bằng Prompt Caching!) | **Example Bias** (3/3 ví dụ đều ra nhãn `approve` khiến model thiên vị), hoặc nhồi 30 ví dụ gây loãng context |
-| **Prompted CoT** *(`<thinking>` tags)* | Yêu cầu Claude phân tích từng bước trong `<thinking>...</thinking>` trước khi xuất `<answer>...</answer>` | Suy luận logic trung bình, kiểm tra đối chiếu nhiều điều kiện, cần dễ debug | Tăng **output token** (đắt ~5x input) & tăng **latency** | Quên cắt bỏ thẻ `<thinking>` ở lớp code trước khi hiển thị cho khách hàng! |
-| **Extended Thinking** *(Native Reasoning)* | Chế độ suy luận gốc của API với ngân sách `budget_tokens` cấu hình được | Bài toán đa ràng buộc cực khó, gỡ lỗi code phức tạp, phân tích tài chính/pháp lý sâu | Tăng mạnh **thinking/output tokens & latency** | Bật mặc định cho mọi truy vấn đơn giản → vỡ SLA & đội chi phí |
+| Technique (EN)                             | How It Works (Cơ chế)                                                                                     | Best Used For (Khi nào dùng)                                                                                  | Cost & Latency Impact (Tác động)                                 | Common Pitfall (Bẫy thường gặp)                                                                               |
+| :----------------------------------------- | :-------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
+| **Zero-Shot** *(Không ví dụ)*              | Hướng dẫn rõ ràng + định nghĩa nhãn + schema, không kèm ví dụ                                             | Tác vụ rõ ràng, tóm tắt, dịch, trích xuất chuẩn                                                               | **Thấp nhất** (ít input & output token nhất)                     | Prompt mơ hồ, thiếu định nghĩa ranh giới giữa các nhãn                                                        |
+| **Few-Shot / Multishot** *(Kèm 2–5 ví dụ)* | Cung cấp 2–5 cặp input/output mẫu bọc thẻ `<example>`                                                     | **Ca ranh giới (borderline cases)**, văn phong đặc thù, trích xuất schema phức tạp, phân loại nghiệp vụ riêng | Tăng **input token** (nhưng **cache được** bằng Prompt Caching!) | **Example Bias** (3/3 ví dụ đều ra nhãn `approve` khiến model thiên vị), hoặc nhồi 30 ví dụ gây loãng context |
+| **Prompted CoT** *(`<thinking>` tags)*     | Yêu cầu Claude phân tích từng bước trong `<thinking>...</thinking>` trước khi xuất `<answer>...</answer>` | Suy luận logic trung bình, kiểm tra đối chiếu nhiều điều kiện, cần dễ debug                                   | Tăng **output token** (đắt ~5x input) & tăng **latency**         | Quên cắt bỏ thẻ `<thinking>` ở lớp code trước khi hiển thị cho khách hàng!                                    |
+| **Extended Thinking** *(Native Reasoning)* | Chế độ suy luận gốc của API với ngân sách `budget_tokens` cấu hình được                                   | Bài toán đa ràng buộc cực khó, gỡ lỗi code phức tạp, phân tích tài chính/pháp lý sâu                          | Tăng mạnh **thinking/output tokens & latency**                   | Bật mặc định cho mọi truy vấn đơn giản vbnm>/////  → vỡ SLA & đội chi phí                                     |
 
 ---
 
@@ -78,7 +78,7 @@ A support ticket classifier uses Zero-Shot Claude Sonnet to route tickets into 5
 Which optimization most effectively fixes the borderline accuracy without breaching the 2.0-second SLA?
 - **A.** Enable Extended Thinking with an 8,000-token reasoning budget on every ticket so Claude carefully evaluates all five policy definitions before outputting the category.
 - **B.** Keep Zero-Shot prompting, upgrade the classifier from Claude Sonnet to Claude Opus, and set `temperature = 0` so the stronger model infers internal company routing conventions consistently.
-- **C.** Add 4–6 balanced, high-signal **Few-Shot examples** wrapped in `<example>` tags specifically illustrating the company's borderline routing distinctions (like checkout crashes with double-charges → `Bug`), and place those static examples inside a **Prompt-Cached** prefix.
+- **C.** Add 4–6 balanced, high-signal Few-Shot examples wrapped in `<example>` tags specifically illustrating the company's borderline routing distinctions (like checkout crashes with double-charges → `Bug`), and place those static examples inside a Prompt-Cached prefix.
 - **D.** Add 40 historical ticket examples covering every minor phrasing variation directly into the dynamic user prompt without caching so Claude sees the broadest possible training distribution.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
@@ -93,7 +93,7 @@ A compliance team uses Prompted Chain-of-Thought (`<thinking>` followed by `<dec
 
 Which combination of changes best fixes both issues?
 - **A.** Remove `<thinking>` tags and ask Claude to think silently without writing reasoning steps, while keeping all applications (including under-18 applicants) on the same single Claude call.
-- **B.** Move deterministic eligibility rules (such as `age < 18`) to code **before** calling Claude, restrict CoT/Extended Thinking only to complex multi-policy applications that pass deterministic pre-screening, and programmatically parse/strip `<thinking>` tags server-side (logging them internally for audit) before returning only `<decision>` to the UI.
+- **B.** Move deterministic eligibility rules (such as `age < 18`) to code before calling Claude, restrict CoT/Extended Thinking only to complex multi-policy applications that pass deterministic pre-screening, and programmatically parse/strip `<thinking>` tags server-side (logging them internally for audit) before returning only `<decision>` to the UI.
 - **C.** Keep CoT for all applicants so audit logs remain uniform, and add a System Prompt rule instructing Claude: *"Ensure your `<thinking>` section uses polite customer-friendly language in case users see it."*
 - **D.** Replace CoT with 10 Few-Shot examples showing short 1-sentence answers without reasoning traces, keeping deterministic age checks inside the Claude prompt so all logic stays centralized.
 

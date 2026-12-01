@@ -89,8 +89,8 @@ An enterprise SaaS support platform runs Claude Opus for all 120,000 daily custo
 
 Which architectural change best meets cost, latency, and accuracy constraints simultaneously?
 - **A.** Migrate 100% of queries from Claude Opus to Claude Haiku with Extended Thinking enabled so latency drops below 3.5 seconds while Extended Thinking compensates for complex contract exceptions.
-- **B.** Implement a **Model Cascading** pipeline where every query tries Haiku first, retries on Sonnet if confidence is below 0.85, and escalates to Opus if Sonnet fails validation, ensuring only hard cases pay Opus token prices.
-- **C.** Introduce a lightweight **Model Routing** classifier (Haiku/code) that dispatches straightforward FAQs to Haiku (or cached responses), standard RAG troubleshooting to Sonnet, and complex contract exceptions to Opus—validating every tier against a stratified Golden Dataset before rollout.
+- **B.** Implement a Model Cascading pipeline where every query tries Haiku first, retries on Sonnet if confidence is below 0.85, and escalates to Opus if Sonnet fails validation, ensuring only hard cases pay Opus token prices.
+- **C.** Introduce a lightweight Model Routing classifier (Haiku/code) that dispatches straightforward FAQs to Haiku (or cached responses), standard RAG troubleshooting to Sonnet, and complex contract exceptions to Opus—validating every tier against a stratified Golden Dataset before rollout.
 - **D.** Keep Claude Opus for all queries to guarantee zero accuracy degradation, and move all month-end support traffic to the Message Batch API to reduce token costs by 50%.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
@@ -105,7 +105,7 @@ Anthropic releases a newer, lower-cost Claude Sonnet snapshot. Your engineering 
 
 What should you recommend as Lead Architect?
 - **A.** Switch to the new Sonnet `latest` alias immediately in production with a 10% Canary Rollout so you capture cost savings right away and automatically receive future Anthropic quality improvements.
-- **B.** Pin the exact new Sonnet snapshot ID in staging, run your full **internal Golden Dataset regression suite** (measuring accuracy, citation faithfulness, refusal behavior, and P95 latency against the current Opus baseline), and migrate only if all compliance thresholds pass.
+- **B.** Pin the exact new Sonnet snapshot ID in staging, run your full internal Golden Dataset regression suite (measuring accuracy, citation faithfulness, refusal behavior, and P95 latency against the current Opus baseline), and migrate only if all compliance thresholds pass.
 - **C.** Keep the older Opus model permanently without evaluating the new Sonnet, because public benchmarks are unrelated to insurance workflows and a lower-tier model can never match an older flagship tier.
 - **D.** Run 20 representative insurance memos manually in the Anthropic Console Playground comparing both models side-by-side, and switch production if compliance reviewers prefer the new Sonnet outputs.
 

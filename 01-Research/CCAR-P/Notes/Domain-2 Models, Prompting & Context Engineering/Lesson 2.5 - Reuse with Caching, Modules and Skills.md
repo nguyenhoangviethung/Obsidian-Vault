@@ -102,7 +102,7 @@ How do I cancel my subscription?
 What is the root cause and the minimal fix that restores cache hits without losing time/user context?
 - **A.** The 12,000-token handbook exceeds the maximum size allowed for a single Prompt Cache block; split it into four 3,000-token chunks and attach `cache_control` to each chunk.
 - **B.** The 5-minute ephemeral TTL is expiring between requests at 300 requests/minute; upgrade the cache TTL to 1 hour and switch the model to Claude Haiku.
-- **C.** Dynamic per-request values (`Current UTC time` down to the second and `Session ID`) are placed at the **very start** of the System Prompt, breaking exact prefix matching on every call; move all static content (tool definitions, base instructions, 12,000-token handbook) **above** `cache_control`, and move dynamic metadata (`UTC time`, `Session ID`, `User Tier`) **after** the breakpoint in the User Message.
+- **C.** Dynamic per-request values (`Current UTC time` down to the second and `Session ID`) are placed at the very start of the System Prompt, breaking exact prefix matching on every call; move all static content (tool definitions, base instructions, 12,000-token handbook) above `cache_control`, and move dynamic metadata (`UTC time`, `Session ID`, `User Tier`) after the breakpoint in the User Message.
 - **D.** Prompt Caching only works on User Messages, not System Prompts; move the entire 12,000-token handbook into the final User Message after the customer's question.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
@@ -117,7 +117,7 @@ A conglomerate wants one unified internal Claude assistant serving HR, Legal, Pr
 
 Which architectural pattern solves accuracy, maintainability, and scalability best?
 - **A.** Keep all 35 playbooks in the single cached System Prompt, switch from Sonnet to Opus with Extended Thinking, and add XML headers instructing Claude to ignore irrelevant departments.
-- **B.** Refactor the 35 playbooks into modular **Skills (`SKILL.md`) using Progressive Disclosure** (plus shared core compliance Prompt Modules): expose only lightweight skill metadata (`name` + `description`) upfront, load the relevant Skill's full playbook and deterministic helper scripts on demand only when matched, and version/test each Skill independently in Git.
+- **B.** Refactor the 35 playbooks into modular Skills (`SKILL.md`) using Progressive Disclosure (plus shared core compliance Prompt Modules): expose only lightweight skill metadata (`name` + `description`) upfront, load the relevant Skill's full playbook and deterministic helper scripts on demand only when matched, and version/test each Skill independently in Git.
 - **C.** Fine-tune a single enterprise Claude model on all 35 playbooks so the rules live in model weights instead of the context window, eliminating prompt conflicts completely.
 - **D.** Disable Prompt Caching and dynamically concatenate all 35 playbooks in randomized order on every turn so no single department's instructions dominate attention bias.
 

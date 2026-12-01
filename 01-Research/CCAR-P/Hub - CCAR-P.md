@@ -56,11 +56,38 @@ tags:
   - [[Lesson 2.3 - Zero-Shot, Few-Shot and Chain-of-Thought]]
   - [[Lesson 2.4 - Context Windows and Token Management]]
   - [[Lesson 2.5 - Reuse with Caching, Modules and Skills]]
-- [ ] Domain-3 Integration (19%)
-- [ ] Domain-4 Evaluation, Testing & Optimization (16%)
-- [ ] Domain-5 Governance, Safety & Risk Management (14%)
-- [ ] Domain-6 Stakeholders & Lifecycle (14%)
-- [ ] Domain-7 Developer Productivity & Enablement (7%)
+- [ ] [[Domain-3 Integration]] (19%)
+  - [[Lesson 3.1 - Spotting Over-Privileged Tool Configs]]
+  - [[Lesson 3.2 - Auth and Authorization Gaps]]
+  - [[Lesson 3.3 - Accuracy vs Latency Trade-Offs]]
+  - [[Lesson 3.4 - Observability for Agents at Scale]]
+  - [[Lesson 3.5 - RAG Pipelines, Chunking and Indexing]]
+  - [[Lesson 3.6 - Choosing a Retrieval Strategy]]
+  - [[Lesson 3.7 - MCP, API-CLI or Agent-to-Agent]]
+  - [[Lesson 3.8 - Progressive vs Full Context Loading]]
+- [ ] [[Domain-4 Evaluation, Testing & Optimization]] (16%)
+  - [[Lesson 4.1 - Defining Evaluation Metrics]]
+  - [[Lesson 4.2 - Eval Datasets and Test Harnesses]]
+  - [[Lesson 4.3 - A-B Tests and Iteration]]
+  - [[Lesson 4.4 - Diagnosing Claude System Failures]]
+  - [[Lesson 4.5 - Token, Latency and Cost vs Performance]]
+  - [[Lesson 4.6 - Monitoring with Logs and Observability]]
+- [ ] [[Domain-5 Governance, Safety & Risk]] (14%)
+  - [[Lesson 5.1 - Guardrails and Safety Controls]]
+  - [[Lesson 5.2 - LLM Risks, Limits and Failure Modes]]
+  - [[Lesson 5.3 - Human-in-the-Loop Review]]
+  - [[Lesson 5.4 - Compliance - GDPR, HIPAA, FedRAMP]]
+  - [[Lesson 5.5 - Bias, Fairness and Transparency]]
+- [ ] [[Domain-6 Stakeholders & Lifecycle]] (14%)
+  - [[Lesson 6.1 - Structured Discovery and Requirements]]
+  - [[Lesson 6.2 - Presenting Decisions and Trade-Offs]]
+  - [[Lesson 6.3 - Feedback Loops, Expectations and SLAs]]
+  - [[Lesson 6.4 - Architecture Docs and Deployment Guides]]
+  - [[Lesson 6.5 - Guiding the Solution Lifecycle]]
+- [ ] [[Domain-7 Developer Productivity & Enablement]] (7%)
+  - [[Lesson 7.1 - Configuring Claude Code for a Team]]
+  - [[Lesson 7.2 - Improving Dev Workflows with AI]]
+  - [[Lesson 7.3 - Debugging Claude Code in Operations]]
 
 ### Core KeyNotes (`01-Research/CCAR-P/KeyNotes/`)
 - [[CCAR-P Glossary - Core Terms]]

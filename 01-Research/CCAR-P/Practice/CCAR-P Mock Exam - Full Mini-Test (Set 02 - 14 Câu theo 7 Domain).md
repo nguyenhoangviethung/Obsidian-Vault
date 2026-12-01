@@ -41,7 +41,7 @@ Một doanh nghiệp xây dựng trợ lý chăm sóc khách hàng bằng Claude
 Thay đổi kiến trúc nào giải quyết hiệu quả nhất vấn đề suy giảm chất lượng này mà vẫn giữ nguyên giá trị truy xuất?
 
 - **A.** Tăng tham số `max_tokens` của model để Claude có thể đọc và tái tạo đầy đủ toàn bộ payload trước khi đưa ra câu trả lời.
-- **B.** Thiết kế lại MCP tool để thực hiện **lọc phía server (server-side filtering), phân trang (pagination) và chunking**, chỉ trả về các trường dữ liệu đích hoặc bản tóm tắt súc tích thay vì payload thô nhiều megabyte.
+- **B.** Thiết kế lại MCP tool để thực hiện lọc phía server (server-side filtering), phân trang (pagination) và chunking, chỉ trả về các trường dữ liệu đích hoặc bản tóm tắt súc tích thay vì payload thô nhiều megabyte.
 - **C.** Tự động chèn lại toàn bộ khối system prompt vào cuối mỗi tin nhắn người dùng để ép model tuân thủ lại chỉ dẫn.
 - **D.** Loại bỏ hoàn toàn MCP và chuyển sang hệ thống vector-database RAG truyền thống với ngưỡng tương đồng (similarity threshold) cố định.
 
@@ -70,7 +70,7 @@ Với vai trò Principal Solution Architect, bạn nên trình bày **2 phát hi
 - **A.** Một số tool đã không được gọi lần nào trong 90 ngày lưu lượng gần nhất.
 - **B.** Router agent đề xuất sẽ làm phát sinh thêm một lần gọi model trên mỗi request đến.
 - **C.** Mô tả (tool descriptions) của các tool bị chồng chéo ngữ nghĩa giữa nhiều loại hồ sơ bồi thường trong cùng một bộ tool.
-- **D.** Toàn bộ 34 tool thực chất đang phục vụ **4 miền quy trình bồi thường tách biệt (four distinct claim workflow domains)** trong phạm vi triage.
+- **D.** Toàn bộ 34 tool thực chất đang phục vụ 4 miền quy trình bồi thường tách biệt (four distinct claim workflow domains) trong phạm vi triage.
 - **E.** Pattern router agent đã được tài liệu hóa rộng rãi trong nhiều tài liệu cộng đồng về agent.
 
 > [!success]- Đáp án & Phân tích bẫy (Bấm để mở)
@@ -97,9 +97,9 @@ Một tập đoàn tài chính triển khai trợ lý nội bộ trả lời câ
 Yêu cầu độ trễ truy vấn dưới **1.5 giây**. Tổ hợp thay đổi kiến trúc nào giải quyết triệt để cả hai lỗi trên?
 
 - **A.** Chuyển hoàn toàn sang tìm kiếm từ khóa BM25 để bắt mã chính xác, đồng thời dùng fixed-size chunking với overlap bằng 0 để tiết kiệm token.
-- **B.** Triển khai **Hybrid Search** kết hợp dense vector embeddings với sparse search (**BM25**) thông qua Reciprocal Rank Fusion (RRF), áp dụng **chunking theo cấu trúc tài liệu hoặc Contextual Retrieval**, và bổ sung bước **Cross-encoder Reranking**.
+- **B.** Triển khai Hybrid Search kết hợp dense vector embeddings với sparse search (BM25) thông qua Reciprocal Rank Fusion (RRF), áp dụng chunking theo cấu trúc tài liệu hoặc Contextual Retrieval, và bổ sung bước Cross-encoder Reranking.
 - **C.** Tăng kích thước mỗi chunk lên toàn bộ tài liệu để không bao giờ bị cắt đứt ngữ cảnh, và nâng `top_k` của vector search lên thật cao để Claude tự lọc nhiễu.
-- **D.** Loại bỏ hoàn toàn RAG và nạp toàn bộ 45,000 tài liệu vào **Prompt Cache** của Claude ở mỗi request.
+- **D.** Loại bỏ hoàn toàn RAG và nạp toàn bộ 45,000 tài liệu vào Prompt Cache của Claude ở mỗi request.
 
 > [!success]- Đáp án & Phân tích bẫy (Bấm để mở)
 > **Đáp án đúng:** **B**
@@ -123,10 +123,10 @@ Bạn đang thiết kế kiến trúc cho pipeline xử lý tài liệu theo lô
 
 Pattern kiến trúc nào phù hợp nhất và vì sao?
 
-- **A.** **Workflow pattern** (điều phối tuần tự tất định — sequential orchestration), vì các bước đã xác định rõ, dự đoán được, tối ưu hóa chi phí và tốc độ thực thi mà không cần vòng lặp tự chủ.
-- **B.** **Autonomous multi-agent pattern**, vì tách nhiệm vụ cho nhiều sub-agent độc lập sẽ giúp thích ứng tốt hơn với mọi ngoại lệ văn bản.
-- **C.** **Orchestrator-worker pattern**, vì việc chạy song song bước trích xuất và bước tóm tắt sẽ giảm thiểu tổng độ trễ.
-- **D.** **Human-in-the-loop agentic router**, vì tác vụ batch luôn cần vòng lặp tự sửa lỗi để tránh lỗi chèn dữ liệu vào database.
+- **A.** Workflow pattern (điều phối tuần tự tất định — sequential orchestration), vì các bước đã xác định rõ, dự đoán được, tối ưu hóa chi phí và tốc độ thực thi mà không cần vòng lặp tự chủ.
+- **B.** Autonomous multi-agent pattern, vì tách nhiệm vụ cho nhiều sub-agent độc lập sẽ giúp thích ứng tốt hơn với mọi ngoại lệ văn bản.
+- **C.** Orchestrator-worker pattern, vì việc chạy song song bước trích xuất và bước tóm tắt sẽ giảm thiểu tổng độ trễ.
+- **D.** Human-in-the-loop agentic router, vì tác vụ batch luôn cần vòng lặp tự sửa lỗi để tránh lỗi chèn dữ liệu vào database.
 
 > [!success]- Đáp án & Phân tích bẫy (Bấm để mở)
 > **Đáp án đúng:** **A**
@@ -147,7 +147,7 @@ Bạn đang rà soát một hệ thống nghiên cứu multi-agent gồm một *
 Cách khắc phục kiến trúc vững chắc nhất là gì?
 
 - **A.** Tăng kích thước context window toàn cục của Coordinator model để nó tự động chia sẻ ngầm toàn bộ kết quả tìm kiếm sang các sub-agent.
-- **B.** Chỉnh sửa tầng điều phối để truyền tường minh các **structured context artifacts** (ví dụ: JSON scratchpad hoặc state payload chứa đầy đủ các object nguồn và số liệu đã truy xuất) trực tiếp trong payload bàn giao cho Synthesis Sub-Agent.
+- **B.** Chỉnh sửa tầng điều phối để truyền tường minh các structured context artifacts (ví dụ: JSON scratchpad hoặc state payload chứa đầy đủ các object nguồn và số liệu đã truy xuất) trực tiếp trong payload bàn giao cho Synthesis Sub-Agent.
 - **C.** Thay toàn bộ hệ thống multi-agent bằng một prompt nguyên khối duy nhất chạy zero-shot một lần.
 - **D.** Thêm vòng lặp Evaluator-Optimizer ép Synthesis Sub-Agent tự đoán các con số bị thiếu cho đến khi vượt qua bước kiểm tra.
 
@@ -176,7 +176,7 @@ Một hệ thống multi-agent rà soát hợp đồng chạy trên Claude vừa
 Gói giải pháp kiến trúc nào phù hợp nhất?
 
 - **A.** Chuyển toàn bộ production sang Claude Haiku để kéo độ trễ xuống, thay toàn bộ chấm điểm tự động bằng kiểm duyệt con người (HITL) cho 100% lưu lượng, và dùng exact-string matching trên đầu ra cuối cùng.
-- **B.** Triển khai **component-level tracing & telemetry** (đo riêng thời gian thực thi và số token theo từng sub-agent/MCP tool), xây dựng **golden dataset gồm 200 hợp đồng lịch sử có các ca biên**, và thiết lập bộ **offline LLM-as-a-judge** dùng rubric đa tiêu chí có biện pháp chống **position bias / verbosity bias** chạy tự động trong CI/CD trước khi merge.
+- **B.** Triển khai component-level tracing & telemetry (đo riêng thời gian thực thi và số token theo từng sub-agent/MCP tool), xây dựng golden dataset gồm 200 hợp đồng lịch sử có các ca biên, và thiết lập bộ offline LLM-as-a-judge dùng rubric đa tiêu chí có biện pháp chống position bias / verbosity bias chạy tự động trong CI/CD trước khi merge.
 - **C.** Nạp toàn bộ lịch sử pháp lý nhiều năm vào mọi prompt, bật chế độ Extended Thinking liên tục không giới hạn ngân sách token cho mọi tác vụ con, và chạy A/B test trực tiếp trên 100% người dùng thật mà không cần baseline offline.
 - **D.** Gỡ bỏ MCP server, chuyển sang xuất file theo lô hàng đêm, và gộp tất cả thành một system prompt duy nhất.
 
@@ -205,7 +205,7 @@ Theo chuẩn kiến trúc CCAR-P, nhận định nào mô tả chính xác nhấ
 
 - **A.** Phải dừng vòng lặp agent dựa trên tín hiệu cấu trúc của API như `stop_reason` (`tool_use` so với `end_turn`), không được parse cụm từ ngôn ngữ tự nhiên trong text đầu ra.
 - **B.** Cần viết lại system prompt dài và nhấn mạnh hơn bằng chữ in hoa để đảm bảo Claude luôn gọi `verify_customer_identity` trước `issue_refund`.
-- **C.** Phải thực thi điều kiện tiên quyết (`verify_customer_identity` trước `issue_refund`) bằng **hook/gate lập trình tất định ở tầng code/API** và thay thế điểm tự tin tự khai báo của LLM bằng bước kiểm chứng tất định hoặc quy tắc ngưỡng dựa trên dữ liệu đã xác thực.
+- **C.** Phải thực thi điều kiện tiên quyết (`verify_customer_identity` trước `issue_refund`) bằng hook/gate lập trình tất định ở tầng code/API và thay thế điểm tự tin tự khai báo của LLM bằng bước kiểm chứng tất định hoặc quy tắc ngưỡng dựa trên dữ liệu đã xác thực.
 - **D.** Nên tăng `temperature` lên `0.9` để điểm tự tin tự báo cáo của model phản ánh sát xác suất thực tế hơn.
 
 > [!success]- Đáp án & Phân tích bẫy (Bấm để mở)
@@ -231,7 +231,7 @@ Theo chuẩn kiến trúc CCAR-P, nhận định nào mô tả chính xác nhấ
 Tổ hợp kiểm soát kiến trúc nào tuân thủ đúng nhất nguyên tắc Governance & Safety của CCAR-P?
 
 - **A.** Ghi rõ trong system prompt yêu cầu Claude bỏ qua mọi chỉ dẫn mâu thuẫn nằm trong file hóa đơn, đồng thời ghi log lại mỗi khi có yêu cầu chuyển khoản được tạo ra.
-- **B.** Tách biệt nghiêm ngặt về mặt cấu trúc (parse dữ liệu hóa đơn không tin cậy vào **strict data schema**), áp dụng nguyên tắc **least-privilege** cho các tool, và bắt buộc có **cổng phê duyệt Human-in-the-Loop (HITL) ở tầng lập trình** trước khi bất kỳ API thanh toán nào được thực thi.
+- **B.** Tách biệt nghiêm ngặt về mặt cấu trúc (parse dữ liệu hóa đơn không tin cậy vào strict data schema), áp dụng nguyên tắc least-privilege cho các tool, và bắt buộc có cổng phê duyệt Human-in-the-Loop (HITL) ở tầng lập trình trước khi bất kỳ API thanh toán nào được thực thi.
 - **C.** Giảm kích thước context window xuống nhỏ nhất có thể để hạn chế lượng văn bản bên ngoài model đọc được, kết hợp kiểm toán chọn mẫu hàng tháng sau khi đã thanh toán.
 - **D.** Cho toàn bộ hóa đơn đi qua một LLM nhỏ thứ hai để lọc các từ khóa mang tính tấn công prompt injection trước khi chuyển văn bản sang Claude.
 
@@ -289,7 +289,7 @@ Tháng trước, 2 lần vá prompt nóng trong ngày đã sửa được lỗi 
 Với vai trò Lead Architect, bạn nên quản trị vòng phản hồi và vòng đời thay đổi này như thế nào?
 
 - **A.** Gắn nút phản hồi trực tiếp trên giao diện pilot kết nối vào một pipeline tự động cho phép Claude tự viết lại system prompt của chính mình hàng ngày theo góp ý người dùng.
-- **B.** Thiết lập **quy trình đánh giá và cổng phát hành chính thức (formal evaluation & release gate)**: gom mọi yêu cầu thay đổi prompt và chạy bắt buộc qua bộ **regression test suite trên golden dataset nền** trước khi đẩy bản cập nhật lên môi trường pilot/production.
+- **B.** Thiết lập quy trình đánh giá và cổng phát hành chính thức (formal evaluation & release gate): gom mọi yêu cầu thay đổi prompt và chạy bắt buộc qua bộ regression test suite trên golden dataset nền trước khi đẩy bản cập nhật lên môi trường pilot/production.
 - **C.** Yêu cầu General Counsel phê duyệt bằng văn bản mọi thay đổi prompt hàng tuần và chỉ cấp quyền sửa prompt cho lãnh đạo cấp cao.
 - **D.** Khôi phục lại prompt ban đầu, đóng băng toàn bộ cập nhật trong suốt thời gian còn lại của pilot và yêu cầu luật sư tự sửa tay offline.
 
@@ -315,7 +315,7 @@ Tổ hợp quyết định kiến trúc nào đúng nhất theo nguyên tắc qu
 
 - **A.** Cập nhật ADR khẳng định đầu ra hoàn toàn tất định nhờ thiết lập `temperature=0.0`, rồi deploy thẳng lên 100% lưu lượng production bằng chiến lược blue-green.
 - **B.** Từ chối thẳng SLA mà không ghi nhận tài liệu, thay bằng hướng dẫn nội bộ nhóm và chạy canary deployment để bỏ qua quy trình theo dõi tuân thủ.
-- **C.** Cập nhật ADR để **trình bày minh bạch bản chất xác suất của LLM, các đánh đổi (trade-offs) và rủi ro tồn dư (residual risks)** thay vì cam kết điều không thể bảo chứng; đồng thời đề xuất lộ trình phát hành theo từng pha gồm **Shadow Testing** (chạy song song không trả về user) tiếp nối bằng **Canary Rollout** tỷ lệ nhỏ kèm guardrail đánh giá ngữ nghĩa tự động.
+- **C.** Cập nhật ADR để trình bày minh bạch bản chất xác suất của LLM, các đánh đổi (trade-offs) và rủi ro tồn dư (residual risks) thay vì cam kết điều không thể bảo chứng; đồng thời đề xuất lộ trình phát hành theo từng pha gồm Shadow Testing (chạy song song không trả về user) tiếp nối bằng Canary Rollout tỷ lệ nhỏ kèm guardrail đánh giá ngữ nghĩa tự động.
 - **D.** Chấp nhận ký SLA tất định để làm hài lòng stakeholder, rồi âm thầm gắn thêm một model dự phòng phía sau mà không ghi vào ADR.
 
 > [!success]- Đáp án & Phân tích bẫy (Bấm để mở)
@@ -342,10 +342,10 @@ Một doanh nghiệp vận hành nền tảng AI phục vụ 3 luồng tác vụ
 
 Sau khi đo chuẩn trên golden dataset, chiến lược phân bổ model tier và cấu hình suy luận nào thể hiện đúng triết lý kiến trúc của Anthropic nhất?
 
-- **A.** Dùng **Claude Opus** bật **Extended Thinking** với ngân sách token tối đa cho cả 3 luồng để đảm bảo chất lượng đồng đều và đơn giản hóa vận hành.
-- **B.** Dùng **Claude Haiku** cho Luồng 1 (không bật Extended Thinking để tối ưu tốc độ & chi phí); dùng **Claude Sonnet** (kết hợp **Extended Thinking** có giới hạn `budget_tokens` khi cần cho các ca khó) cho Luồng 2; và dành **Claude Opus** cho Luồng 3 có rủi ro nghiệp vụ tối cao.
-- **C.** Dùng **Claude Haiku** cho cả 3 luồng để tiết kiệm chi phí hạ tầng, sau đó dùng prompt ép model suy nghĩ kỹ hơn cho Luồng 3.
-- **D.** Dùng **Claude Sonnet** cho Luồng 1 nhưng bật Extended Thinking để tăng tốc độ phân loại JSON, còn Luồng 2 và Luồng 3 chuyển sang fine-tune model mã nguồn mở nhỏ.
+- **A.** Dùng Claude Opus bật Extended Thinking với ngân sách token tối đa cho cả 3 luồng để đảm bảo chất lượng đồng đều và đơn giản hóa vận hành.
+- **B.** Dùng Claude Haiku cho Luồng 1 (không bật Extended Thinking để tối ưu tốc độ & chi phí); dùng Claude Sonnet (kết hợp Extended Thinking có giới hạn `budget_tokens` khi cần cho các ca khó) cho Luồng 2; và dành Claude Opus cho Luồng 3 có rủi ro nghiệp vụ tối cao.
+- **C.** Dùng Claude Haiku cho cả 3 luồng để tiết kiệm chi phí hạ tầng, sau đó dùng prompt ép model suy nghĩ kỹ hơn cho Luồng 3.
+- **D.** Dùng Claude Sonnet cho Luồng 1 nhưng bật Extended Thinking để tăng tốc độ phân loại JSON, còn Luồng 2 và Luồng 3 chuyển sang fine-tune model mã nguồn mở nhỏ.
 
 > [!success]- Đáp án & Phân tích bẫy (Bấm để mở)
 > **Đáp án đúng:** **B**
@@ -375,7 +375,7 @@ Khi kiểm tra cấu trúc request payload gửi lên Anthropic API, kiến trú
 Nguyên nhân gốc rễ và cách sửa đúng nhất là gì?
 
 - **A.** Prompt Caching chỉ hoạt động khi toàn bộ nội dung request nhỏ hơn 4,096 token; cần cắt bớt bộ điều luật xuống dưới ngưỡng này.
-- **B.** Do các trường dữ liệu động (`timestamp` tới từng giây và `user_id`) được đặt **ở đầu prefix** trước điểm đánh dấu cache, làm thay đổi hash prefix trên mỗi request khiến cache bị vô hiệu hóa hoàn toàn. Cần di chuyển toàn bộ nội dung **tĩnh** (vai trò hệ thống, tool definitions, bộ điều luật 18,000 token) lên đầu tiên và đặt điểm `cache_control` ở cuối phần tĩnh, còn các dữ liệu động theo request đặt ở phía sau.
+- **B.** Do các trường dữ liệu động (`timestamp` tới từng giây và `user_id`) được đặt ở đầu prefix trước điểm đánh dấu cache, làm thay đổi hash prefix trên mỗi request khiến cache bị vô hiệu hóa hoàn toàn. Cần di chuyển toàn bộ nội dung tĩnh (vai trò hệ thống, tool definitions, bộ điều luật 18,000 token) lên đầu tiên và đặt điểm `cache_control` ở cuối phần tĩnh, còn các dữ liệu động theo request đặt ở phía sau.
 - **C.** Do Prompt Caching không hỗ trợ đồng thời với system prompt; phải chuyển toàn bộ bộ điều luật vào trường `assistant` message.
 - **D.** Cần gọi Batch API thay vì Synchronous API thì Prompt Caching mới tạo ra cache hit.
 
@@ -404,7 +404,7 @@ Một tổ chức kỹ thuật phần mềm đang triển khai **Claude Code** c
 Chiến lược nào vừa chuẩn hóa hiệu quả năng suất vừa tuân thủ tuyệt đối yêu cầu bảo mật?
 
 - **A.** Viết script onboarding sao chép thẳng file `~/.claude.json` cá nhân của kỹ sư senior vào thư mục home của cả 120 người, đồng thời lưu token dịch vụ nội bộ dạng plaintext trong file `.env` commit ở thư mục gốc repository.
-- **B.** Chuẩn hóa **cấu hình cấp dự án (project-level configuration)** được quản lý bằng version control trong repository (quy ước dự án như `CLAUDE.md`, project settings, custom slash commands/skills và định nghĩa MCP endpoints dùng chung), đồng thời nạp thông tin xác thực lúc chạy thông qua **biến môi trường cục bộ hoặc hệ thống quản lý bí mật (secret manager/vault)** mà không commit bất kỳ secret nào vào repo.
+- **B.** Chuẩn hóa cấu hình cấp dự án (project-level configuration) được quản lý bằng version control trong repository (quy ước dự án như `CLAUDE.md`, project settings, custom slash commands/skills và định nghĩa MCP endpoints dùng chung), đồng thời nạp thông tin xác thực lúc chạy thông qua biến môi trường cục bộ hoặc hệ thống quản lý bí mật (secret manager/vault) mà không commit bất kỳ secret nào vào repo.
 - **C.** Bắt buộc toàn bộ 120 lập trình viên chạy Claude Code qua một cloud sandbox container tập trung dù gây thêm độ trễ mạng 3 giây trên mỗi lần gọi tool.
 - **D.** Ban hành chính sách cấm toàn bộ MCP server tùy chỉnh và cấu hình theo dự án, chỉ cho phép chạy cấu hình mặc định để đảm bảo an toàn tối đa.
 

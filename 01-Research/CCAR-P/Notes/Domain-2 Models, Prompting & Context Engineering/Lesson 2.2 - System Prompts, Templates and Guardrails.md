@@ -90,7 +90,7 @@ An internal recruiting assistant retrieves candidate resumes from an ATS and sum
 
 Which combination of controls provides **defense-in-depth** aligned with CCAR-P best practices? *(Choose TWO.)*
 - **A.** Add an emphatic instruction in ALL CAPS at the end of the System Prompt telling Claude to ignore any system override attempts hidden inside candidate resumes.
-- **B.** Wrap untrusted resume text in explicit XML delimiters (e.g., `<candidate_resume>`) with clear instructions separating data from commands, AND strip/scope the summarizer's tool allow-list so it has **read-only** access and cannot invoke state-changing tools like `advance_candidate_to_offer` without deterministic code/HITL approval.
+- **B.** Wrap untrusted resume text in explicit XML delimiters (e.g., `<candidate_resume>`) with clear instructions separating data from commands, AND strip/scope the summarizer's tool allow-list so it has read-only access and cannot invoke state-changing tools like `advance_candidate_to_offer` without deterministic code/HITL approval.
 - **C.** Move the retrieved resume text into the System Prompt above the instructions so Claude processes the candidate profile before evaluating tool definitions.
 - **D.** Enforce a deterministic policy/authorization gate in the tool-execution backend/MCP server requiring an authenticated human hiring manager's explicit approval token before `advance_candidate_to_offer` can ever execute.
 

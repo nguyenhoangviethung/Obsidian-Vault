@@ -70,7 +70,7 @@ Nhóm của bạn vừa cập nhật prompt template và các ví dụ few-shot 
 Phương pháp đánh giá nào vững chắc và chuẩn kiến trúc nhất để triển khai?
 
 - **A.** Kiểm tra thủ công 3 đoạn code điển hình trong Anthropic Console Playground và deploy nếu thấy kết quả ổn.
-- **B.** Chạy pipeline đánh giá tự động trong CI/CD dựa trên một **golden dataset** gồm nhiều test case đa dạng, đánh giá đầu ra bằng các assertion lập trình sẵn kết hợp với **LLM-as-a-judge** để so sánh với phiên bản nền (baseline).
+- **B.** Chạy pipeline đánh giá tự động trong CI/CD dựa trên một golden dataset gồm nhiều test case đa dạng, đánh giá đầu ra bằng các assertion lập trình sẵn kết hợp với LLM-as-a-judge để so sánh với phiên bản nền (baseline).
 - **C.** Phát hành lên 100% lưu lượng production và theo dõi số lượng ticket khiếu nại của khách hàng trong 48 giờ đầu.
 - **D.** Chỉ đo mức giảm độ trễ token trung bình để kết luận việc tối ưu prompt đã thành công hay chưa.
 
@@ -93,7 +93,7 @@ Một công ty quản lý tài sản dùng Claude để soạn thảo bản ghi 
 Kiểm soát kiến trúc nào giảm thiểu trực tiếp và hiệu quả nhất rủi ro cụ thể này?
 
 - **A.** Fine-tune một model Claude riêng vào mỗi đêm dựa trên các memo lịch sử và bảng tính tài chính đã xác minh để model tự ghi nhớ cấu trúc dữ liệu định giá.
-- **B.** Triển khai pipeline RAG có yêu cầu trích dẫn nguồn chặt chẽ, kết hợp với **bước hậu kiểm tất định (deterministic post-processing validation)** tự động đối chiếu bằng code toàn bộ các con số được sinh ra với bản ghi gốc từ cơ sở dữ liệu đã truy xuất.
+- **B.** Triển khai pipeline RAG có yêu cầu trích dẫn nguồn chặt chẽ, kết hợp với bước hậu kiểm tất định (deterministic post-processing validation) tự động đối chiếu bằng code toàn bộ các con số được sinh ra với bản ghi gốc từ cơ sở dữ liệu đã truy xuất.
 - **C.** Chuyển workload sang vòng lặp multi-agent tự chủ: agent chính viết nháp, agent thứ hai phản biện giọng văn, agent thứ ba định dạng đầu ra.
 - **D.** Mở rộng system prompt để cảnh báo rõ: *"Cảnh báo: Không được ảo giác số liệu. Hãy kiểm tra kỹ toàn bộ dữ liệu tài chính trước khi xuất kết quả vì sai sót có thể gây thiệt hại tài chính nghiêm trọng."*
 
@@ -122,7 +122,7 @@ Bạn nên ưu tiên thực hiện **2** biện pháp tối ưu nào trước ti
 
 - **A.** Giảm số lượng đoạn dữ liệu bán hàng lịch sử được truy xuất trong mỗi lượt truy vấn.
 - **B.** Cắt bớt phần mở đầu chính sách để loại bỏ các điều khoản ít quan trọng khỏi prompt.
-- **C.** Bật **Prompt Caching** cho phần mở đầu chính sách tĩnh (6,000 token) xuyên suốt các request lặp lại.
+- **C.** Bật Prompt Caching cho phần mở đầu chính sách tĩnh (6,000 token) xuyên suốt các request lặp lại.
 - **D.** Chuyển toàn bộ workload sang dòng model Claude nhỏ hơn, nhanh hơn cho mọi truy vấn.
 - **E.** Cache các đoạn dữ liệu bán hàng thường xuyên được truy xuất dùng chung giữa nhiều truy vấn hàng ngày.
 
@@ -142,7 +142,7 @@ Một pipeline xử lý dữ liệu doanh nghiệp cần phân tích **50,000 t�
 
 Cách tiếp cận kiến trúc tối ưu nhất để triển khai workload này theo đúng best practices của Anthropic là gì?
 
-- **A.** Tinh chỉnh prompt theo cách tương tác trên một mẫu đại diện nhỏ để tối đa hóa tỷ lệ thành công ngay lần chạy đầu, sau đó xử lý toàn bộ 50,000 tài liệu qua **Batch API**.
+- **A.** Tinh chỉnh prompt theo cách tương tác trên một mẫu đại diện nhỏ để tối đa hóa tỷ lệ thành công ngay lần chạy đầu, sau đó xử lý toàn bộ 50,000 tài liệu qua Batch API.
 - **B.** Gửi ngay toàn bộ 50,000 tài liệu qua Batch API, phát hiện lỗi ở quy mô lớn rồi gửi lại những tài liệu bị lỗi.
 - **C.** Xử lý 50,000 tài liệu bằng Synchronous API để tinh chỉnh prompt linh hoạt cho từng tài liệu.
 - **D.** Bắt đầu gửi từng lô 5,000 tài liệu lên production để vừa chạy vừa học các dạng lỗi phát sinh.

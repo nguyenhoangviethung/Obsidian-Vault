@@ -108,10 +108,10 @@ Chỉ chọn **Autonomous Agent** khi hội đủ **cả 3 điều kiện**:
 An enterprise publishing platform screens every incoming investor press release through **three independent mandatory checks** before release: (1) brand-voice alignment, (2) factual claim verification against the approved quarterly earnings sheet, and (3) verification that the exact 42-word statutory safe-harbor footer appears verbatim. The current single mega-prompt misses subtle factual errors 18% of the time, while chaining all three checks sequentially averages 5.2 seconds—violating the **3.0-second editorial SLA**.
 
 Which architecture best resolves both accuracy and latency?
-- **A.** Implement an **Evaluator–Optimizer** loop where one Claude call evaluates all three checks and a second call refines the draft until passing, strictly bounded at 3 iterations.
-- **B.** Deploy an **Orchestrator–Workers** workflow where a lead Claude model dynamically decides which of the three compliance checks to trigger based on each press release's topic and length.
-- **C.** Use **Prompt Chaining** with a faster, smaller Claude model tier (Haiku) for all three sequential steps so total end-to-end latency drops below 3.0 seconds while keeping step isolation.
-- **D.** Use **Parallelization (Sectioning)** combined with deterministic code: verify the verbatim 42-word footer programmatically in code while running brand-voice alignment and factual claim verification as two concurrent focused Claude calls, then merge deterministically.
+- **A.** Implement an Evaluator–Optimizer loop where one Claude call evaluates all three checks and a second call refines the draft until passing, strictly bounded at 3 iterations.
+- **B.** Deploy an Orchestrator–Workers workflow where a lead Claude model dynamically decides which of the three compliance checks to trigger based on each press release's topic and length.
+- **C.** Use Prompt Chaining with a faster, smaller Claude model tier (Haiku) for all three sequential steps so total end-to-end latency drops below 3.0 seconds while keeping step isolation.
+- **D.** Use Parallelization (Sectioning) combined with deterministic code: verify the verbatim 42-word footer programmatically in code while running brand-voice alignment and factual claim verification as two concurrent focused Claude calls, then merge deterministically.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**

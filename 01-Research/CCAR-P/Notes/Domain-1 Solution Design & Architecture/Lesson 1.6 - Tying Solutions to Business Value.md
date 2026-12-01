@@ -114,8 +114,8 @@ Which recommendation reflects CCAR-P business-value principles?
 Your team built a Claude workflow that drafts prior-authorization medical necessity letters for nurses to submit to insurers. Offline golden-dataset evaluation reached 94% accuracy. Leadership wants real-world proof of handle-time savings with **zero regulatory exposure** before expanding to all 400 nurses.
 
 Which rollout strategy is most defensible?
-- **A.** Run a time-boxed **Shadow Mode** phase on live cases to compare AI drafts silently against nurse baselines with zero patient/insurer impact, then launch a narrow-scope **HITL Copilot pilot** with 20 nurses measuring handle-time reduction and edit rates before scaling.
-- **B.** Deploy directly to a 10% **Canary Rollout** where Claude automatically submits prior-authorization letters for low-value claims without nurse review, measuring insurer denial rates over 14 days to prove true end-to-end ROI.
+- **A.** Run a time-boxed Shadow Mode phase on live cases to compare AI drafts silently against nurse baselines with zero patient/insurer impact, then launch a narrow-scope HITL Copilot pilot with 20 nurses measuring handle-time reduction and edit rates before scaling.
+- **B.** Deploy directly to a 10% Canary Rollout where Claude automatically submits prior-authorization letters for low-value claims without nurse review, measuring insurer denial rates over 14 days to prove true end-to-end ROI.
 - **C.** Launch immediately to all 400 nurses in optional "beta copilot" mode with a prominent UI banner stating *"Verify all AI outputs before submission"*, gathering voluntary satisfaction surveys after 30 days.
 - **D.** Extend offline testing for 6 more months using 10,000 LLM-generated synthetic cases until offline accuracy reaches 99.9% before allowing any nurse to interact with the tool.
 
