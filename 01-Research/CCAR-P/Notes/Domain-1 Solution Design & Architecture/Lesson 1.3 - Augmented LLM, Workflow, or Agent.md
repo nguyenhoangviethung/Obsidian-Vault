@@ -108,10 +108,10 @@ Chỉ chọn **Autonomous Agent** khi hội đủ **cả 3 điều kiện**:
 An enterprise publishing platform screens every incoming investor press release through **three independent mandatory checks** before release: (1) brand-voice alignment, (2) factual claim verification against the approved quarterly earnings sheet, and (3) verification that the exact 42-word statutory safe-harbor footer appears verbatim. The current single mega-prompt misses subtle factual errors 18% of the time, while chaining all three checks sequentially averages 5.2 seconds—violating the **3.0-second editorial SLA**.
 
 Which architecture best resolves both accuracy and latency?
-- **A.** Implement an Evaluator–Optimizer loop where one Claude call evaluates all three checks and a second call refines the draft until passing, strictly bounded at 3 iterations.
-- **B.** Deploy an Orchestrator–Workers workflow where a lead Claude model dynamically decides which of the three compliance checks to trigger based on each press release's topic and length.
-- **C.** Use Prompt Chaining with a faster, smaller Claude model tier (Haiku) for all three sequential steps so total end-to-end latency drops below 3.0 seconds while keeping step isolation.
-- **D.** Use Parallelization (Sectioning) combined with deterministic code: verify the verbatim 42-word footer programmatically in code while running brand-voice alignment and factual claim verification as two concurrent focused Claude calls, then merge deterministically.
+- **A.** Implement an Evaluator–Optimizer loop where one Claude call evaluates all three compliance checks and a second call refines the press release draft until passing, bounded at 3 iterations.
+- **B.** Deploy an Orchestrator–Workers workflow where a lead Claude model dynamically decides which of the three mandatory compliance checks to trigger based on each release's topic and length.
+- **C.** Use Prompt Chaining with Claude Haiku across all three sequential compliance steps so total end-to-end editorial latency drops below 3.0 seconds while maintaining per-step prompt isolation.
+- **D.** Use Parallelization Sectioning with code: verify the verbatim 42-word footer programmatically, run brand-voice and factual checks as concurrent Claude calls, and merge results.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -122,10 +122,10 @@ Which architecture best resolves both accuracy and latency?
 
 ### Practice Q2 — Justifying an Autonomous Agent & Guardrails *(Choose TWO)*
 You are reviewing four enterprise proposals to determine when an **Autonomous Agent** is truly justified over a Workflow and what operational controls must accompany it. Which **two** statements align with CCAR-P best practices? *(Choose TWO.)*
-- **A.** An accounts-payable pipeline that parses vendor PDFs, matches PO numbers against SAP, checks 3-way tolerance rules, and queues variances for Finance review justifies an Autonomous Agent because it integrates across multiple enterprise systems.
-- **B.** A production incident root-cause investigator that queries logs, inspects unfamiliar microservice repositories, runs read-only diagnostics, and adapts its next hypothesis based on live telemetry findings justifies an Autonomous Agent because the step sequence is unpredictable and yields grounded feedback.
-- **C.** Once an Autonomous Agent achieves $\ge$ 95% accuracy on offline evaluations, removing `max_iterations` caps is recommended so the agent can resolve unusually complex production edge cases without premature truncation.
-- **D.** Any production Autonomous Agent must enforce bounded execution at the orchestration/code layer—including hard iteration limits, token/cost ceilings, least-privilege tool allow-lists, and deterministic human escalation when limits are reached.
+- **A.** An accounts-payable pipeline that parses vendor PDFs, matches PO numbers in SAP, checks 3-way tolerance rules, and queues variances for Finance justifies an Autonomous Agent across enterprise systems.
+- **B.** A production incident investigator that queries logs, inspects unfamiliar repos, runs read-only diagnostics, and adapts its next hypothesis from live telemetry justifies an Autonomous Agent.
+- **C.** Once an Autonomous Agent achieves $\ge$ 95% accuracy on offline evaluations, removing `max_iterations` caps lets it resolve complex production edge cases without premature truncation.
+- **D.** Production Autonomous Agents must enforce bounded execution in code with hard iteration limits, token ceilings, least-privilege tool allow-lists, and deterministic human escalation.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answers / Đáp án đúng: B và D**

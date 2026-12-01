@@ -100,10 +100,10 @@ Ghi log để gỡ lỗi AI là **con dao hai lưỡi** trong môi trường doa
 A telecom provider operates a Claude Sonnet billing-support assistant handling 250,000 queries per day under a strict **2.2-second P95 latency SLA**. Over ten days, standard APM dashboards remain green (`99.98% HTTP 200`, P95 latency `1.6s`), yet call-center supervisors suddenly report that **human agent escalations jumped by 38%** because customers say the bot quotes outdated roaming tariffs. Post-incident review shows a silent ingestion job stalled two weeks ago, leaving stale tariff chunks in the vector index.
 
 Which observability architecture would have detected this degradation rapidly **without violating the 2.2-second latency SLA**?
-- **A.** Insert a synchronous Claude Opus fact-checking judge directly in the live request path to grade 100% of responses against live billing APIs before sending answers to customers.
-- **B.** Tighten existing APM alerts to trigger on-call pages whenever HTTP `5xx` error rates exceed 0.1% or P95 API latency rises above 1.8 seconds.
-- **C.** Disable RAG indexing automation and require support analysts to manually inspect 500 live transcripts every Friday afternoon to check whether roaming tariffs appear current.
-- **D.** Instrument OpenTelemetry distributed traces tagging `index_version`, `prompt_version`, and retrieved `doc_ids`, pair real-time alerts on leading behavioral & freshness metrics (escalation rate, index staleness, refusal rate) with asynchronous sampled online evaluation (grading a stratified sample plus 100% of escalated traces out-of-band), and feed confirmed failure traces back into the Golden Dataset.
+- **A.** Insert a synchronous Claude Opus fact-checking judge directly in the live request path to verify 100% of responses against live billing APIs before returning answers to customers.
+- **B.** Tighten existing infrastructure APM alerting rules to page on-call engineers immediately whenever HTTP 5xx error rates exceed 0.1% or end-to-end P95 API latency climbs above 1.8 seconds.
+- **C.** Disable automated RAG index refreshes and require billing support analysts to manually review 500 live chat transcripts every Friday afternoon to verify whether roaming tariffs stay current.
+- **D.** Trace index_version and doc_ids via OpenTelemetry, alert on escalation and index-staleness spikes, run async sampled online evals on escalations, and add failures to the Golden Dataset.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -116,10 +116,10 @@ Which observability architecture would have detected this degradation rapidly **
 A healthcare technology company runs a multi-step Claude patient-intake agent subject to **HIPAA**. Last week, an unannounced deployment accidentally inserted a dynamic `request_timestamp` at line 1 of the system prompt and introduced a bug where a scheduling tool occasionally returned empty errors—causing Prompt Cache hit rate to plummet from **91% to 0%** and average agent steps per session to double from 2.4 to 5.1. Engineers say they could not debug the spike quickly because compliance blocked them from logging raw patient conversations.
 
 Which observability design resolves both the **rapid root-cause debugging gap** and **HIPAA compliance**?
-- **A.** Deploy a pre-persistence PHI/PII redaction and tokenization pipeline so structured OpenTelemetry traces log scrubbed payloads alongside rich non-PHI metadata (`prompt_version`, `model_snapshot_id`, `cache_read_tokens`, `step_count`, `stop_reason`, tool error codes), enforce RBAC + retention TTLs on trace access, and set automated anomaly alerts on cache-hit drops and agent step-count spikes.
-- **B.** Log full unredacted patient prompts and clinical intake payloads into a dedicated encrypted S3 bucket accessible to the entire engineering team for 365 days so any developer can replay exact failures immediately.
-- **C.** Strip all telemetry except daily Anthropic billing totals and HTTP status codes so zero clinical text ever enters observability systems, relying solely on weekly invoice reviews to spot cache or loop anomalies.
-- **D.** Move all logging logic into Claude's system prompt by instructing Claude to self-redact patient names and output a debug summary block inside every patient-facing response.
+- **A.** Redact PHI pre-persistence into RBAC/TTL-governed OpenTelemetry traces with prompt_version, cache_read_tokens, and step_count metadata, plus alerts on cache drops and step spikes.
+- **B.** Store full unredacted patient prompts and clinical intake payloads in a dedicated encrypted S3 bucket accessible to the entire engineering organization for 365 days for instant replay.
+- **C.** Strip all telemetry except daily Anthropic billing totals and HTTP status codes so zero clinical text enters observability tools, using weekly invoice reviews to catch cost spikes.
+- **D.** Move logging into Claude's system prompt by instructing the model to self-redact patient names and output a structured debug summary block inside every patient-facing response.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**

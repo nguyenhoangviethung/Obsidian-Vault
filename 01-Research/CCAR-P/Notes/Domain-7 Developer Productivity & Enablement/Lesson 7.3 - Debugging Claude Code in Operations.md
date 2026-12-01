@@ -100,10 +100,10 @@ flowchart TD
 A platform team built a custom Node.js local `stdio` MCP server to query internal service runbooks and deployed a shared `.mcp.json` that also enables 6 other MCP servers (totaling 74 tools across Jira, Confluence, GitHub, Datadog, Sentry, and Kubernetes). After rollout, engineers report two simultaneous issues: (1) the custom runbook MCP server works intermittently and frequently crashes with `Invalid JSON-RPC message` errors right after a developer added debug logging to trace slow queries, and (2) every new Claude Code session consumes ~48,000 input tokens on turn 1 before the engineer even reads a source file, causing sluggish responses and frequent wrong-tool selection.
 
 What are the two root causes and the exact operational fixes?
-- **A.** (1) The custom `stdio` MCP server is writing debug logs to `stdout`, corrupting the JSON-RPC framing—redirect all server logs to `stderr`; and (2) loading 74 eager MCP tool schemas globally causes severe tool-schema context bloat—inspect with `/context`, scope `.mcp.json` per repository to only required servers, and use deferred tool loading / Tool Search so unused tool schemas are not injected upfront.
-- **B.** (1) Node.js `stdio` MCP servers do not support concurrent requests and must be rewritten in Go using WebSockets; and (2) 48,000 initial tokens are caused by Git history indexing inside `.claude/`, which should be fixed by running `/compact` automatically via a `UserPromptSubmit` hook before turn 1.
-- **C.** (1) The `Invalid JSON-RPC message` error indicates expired OAuth refresh tokens on the local `stdio` transport—switch authentication to a shared static bearer token in `.mcp.json`; and (2) upgrade all developers from Sonnet to a 1M-context window tier so 48,000 tokens represent a smaller percentage of the window.
-- **D.** (1) The custom MCP server is exceeding Claude Code's 5-second `PreToolUse` timeout—disable hooks globally in `managed-settings.json`; and (2) enable Prompt Caching on the 74 MCP tools so initial token consumption drops to zero and tool-selection confusion is resolved.
+- **A.** Redirect `stdio` debug logs from `stdout` to `stderr` to fix JSON-RPC framing, then audit with `/context`, scope `.mcp.json` per repo, and enable deferred Tool Search for the 74 schemas.
+- **B.** Rewrite the Node.js `stdio` MCP server in Go with WebSockets for concurrency, and run `/compact` via a `UserPromptSubmit` hook before turn 1 to prune `.claude/` Git history tokens.
+- **C.** Replace expired local `stdio` OAuth refresh tokens with a shared static bearer token in `.mcp.json`, and upgrade developers to a 1M-context window tier to absorb the 48,000 initial tokens.
+- **D.** Disable hooks globally in `managed-settings.json` to clear `PreToolUse` timeouts, and enable Prompt Caching on the 74 MCP tools to zero out startup token usage and tool confusion.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**
@@ -116,10 +116,10 @@ What are the two root causes and the exact operational fixes?
 After enabling Claude Code across engineering and adding a nightly CI autofix job (`claude -p`), the FinOps and DevEx teams observe three operational alerts in their OpenTelemetry dashboard: (1) local engineers disabled their local git/Claude hooks because every single file edit stalled for ~75 seconds; (2) the nightly CI job spent $620 in a single night repeatedly retrying a failing integration test that could not connect to an expired staging database certificate; and (3) security reviewers noticed raw proprietary source code snippets appearing in the shared Datadog telemetry logs.
 
 Which remediation plan resolves all three operational failures?
-- **A.** Remove all hooks permanently to restore local speed, switch the nightly CI job from Sonnet to Haiku so each retry costs 80% less, and restrict Datadog dashboard access to senior engineers only while keeping full prompt/code logging enabled.
-- **B.** Move the full integration test suite from `PostToolUse` to `PreToolUse` so tests run before edits, increase the CI runner timeout to 4 hours so the agent has time to diagnose the certificate issue, and add a `CLAUDE.md` rule instructing Claude not to emit source code into telemetry.
-- **C.** Enable `--dangerously-skip-permissions` on both developer laptops and CI runners to eliminate hook overhead, cache the staging database responses in `.claude/settings.json`, and disable OpenTelemetry completely so no metrics or code can leak to Datadog.
-- **D.** Refactor `PostToolUse` hooks to run only fast targeted formatting/linting (≤ a few seconds on the modified file) while moving full test suites to `Stop` hooks or CI; harden the headless CI job with a preflight DB healthcheck, `--max-turns` / `--max-budget-usd` hard caps, and structured fatal-error exits; and configure OpenTelemetry to emit operational metrics/events only (tokens, cache ratios, latency, exit codes) with prompt/code payload logging disabled.
+- **A.** Remove all hooks permanently to restore local edit speed, switch the nightly CI job from Sonnet to Haiku so retries cost 80% less, and restrict Datadog access while keeping full code logging.
+- **B.** Move full integration tests from `PostToolUse` to `PreToolUse`, extend the CI runner timeout to 4 hours to debug the certificate, and add a `CLAUDE.md` rule blocking source code in telemetry.
+- **C.** Enable `--dangerously-skip-permissions` on laptops and CI runners to eliminate hook lag, cache staging DB responses in `.claude/settings.json`, and disable OpenTelemetry completely in Datadog.
+- **D.** Limit `PostToolUse` to fast linting with full tests in `Stop`/CI, add a DB preflight check, `--max-turns`, budget caps, and fatal exits, and disable OTel prompt and code payload logging.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**

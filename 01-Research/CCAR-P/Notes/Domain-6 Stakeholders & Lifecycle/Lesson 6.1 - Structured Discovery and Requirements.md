@@ -80,10 +80,10 @@ Khi các bên kéo về nhiều hướng đối lập (VD: *VP Sales muốn AI t
 A global insurer's VP of Claims sponsors a Claude-powered claims-triage assistant to cut manual intake time by 40% within 16 weeks. In week 1, the VP insists on skipping cross-functional workshops and immediately building a 3-week prototype with claims adjusters so leadership can "see momentum," promising to loop in Legal, Information Security, and Enterprise Data Engineering once the prototype looks promising.
 
 What is the strongest CCAR-P architectural response?
-- **A.** Agree to the 3-week prototype using production claims exports from the adjusters' local machines so the demo proves real accuracy immediately, then present the working demo to Legal and InfoSec to accelerate their approval.
-- **B.** Push back constructively and run a concise, time-boxed structured discovery first—establishing a RACI that includes Legal, InfoSec, Data Owners, SRE, and frontline adjusters to lock hard NFRs (PHI/PII boundaries, auditability, data residency, access paths), capture current-state baselines via shadowing, and use only approved synthetic/de-identified data for any early feasibility spike.
-- **C.** Defer frontline adjuster interviews until Legal and InfoSec spend 8 weeks drafting a comprehensive enterprise AI governance policy, ensuring zero rework before any engineering discussion begins.
-- **D.** Build the prototype on a standalone third-party SaaS wrapper outside the company's VPC so InfoSec reviews do not apply during discovery, then rewrite the solution internally once the VP secures full Phase 2 funding.
+- **A.** Build the 3-week prototype using production claims exports from adjusters' local machines to validate real accuracy early, then present the demo to Legal and InfoSec to speed up approval.
+- **B.** Run a time-boxed structured discovery with a RACI covering Legal, InfoSec, Data Owners, SRE, and adjusters, locking hard NFRs, shadowing baselines, and synthetic-data spikes.
+- **C.** Defer frontline adjuster interviews while Legal and InfoSec spend 8 weeks drafting a comprehensive enterprise AI governance policy, preventing early rework before engineering discussions start.
+- **D.** Deploy the prototype on a standalone third-party SaaS wrapper outside the corporate VPC to defer InfoSec reviews during discovery, then rebuild the system internally after Phase 2 funding.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
@@ -99,10 +99,10 @@ Six weeks into discovery for an internal Claude procurement assistant, three dep
 - **Legal** mandates that no external vendor communication or financial commitment may occur without human counsel approval and immutable audit logging.
 
 How should you finalize the requirements specification before architecture sign-off?
-- **A.** Include all three requests in Phase 1 using a single autonomous multi-agent system with detailed system prompt instructions warning Claude to check Finance thresholds and respect Legal policies before emailing vendors.
-- **B.** Drop Legal's audit and approval requirement for renewals under $50,000 by majority vote between Procurement and Finance, since both business units jointly fund the project budget.
-- **C.** Pause requirements sign-off indefinitely until Procurement, Finance, and Legal independently submit unified, conflict-free user stories without architect facilitation.
-- **D.** Lock Phase 1 around the bounded, high-ROI vendor-risk summarization use case with measurable baseline-to-target acceptance criteria and Legal's immutable audit NFRs; document autonomous vendor email negotiation and ERP writes as explicit Out-of-Scope (Non-Goals) for Phase 1, logging them as a separate future phase subject to Legal/HITL governance review.
+- **A.** Combine all three requests into a Phase 1 autonomous multi-agent workflow, using strict system prompt rules instructing Claude to verify Finance limits and Legal policies before emailing vendors.
+- **B.** Waive Legal's mandatory counsel approval and immutable audit logging for renewals under $50,000 via majority vote between Procurement and Finance, as those two units jointly fund the project.
+- **C.** Pause requirements sign-off indefinitely until Procurement, Finance, and Legal independently resolve their disputes and submit unified, conflict-free user stories without architect facilitation.
+- **D.** Scope Phase 1 to vendor-risk summarization with measurable baseline targets and Legal audit NFRs, logging autonomous vendor emails and ERP writes as Out-of-Scope for a future HITL phase.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**

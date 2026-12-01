@@ -70,10 +70,10 @@ flowchart TD
 An autonomous IT troubleshooting agent runs 15–20 tool calls per incident (querying logs, Kubernetes pods, and metrics APIs). Each raw API call returns 4,000–8,000 tokens of verbose JSON metadata. By turn 12, incident resolution accuracy drops sharply, input token bills explode quadratically, and the agent frequently forgets the operator's initial constraint (*"Do NOT restart production database pods"*).
 
 Which architectural redesign best fixes accuracy, cost, and safety simultaneously?
-- **A.** Switch to a larger context-window model variant and implement a simple Sliding Window keeping only the last 5 turns so token costs remain flat and the context never fills up.
-- **B.** Add a deterministic Tool Output Pruning middleware that strips noisy metadata fields before returning compact summaries to the model, use Structured Context Compaction to compress older investigation turns while preserving an immutable `hard_constraints` header, AND enforce the *"no DB pod restart"* rule as a hard code/permission block on the Kubernetes tool.
-- **C.** Enable Prompt Caching across the growing 120,000-token raw JSON trajectory so input costs drop by 90% without altering any tool outputs or message history.
-- **D.** Increase `max_tokens` on every turn and append a reminder *"Remember all constraints from turn 1"* to every user message while keeping raw API logs intact for full fidelity.
+- **A.** Switch to a larger context-window model variant and apply a simple Sliding Window keeping only the last 5 turns so token costs remain flat and the context window never fills up.
+- **B.** Add deterministic Tool Output Pruning middleware for compact summaries, use Structured Context Compaction keeping an immutable constraint header, and enforce a hard RBAC block on DB restarts.
+- **C.** Enable Prompt Caching across the growing 120,000-token raw JSON tool trajectory so input token bills drop by 90% without altering any raw tool outputs or conversation history.
+- **D.** Increase `max_tokens` on every agent turn and append a reminder to follow turn-1 constraints to each user message while preserving raw API logs untouched for full fidelity.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
@@ -86,10 +86,10 @@ Which architectural redesign best fixes accuracy, cost, and safety simultaneousl
 A corporate legal team queries a **single 35-page M&A master agreement (~28,000 tokens)** roughly 400 times per week during a 6-week deal negotiation. Questions require cross-referencing definitions in Section 1 against indemnity exceptions in Section 14 and schedules in Appendix C. The agreement is updated only once per week, and all 12 deal lawyers share identical access permissions.
 
 Which context strategy is most accurate and cost-effective?
-- **A.** Build a full hybrid RAG pipeline splitting the 35-page PDF into 300-token chunks with vector embeddings and BM25, retrieving the top 5 chunks per query to minimize input tokens.
-- **B.** Pass the entire 28,000-token agreement in the static prefix with Prompt Caching enabled (re-invalidating naturally on the weekly revision), avoiding chunking-boundary loss while enabling holistic cross-section legal reasoning at low cached input cost.
-- **C.** Fine-tune a custom Claude model every week on the latest 35-page agreement so lawyers can ask zero-context questions with minimal latency.
-- **D.** Pre-summarize the 35-page agreement into a 1,500-token executive abstract and answer all lawyer questions strictly from that summary to cut token spend by 95%.
+- **A.** Build a hybrid RAG pipeline splitting the 35-page PDF into 300-token chunks with vector embeddings and BM25 search, retrieving the top 5 chunks per query to minimize input tokens.
+- **B.** Pass the full 28,000-token agreement inside a Prompt-Cached static prefix for cross-section legal queries, refreshing the cache naturally on each weekly document revision.
+- **C.** Fine-tune a custom Claude model each week on the revised 35-page M&A agreement so deal lawyers can submit zero-context legal queries with minimal inference latency overhead.
+- **D.** Pre-summarize the 35-page master agreement into a 1,500-token executive abstract and answer all lawyer negotiation questions strictly from that abstract to cut token spend by 95%.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**

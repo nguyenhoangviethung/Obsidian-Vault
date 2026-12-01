@@ -109,10 +109,10 @@ flowchart TD
 A global SaaS provider runs an interactive customer billing assistant with a strict **P95 latency SLA of 3.5 seconds**. On the 1st of every month, traffic spikes 8x causing frequent `HTTP 429` errors. Profiling shows **65%** of spike queries ask variations of 15 recurring generic billing-cycle FAQs, while **35%** are personalized account queries referencing an identical 9,000-token billing handbook and live account balances.
 
 Which architectural change best resolves the spikes while respecting SLA and data-isolation constraints?
-- **A.** Route month-end burst traffic through the Message Batch API with an asynchronous webhook push to the chat widget, while enabling Prompt Caching on the 9,000-token handbook to reduce token consumption.
-- **B.** Deploy a global semantic response cache across all customer billing queries with a 24-hour TTL so repeated billing questions return instantly, and apply exponential backoff with jitter on cache misses.
-- **C.** Cache only non-personalized static billing FAQs at the application layer, enable Prompt Caching on the static 9,000-token handbook for personalized queries, and apply exponential backoff with jitter plus a circuit breaker falling back to static help articles and human chat.
-- **D.** Pre-warm a secondary open-weight LLM cluster inside your VPC to automatically absorb overflow requests whenever Anthropic returns `HTTP 429`, reusing the exact same system prompt for seamless failover.
+- **A.** Route month-end burst traffic through the Message Batch API with an asynchronous webhook push to the customer chat widget, while enabling Prompt Caching on the 9,000-token billing handbook.
+- **B.** Deploy a global semantic response cache across all customer billing queries with a 24-hour TTL so repeated billing questions return instantly, applying exponential backoff with jitter on misses.
+- **C.** Cache only non-personalized billing FAQs at the app layer, apply Prompt Caching to the 9,000-token handbook, and use jittered backoff plus a circuit breaker to static help and human chat.
+- **D.** Pre-warm a secondary open-weight LLM cluster inside your private VPC to absorb overflow requests whenever Anthropic returns `HTTP 429`, reusing the identical system prompt for failover.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -125,10 +125,10 @@ Which architectural change best resolves the spikes while respecting SLA and dat
 A clinical pharmacy app uses Claude to convert physician discharge notes into patient-friendly medication schedules. Regulatory compliance strictly forbids displaying **any unverified dosage or drug-interaction claim** to a patient, even transiently. Product managers also want to minimize user-perceived wait time.
 
 Which response boundary design is architecturally defensible?
-- **A.** Generate a structured JSON schedule server-side without streaming to the patient UI, run deterministic code verifying every drug name, dosage, and interaction flag against the EHR/pharmacy database while showing a progress indicator, and render only validated schedules (escalating mismatches to a pharmacist).
-- **B.** Stream tokens directly to the patient UI using `temperature = 0` and Extended Thinking to maximize precision, while running an asynchronous post-validator that retracts and replaces the card within 500ms if a dosage discrepancy is detected.
-- **C.** Stream the narrative explanation immediately to optimize TTFT while holding back only numeric dosage fields in placeholders until a parallel LLM-as-a-judge confirms the extracted numbers match the physician's note.
-- **D.** Fine-tune a dedicated model on 50,000 pharmacist-approved discharge summaries so dosage formatting is internalized, enabling safe direct token streaming without server-side validation delay.
+- **A.** Generate structured JSON server-side without streaming, verify drugs, dosages, and interactions deterministically against EHR/pharmacy DBs with a progress bar, and escalate mismatches.
+- **B.** Stream tokens directly to the patient UI with `temperature = 0` and Extended Thinking, while an asynchronous post-validator retracts and replaces the card within 500ms on dosage mismatches.
+- **C.** Stream the narrative explanation immediately to improve TTFT while holding numeric dosage fields in placeholders until a parallel LLM-as-a-judge confirms they match the physician's note.
+- **D.** Fine-tune a dedicated clinical model on 50,000 pharmacist-approved discharge summaries so dosage formatting is internalized, enabling direct token streaming without server-side validation.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**

@@ -87,10 +87,10 @@ Phân rã là một bài toán **đánh đổi (trade-off)**, không phải cứ
 A property-insurance claims pipeline uses one 3,800-token mega-prompt on Claude Opus to: (1) extract damage items from adjuster field notes, (2) verify policy coverage exclusions, (3) compute depreciation and deductible math, and (4) generate a customer settlement letter. Overall pass rate dropped from 89% to 76% after a minor tone update, and engineers cannot isolate which sub-task regressed.
 
 What is the strongest architectural remedy?
-- **A.** Roll back the tone update, add 15 diverse few-shot end-to-end claim examples to the single prompt, and keep all four steps together so cross-step context is preserved in one inference call.
-- **B.** Keep the single prompt structure but attach an LLM-as-a-judge after the settlement letter to score overall accuracy and automatically re-run the mega-prompt up to 5 times whenever scores fall below 85%.
-- **C.** Decompose the pipeline into 9 sequential Claude Opus calls—one per field and letter paragraph—passing free-form text summaries between steps so engineers can inspect every sentence individually.
-- **D.** Decompose into bounded stages with strict JSON contracts: extract damage items in a focused Claude call, move depreciation/deductible math to deterministic code, evaluate policy exclusions in an isolated stage, and draft the letter grounded in validated stage outputs—with independent evals per stage.
+- **A.** Roll back the tone update, add 15 diverse few-shot end-to-end claim examples to the single prompt, and keep all four steps together so cross-step context remains in one inference call.
+- **B.** Keep the single mega-prompt and attach an LLM-as-a-judge after the settlement letter to score overall accuracy and automatically retry up to 5 times whenever scores fall below 85%.
+- **C.** Decompose the pipeline into 9 sequential Claude Opus calls, one per field and letter paragraph, passing free-form text summaries between steps so engineers inspect every sentence.
+- **D.** Decompose into JSON-contract stages with per-stage evals: extract damage in Claude, run depreciation math in code, check exclusions separately, and draft from validated outputs.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -103,10 +103,10 @@ What is the strongest architectural remedy?
 A live e-commerce support router must classify incoming customer messages under a **1.8-second P95 SLA**. Each short 2-sentence message requires extracting 5 tightly coupled metadata fields: `language`, `intent`, `sentiment`, `urgency_level`, and `order_id`. An engineer proposes splitting these into **5 sequential Claude Haiku calls** so that *"every field has one clear test."*
 
 Why should you reject this proposal?
-- **A.** Because `sentiment` and `intent` are deterministic classification tasks that belong in regular expressions rather than Claude calls.
-- **B.** Because splitting 5 tightly coupled fields over one short message into 5 sequential LLM calls causes over-decomposition—compounding network latency and repeated input token costs to breach the 1.8s SLA when a single Structured Output call (plus deterministic regex validation on `order_id`) achieves both speed and per-field evaluation.
-- **C.** Because Claude Haiku cannot reliably maintain JSON schema conformance across chained stages, requiring 5 sequential Claude Opus calls instead.
-- **D.** Because sequential prompt chaining is only architecturally valid inside an Autonomous Agent with dynamic tool selection, not inside a static workflow.
+- **A.** Treating `sentiment` and `intent` as LLM tasks adds latency; both are deterministic classification rules that belong in regular expressions over short customer support messages.
+- **B.** Splitting 5 coupled fields into 5 sequential calls causes over-decomposition that breaches the 1.8s SLA; one Structured Output call plus `order_id` regex stays fast and testable.
+- **C.** Running Claude Haiku across chained extraction stages fails to preserve JSON schema conformance reliably, requiring 5 sequential Claude Opus calls to maintain field accuracy.
+- **D.** Applying sequential prompt chaining is architecturally valid only inside an Autonomous Agent with dynamic tool selection rather than inside a static customer routing workflow.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**

@@ -76,10 +76,10 @@ flowchart TD
 A support ticket classifier uses Zero-Shot Claude Sonnet to route tickets into 5 internal categories (`Billing`, `Refund`, `Bug`, `Feature_Request`, `Security_Incident`) under a **2.0-second P95 SLA**. Evaluation on 1,000 labeled tickets shows 94% accuracy on clear tickets, but only **61% accuracy on borderline cases** (e.g., customers reporting a billing double-charge caused by a checkout crash—which company policy classifies as `Bug`, not `Billing`).
 
 Which optimization most effectively fixes the borderline accuracy without breaching the 2.0-second SLA?
-- **A.** Enable Extended Thinking with an 8,000-token reasoning budget on every ticket so Claude carefully evaluates all five policy definitions before outputting the category.
-- **B.** Keep Zero-Shot prompting, upgrade the classifier from Claude Sonnet to Claude Opus, and set `temperature = 0` so the stronger model infers internal company routing conventions consistently.
-- **C.** Add 4–6 balanced, high-signal Few-Shot examples wrapped in `<example>` tags specifically illustrating the company's borderline routing distinctions (like checkout crashes with double-charges → `Bug`), and place those static examples inside a Prompt-Cached prefix.
-- **D.** Add 40 historical ticket examples covering every minor phrasing variation directly into the dynamic user prompt without caching so Claude sees the broadest possible training distribution.
+- **A.** Enable Extended Thinking with an 8,000-token reasoning budget on every incoming ticket so Claude evaluates all five policy definitions thoroughly before outputting a category.
+- **B.** Retain Zero-Shot prompting, upgrade the ticket classifier from Claude Sonnet to Claude Opus, and set `temperature = 0` so the stronger model applies internal routing conventions.
+- **C.** Add 4–6 balanced Few-Shot examples in XML tags illustrating borderline distinctions like checkout-crash double-charges as `Bug`, placed inside a Prompt-Cached static prefix.
+- **D.** Insert 40 historical ticket examples covering every minor phrasing variation directly into the dynamic user prompt without caching to expose Claude to a wide routing distribution.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -92,10 +92,10 @@ Which optimization most effectively fixes the borderline accuracy without breach
 A compliance team uses Prompted Chain-of-Thought (`<thinking>` followed by `<decision>`) on an automated loan-prequalification explainer to improve multi-policy reasoning. Two issues appear in pilot testing: (1) internal draft reasoning inside `<thinking>` occasionally surfaces to end-users in the web UI, exposing internal risk-scoring jargon, and (2) output token costs rose 3.4x because even trivial auto-rejections (e.g., applicant under age 18) generate 600-token reasoning traces.
 
 Which combination of changes best fixes both issues?
-- **A.** Remove `<thinking>` tags and ask Claude to think silently without writing reasoning steps, while keeping all applications (including under-18 applicants) on the same single Claude call.
-- **B.** Move deterministic eligibility rules (such as `age < 18`) to code before calling Claude, restrict CoT/Extended Thinking only to complex multi-policy applications that pass deterministic pre-screening, and programmatically parse/strip `<thinking>` tags server-side (logging them internally for audit) before returning only `<decision>` to the UI.
-- **C.** Keep CoT for all applicants so audit logs remain uniform, and add a System Prompt rule instructing Claude: *"Ensure your `<thinking>` section uses polite customer-friendly language in case users see it."*
-- **D.** Replace CoT with 10 Few-Shot examples showing short 1-sentence answers without reasoning traces, keeping deterministic age checks inside the Claude prompt so all logic stays centralized.
+- **A.** Remove `<thinking>` tags and instruct Claude to reason silently without outputting intermediate steps, keeping all applications including under-18 applicants inside one Claude call.
+- **B.** Move deterministic eligibility rules like age under 18 to code, limit CoT or Extended Thinking to complex multi-policy cases, and strip `<thinking>` server-side for audit logs.
+- **C.** Retain CoT across every applicant to keep audit logs uniform, and add a System Prompt rule directing Claude to write customer-friendly wording inside `<thinking>` in case users see it.
+- **D.** Replace CoT with 10 Few-Shot examples showing concise single-sentence decisions without reasoning traces, while keeping deterministic age checks inside the prompt to centralize logic.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**

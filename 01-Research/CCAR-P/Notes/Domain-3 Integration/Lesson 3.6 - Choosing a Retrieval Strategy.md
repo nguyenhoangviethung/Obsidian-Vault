@@ -86,10 +86,10 @@ An industrial equipment support assistant uses pure Dense Vector RAG over 50,000
 3. Fleet managers asking *"How many `FLT-904B` failures happened across Plant 4 in Q1?"* receive hallucinated counts based on the top-10 retrieved incident chunks.
 
 Which retrieval architecture addresses all three failures most effectively?
-- **A.** Add a lightweight Query Router & Conversational Rewriter (Haiku): route structured counts/aggregations to a parameterized SQL/analytics tool, rewrite follow-up turns into standalone queries, and upgrade document search from pure Dense Vector to Hybrid Search (BM25 + Dense + RRF) with Cross-Encoder Reranking.
-- **B.** Replace the vector database entirely with a Knowledge Graph (GraphRAG) storing all manuals, torque specs, and incident logs as entity triples so fault codes, follow-ups, and plant counts are answered from a single unified graph traversal.
-- **C.** Increase Dense Vector retrieval from `top-10` to `top-100` chunks, prepend the full chat transcript directly to the embedding query string on every turn, and switch generation to Claude Opus with Extended Thinking so it can tally Plant 4 incidents accurately.
-- **D.** Keep pure Dense Vector search for manuals and logs, add HyDE (Hypothetical Document Embeddings) to expand short fault-code queries like `FLT-904B`, and cache common Plant 4 summary counts weekly in a static system prompt.
+- **A.** Add a lightweight query router and conversational rewriter, route aggregations to a parameterized SQL tool, and upgrade manuals search to Hybrid Search with reranking.
+- **B.** Replace the vector database with a Knowledge Graph storing all manuals, torque specs, and incident logs as entity triples so every query runs via unified graph traversal.
+- **C.** Expand Dense Vector retrieval to `top-100`, prepend the full chat transcript to each embedding query, and switch to Claude Opus with Extended Thinking to tally Plant 4 counts.
+- **D.** Keep pure Dense Vector search for manuals and logs, apply HyDE to expand short fault-code queries like `FLT-904B`, and cache weekly Plant 4 incident totals in a static prompt.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**
@@ -104,10 +104,10 @@ A global bank's compliance analysts investigate hidden sanctions exposure across
 Standard Hybrid RAG (BM25 + Dense + Rerank) with `top-10` chunks consistently fails because the ownership link spans 3 to 4 separate filings that never mention the client and the sanctioned entity in the same document.
 
 Which retrieval architecture is best suited for this workload?
-- **A.** Increase Hybrid RAG retrieval depth from `top-10` to `top-60` chunks and enable Contextual Retrieval on every filing so each chunk contains a summary of its parent document before reranking.
-- **B.** Apply HyDE combined with Query Decomposition to split the analyst's question into two parallel BM25 searches—one for the auto-loan client and one for the OFAC list—then merge the top-10 chunks in Claude Opus.
-- **C.** Switch from Hybrid RAG to Full Context Loading using Claude's 200k-token window with Prompt Caching so all corporate filings are evaluated in a single attention pass without chunking loss.
-- **D.** Model entities (companies, directors, ownership stakes, sanctions entries) in a Knowledge Graph / GraphRAG for deterministic multi-hop relationship traversal (optionally paired with Hybrid RAG / document citations to ground explanations in the underlying source filings).
+- **A.** Expand Hybrid RAG retrieval from `top-10` to `top-60` chunks and enable Contextual Retrieval so each chunk carries a parent-document summary before cross-encoder reranking.
+- **B.** Combine HyDE with Query Decomposition to run two parallel BM25 searches for the auto-loan client and the OFAC list, then merge the top-10 chunks inside Claude Opus.
+- **C.** Replace Hybrid RAG with Full Context Loading across Claude's 200k-token window using Prompt Caching so all corporate filings are analyzed in one pass without chunking loss.
+- **D.** Model companies, directors, ownership stakes, and sanctions in a Knowledge Graph for deterministic multi-hop traversal, paired with source-filing citations for grounding.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**

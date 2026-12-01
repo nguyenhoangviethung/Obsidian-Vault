@@ -93,10 +93,10 @@ Giữ mãi một hệ thống AI đã lỗi thời (**"Zombie AI"**) vừa đố
 Anthropic announces that the pinned Claude model snapshot powering your regulated financial-advisory document-extraction pipeline will be deprecated in 90 days. The pipeline processes 40,000 documents daily with strict JSON schema validation, P95 latency ≤ 3 seconds, and mandatory compliance audit thresholds. Engineering reports that the recommended newer Claude model is faster and 20% cheaper per token.
 
 Which migration strategy is most defensible?
-- **A.** Swap the model ID directly in production during a low-traffic Sunday window because the newer model is faster, cheaper, and from the same model family, then monitor error dashboards for 48 hours.
-- **B.** Pin the exact candidate snapshot in staging, run the full Golden Dataset, schema-validation, and compliance/safety regression suites comparing old vs. new models side-by-side, recalibrate prompts/parsers for any behavioral shifts (verbosity, refusals, JSON formatting), validate live traffic via Shadow Mode → phased Canary rollout, and retain an instant rollback toggle until SLOs stabilize.
-- **C.** Switch the production config to a floating `"latest"` model alias right now so future deprecations are handled automatically without requiring repeated engineering migration sprints.
-- **D.** Request an indefinite deprecation exemption from the vendor while halting all downstream updates, avoiding any migration risk to a regulated financial pipeline.
+- **A.** Swap the pinned model ID directly in production during a low-traffic Sunday window since the newer model is faster, cheaper, and from the same family, then watch dashboards for 48 hours.
+- **B.** Pin the candidate snapshot in staging, run Golden Dataset, schema, and compliance comparisons, tune prompts for behavioral shifts, and promote via Shadow Mode and Canary with rollback.
+- **C.** Switch the production configuration to a floating `"latest"` model alias immediately so all future model deprecations roll over automatically without requiring engineering migration sprints.
+- **D.** Request an indefinite deprecation exemption from the model vendor while freezing all downstream pipeline updates, avoiding any near-term migration risk to the regulated extraction workflow.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
@@ -111,10 +111,10 @@ Twelve months after launch, you review two mature internal Claude solutions:
 - **System 2 (Legacy Invoice Categorizer):** Usage dropped to 4% after the company upgraded its ERP to a native deterministic categorization module; maintaining custom prompts, evals, and HITL reviews now costs 3x the value delivered.
 
 Which **TWO** lifecycle governance actions should you take? *(Choose TWO)*
-- **A.** For System 1, address both Data Drift and Input Drift by automating incremental RAG re-indexing with document `effective_date` / deprecation metadata, expanding the Golden Dataset with anonymized samples of the new equity queries, and either adding explicit out-of-scope routing or running a scoped discovery/eval cycle before enabling equity support.
-- **B.** For System 1, upgrade the underlying model from Sonnet to Opus with Extended Thinking so Claude can infer updated HR policies and answer new equity questions accurately without changing the RAG pipeline.
-- **C.** For System 2, execute a Graceful Sunsetting / Decommissioning plan: notify remaining users with a clear migration path to the native ERP module, preserve required audit logs in immutable compliance storage per retention policy, purge obsolete vector indexes/PII caches, and revoke all API keys, IAM roles, and MCP/ERP credentials.
-- **D.** For System 2, immediately terminate the cloud account and hard-delete all application databases, vector stores, and historical audit logs tonight to cut monthly cloud and API spend to zero as fast as possible.
+- **A.** For System 1, automate RAG re-indexing with `effective_date` metadata, add anonymized equity queries to the Golden Dataset, and enforce out-of-scope routing until scoped discovery passes.
+- **B.** For System 1, upgrade the underlying model from Sonnet to Opus with Extended Thinking so Claude can infer updated HR leave policies and answer new equity questions without altering the RAG pipeline.
+- **C.** For System 2, run a Graceful Sunsetting plan that notifies users of the ERP migration, archives audit logs per retention policy, purges vector PII caches, and revokes all API and IAM keys.
+- **D.** For System 2, immediately terminate the cloud account and hard-delete all application databases, vector stores, and historical audit logs tonight to drop monthly cloud and API spend to zero rapidly.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A, C**

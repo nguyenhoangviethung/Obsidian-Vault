@@ -97,10 +97,10 @@ flowchart TD
 A large enterprise builds a Claude-powered resume screening assistant to shortlist candidates for engineering interviews. To prevent bias, engineers stripped explicit demographic fields (`gender`, `age`, `ethnicity`) from resumes before sending them to Claude and used 10 historical "hired top-performer" resumes as few-shot examples. Pre-launch testing shows **93% overall agreement** with past hiring panels, yet an HR compliance audit discovers that qualified female candidates and candidates from non-traditional universities receive **26% lower shortlist rates** than equally qualified peers.
 
 Which root-cause diagnosis and remediation plan aligns with CCAR-P best practices?
-- **A.** Increase the number of historical "hired top-performer" few-shot examples from 10 to 30 so Claude learns a more stable statistical pattern of successful engineering candidates across the company's history.
-- **B.** Add a stronger System Prompt instruction stating *"You must be 100% fair and unbiased across all demographic groups"* and raise the shortlist confidence threshold until overall agreement reaches 98%.
-- **C.** Diagnose both historical bias in the past-hire few-shot examples and proxy variable leakage (e.g., names, university prestige, career-gap phrasing) despite stripping explicit demographic fields; remediate by replacing historical-hire few-shots with objective, job-relevant structured rubric scoring, running counterfactual perturbation tests and disaggregated subgroup fairness evaluations (TPR/selection-rate parity) as release gates, and requiring HITL review for adverse screening decisions.
-- **D.** Strip additional text fields such as university names and graduation years, and stop collecting demographic metrics altogether during evaluation so the screening pipeline cannot process protected attributes at any stage.
+- **A.** Increase the pool of historical "hired top-performer" few-shot resume examples from 10 to 30 so Claude learns a more stable statistical profile of successful engineers across company history.
+- **B.** Add a System Prompt rule stating "You must be 100% fair and unbiased across all demographic groups" and raise the shortlist threshold until overall historical panel agreement reaches 98%.
+- **C.** Address historical few-shot and proxy bias using a job-relevant rubric, counterfactual tests, disaggregated subgroup fairness gates, and HITL review for adverse screening decisions.
+- **D.** Strip additional resume attributes like university names and graduation years, and stop collecting demographic subgroup metrics during offline evaluation so protected traits are never used.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -113,10 +113,10 @@ Which root-cause diagnosis and remediation plan aligns with CCAR-P best practice
 A fintech lender deploys a Claude-assisted workflow that evaluates small-business loan applications using financial statements and policy documents retrieved via RAG. Regulators and business applicants require **(1)** clear transparency when AI is involved, and **(2)** an auditable, accurate explanation whenever an application is flagged for manual decline or additional underwriting review. An engineer proposes streaming Claude's raw **Extended Thinking / Chain-of-Thought** trace directly to applicants as the official adverse-action explanation.
 
 Why should the Solutions Architect reject the raw-CoT proposal, and what should they build instead?
-- **A.** Reject raw CoT solely because it increases output token costs; instead, ask Claude in a second prompt to summarize its Chain-of-Thought into two friendly sentences and display that summary as the official regulatory adverse-action notice.
-- **B.** Reject raw CoT because LLM reasoning traces can be unfaithful post-hoc rationalizations (not guaranteed ground truth) and risk leaking internal policy/anti-fraud rules; instead, provide explicit user-facing AI disclosure, generate verifiable evidence-grounded explanations tied to deterministic financial-ratio checks, explicit rubric criteria, and exact policy citations, document limitations in a System Card, and provide a human review/appeal path.
-- **C.** Accept the raw-CoT proposal because Extended Thinking is generated before the final answer, making it a mathematically faithful, legally auditable transcript of every factor influencing the lending decision.
-- **D.** Avoid disclosing that AI assisted in the workflow to prevent applicant skepticism, and provide only a generic rejection code (*"Does not meet internal credit criteria"*) to minimize regulatory scrutiny.
+- **A.** Reject raw CoT purely due to higher output token costs, then run a second Claude prompt summarizing the reasoning trace into two friendly sentences as the official adverse-action notice.
+- **B.** Reject raw CoT for unfaithful post-hoc reasoning and internal anti-fraud leak risks; provide AI disclosure, deterministic ratio and citation-grounded explanations, a System Card, and human appeals.
+- **C.** Accept the raw-CoT proposal because Extended Thinking executes before the final decision, making it a mathematically faithful, legally auditable transcript of every underwriting factor.
+- **D.** Avoid disclosing that AI assisted with loan pre-qualification to prevent applicant skepticism, returning only a generic code stating "Does not meet internal credit criteria" to reduce scrutiny.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**

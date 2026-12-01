@@ -96,10 +96,10 @@ flowchart TD
 A financial advisory firm deploys a Claude-powered RAG assistant that answers client portfolio policy questions using 40,000 internal PDFs. After a prompt update, the engineering team evaluates 500 queries using **ROUGE-L against reference answers** and reports a +9% improvement. However, compliance officers immediately flag multiple cases where the assistant smoothly cites the wrong tax-year limit or invents an exception not present in the retrieved documents.
 
 Which evaluation framework upgrade best prevents this blind spot going forward?
-- **A.** Replace ROUGE-L with semantic cosine similarity between Claude's response embeddings and the reference answer embeddings, setting a strict similarity threshold of 0.90 in CI.
-- **B.** Retain ROUGE-L for lexical coverage and add an end-to-end human SME review on all 500 queries before every pull request is merged into production.
-- **C.** Switch from reference-based scoring to a single holistic 1-to-10 Claude Opus judge prompt asking for overall helpfulness, tone, and clarity on each generated response.
-- **D.** Decompose metrics into retrieval metrics (`Recall@k`) and generation metrics, combining code-based citation verification with a human-calibrated, rubric-driven LLM-as-a-Judge that scores claim-level faithfulness against the retrieved context.
+- **A.** Replace ROUGE-L with semantic cosine similarity between Claude's response embeddings and reference answer embeddings, enforcing a strict 0.90 similarity gate across every CI commit.
+- **B.** Retain ROUGE-L to track lexical overlap against approved references and require end-to-end human SME compliance review across all 500 benchmark queries before merging any pull request.
+- **C.** Switch from reference-based scoring to a single holistic 1-to-10 Claude Opus judge prompt evaluating overall helpfulness, clarity, and advisory tone on each generated response.
+- **D.** Split retrieval Recall@k from generation metrics, pairing code-based citation checks with a human-calibrated rubric LLM judge scoring claim-level faithfulness to retrieved context.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -112,10 +112,10 @@ Which evaluation framework upgrade best prevents this blind spot going forward?
 Your team uses a pairwise LLM-as-a-Judge to compare Candidate Prompt B against Baseline Prompt A across 600 customer-support transcripts. During a spot audit, senior support leads discover that the judge gave Prompt B an 82% win rate even though human reviewers rated Prompt B worse on policy accuracy—noting that Prompt B consistently produced twice as many paragraphs and was always placed in the first slot of the judge prompt.
 
 Which **TWO** actions directly remediate these judge reliability failures? *(Choose TWO)*
-- **A.** Swap presentation order across duplicate judge runs (`(A, B)` and `(B, A)`) and mark inconsistent outcomes as ties or escalate them for review, while adding explicit rubric instructions penalizing unnecessary verbosity and anchoring scores to policy accuracy criteria.
-- **B.** Increase the judge model's sampling temperature to `0.9` and average five pairwise scores per transcript so stochastic variation cancels out any systematic preference for longer responses.
-- **C.** Establish a human-annotated calibration set scored by domain SMEs, measure inter-annotator agreement (such as Cohen's Kappa) between the judge and SMEs, and iterate on the judge rubric until agreement meets your release threshold.
-- **D.** Replace the pairwise LLM-as-a-Judge with exact string matching against canonical support replies so deterministic grading removes all subjectivity from the evaluation pipeline.
+- **A.** Swap candidate order across duplicate judge runs, flag inconsistent pairs as ties or escalations, and apply an explicit policy-accuracy rubric that penalizes verbosity.
+- **B.** Increase the judge model's sampling temperature to 0.9 and average five pairwise evaluations per transcript so stochastic sampling variance cancels out systematic preference for longer answers.
+- **C.** Build an SME-annotated calibration set, measure Cohen's Kappa agreement between the judge and human reviewers, and refine the judge rubric until release thresholds pass.
+- **D.** Replace the pairwise LLM-as-a-Judge with deterministic exact string matching against canonical support replies so lexical verification removes all grading subjectivity from the pipeline.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A, C**

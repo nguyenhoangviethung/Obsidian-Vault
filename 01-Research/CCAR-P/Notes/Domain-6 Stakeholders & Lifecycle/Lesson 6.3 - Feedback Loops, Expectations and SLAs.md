@@ -77,10 +77,10 @@ flowchart TD
 A B2B SaaS company is launching a Claude-powered contract-clause explainer inside its enterprise platform. Enterprise customers demand a formal **SLA** in their annual contracts before enabling the feature. The underlying Claude API endpoint carries a vendor availability SLA of 99.9%, and offline testing shows 95.8% citation-verified accuracy on the golden dataset.
 
 Which **TWO** architectural and contractual practices follow CCAR-P SLA/SLO principles? *(Choose TWO)*
-- **A.** Publish an external customer SLA guaranteeing 99.95% AI availability and ≥ 98% semantic accuracy with service-credit penalties, relying on automatic retry loops to exceed the upstream API's 99.9% availability.
-- **B.** Set internal operational SLOs tighter than external SLAs (e.g., internal availability SLO 99.8% vs. external SLA 99.5%) so the engineering team maintains an error budget buffer and can intervene before breaching customer contracts.
-- **C.** Exclude all AI quality metrics from internal monitoring once the SLA is signed, tracking only HTTP 200 status codes so engineering alerts stay low-noise during peak usage.
-- **D.** Scope the external SLA to enforceable operational guarantees (service availability backed by graceful degradation / non-LLM fallback search, P95 response latency, and human escalation timelines) while governing probabilistic accuracy and groundedness via internal SLOs, continuous evals, and automated rollback triggers rather than a 100% accuracy contract.
+- **A.** Publish an external customer SLA guaranteeing 99.95% AI availability and at least 98% semantic accuracy with credit penalties, relying on automatic retry loops to beat the upstream 99.9% API SLA.
+- **B.** Set internal operational SLOs tighter than external customer SLAs, such as 99.8% internal availability versus a 99.5% external SLA, keeping an error budget buffer to act before breaches.
+- **C.** Remove all AI quality metrics from internal monitoring once the enterprise SLA is signed, tracking only HTTP 200 status codes and uptime so engineering alerts remain low-noise under peak load.
+- **D.** Limit external SLAs to operational guarantees backed by non-LLM fallback search, P95 latency, and human escalation, while governing accuracy and groundedness via internal SLOs and rollbacks.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B, D**
@@ -93,10 +93,10 @@ Which **TWO** architectural and contractual practices follow CCAR-P SLA/SLO prin
 Three months after launching an internal Claude IT-support copilot, support agents click the thumbs-down button on 22% of suggestions, yet no free-text comments are left. In response, an engineer manually reads 15 random thumbs-down logs each Friday and edits the System Prompt directly in production. Over the next month, overall agent acceptance actually drops from 74% to 61%, and previously working VPN troubleshooting flows start failing.
 
 What is the best way to redesign this feedback loop?
-- **A.** Pair implicit behavioral telemetry (agent edit rate, acceptance, escalation) with a lightweight structured failure-reason taxonomy on thumbs-down clicks (e.g., *stale KB article, wrong troubleshooting step, hallucinated command, tone*), triage failures to identify the true root cause (RAG index vs. prompt vs. tool), promote anonymized verified failures into a versioned Golden Dataset, and gate every prompt or retrieval change through automated CI/CD regression evals.
-- **B.** Require support agents to complete a mandatory 150-word root-cause explanation before closing any ticket where they clicked thumbs-down, ensuring engineers receive rich qualitative feedback for every single dislike.
-- **C.** Replace human review with an automated nightly job that feeds all raw thumbs-down conversations directly into Claude Opus to rewrite and auto-deploy an improved System Prompt every morning.
-- **D.** Remove the thumbs-down button from the UI to eliminate noisy anecdotal signals, and instead conduct a semi-annual satisfaction survey with IT department managers.
+- **A.** Pair implicit telemetry with a quick thumbs-down reason taxonomy, triage true RAG or prompt root causes, add verified cases to a Golden Dataset, and gate changes with CI regression evals.
+- **B.** Require support agents to complete a mandatory 150-word root-cause explanation before closing any ticket marked with thumbs-down, ensuring engineers receive detailed context for every dislike.
+- **C.** Replace weekly human triage with an automated nightly pipeline that feeds raw thumbs-down transcripts directly into Claude Opus to rewrite and auto-deploy an improved System Prompt every morning.
+- **D.** Remove the thumbs-down button from the agent interface to eliminate noisy anecdotal feedback, and replace it with a semi-annual satisfaction survey distributed to IT department managers instead.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**

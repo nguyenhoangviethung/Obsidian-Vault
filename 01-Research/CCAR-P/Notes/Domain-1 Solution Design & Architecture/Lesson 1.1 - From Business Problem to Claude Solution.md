@@ -123,10 +123,10 @@ tags:
 A commercial bank wants to automate parts of its corporate credit-limit increase review: (1) extract revenue justifications from unstructured CFO cover letters, (2) verify whether the client's debt-to-equity ratio exceeds the 3.5x policy threshold using core banking figures, (3) check whether the client appears on the bank's internal credit-watchlist, and (4) approve limit increases up to $5M. The Risk Committee mandates **zero calculation variance** and an **auditable human approval chain**.
 
 Which architecture best satisfies these constraints?
-- **A.** Use Claude with Structured Outputs and Extended Thinking to parse the cover letter and compute the debt-to-equity ratio from retrieved records, run a deterministic watchlist lookup via MCP, and route approvals above $1M to a human credit officer.
-- **B.** Build a deterministic regex parser to extract justifications from CFO letters, query the core banking DB and watchlist via API, compute the debt-to-equity ratio in code, and let Claude issue conditional approvals under $5M with full audit logging.
-- **C.** Use Claude to extract cover-letter justifications and perform semantic vector RAG search over the credit-watchlist PDF to detect client matches, calculate the debt-to-equity ratio in Python, and require human credit-officer approval for all increases.
-- **D.** Use Claude to extract structured justifications from the unstructured cover letter, query the core banking and watchlist systems via deterministic APIs, evaluate the 3.5x ratio threshold in deterministic code, and route final credit-limit approvals to a human credit officer.
+- **A.** Use Claude with Structured Outputs and Extended Thinking to parse the letter and compute the ratio, run a deterministic watchlist MCP lookup, and route approvals above $1M to credit officers.
+- **B.** Build a deterministic regex parser for CFO cover letters, query core banking and watchlist APIs, compute the ratio in code, and let Claude issue conditional approvals under $5M with logging.
+- **C.** Use Claude to extract cover-letter justifications and run semantic vector RAG over the watchlist PDF, calculate the debt-to-equity ratio in Python, and require human approval for all increases.
+- **D.** Use Claude to extract cover-letter justifications, query core banking and watchlist systems via deterministic APIs, check the 3.5x ratio in code, and route approvals to a human credit officer.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -139,10 +139,10 @@ Which architecture best satisfies these constraints?
 A VP of Operations emails your architecture team: *"We need a Claude-powered autonomous agent to cut our vendor invoice dispute backlog. We process 4,000 disputes/month; currently each takes 22 minutes with a 9% misrouting rate. Budget is capped at $15k/month and ERP writebacks require Finance sign-off. Aim to make dispute handling faster and higher quality."*
 
 Which Step 5 Success Criteria specification is properly structured for CCAR-P?
-- **A.** Reduce average handle time for in-scope domestic invoice disputes from 22 minutes (baseline) to $\le$ 9 minutes and cut misrouting from 9% to $\le$ 2.5% over a 45-day pilot, while keeping total operating TCO $\le$ $15k/month and 0 unapproved ERP writebacks.
-- **B.** Achieve $\ge$ 96% LLM-as-a-judge helpfulness score on 500 synthetic dispute emails, maintain P95 Claude API latency below 2.0 seconds, and keep monthly Anthropic API token spend under $15k/month across all dispute categories.
-- **C.** Automate 80% of all 4,000 monthly vendor disputes end-to-end through an autonomous agent within 30 days, reducing Finance team headcount hours by 50% while achieving at least 4.5/5 internal satisfaction ratings.
-- **D.** Reduce average dispute handle time by 50% compared to industry benchmarks, ensure Claude accurately identifies invoice discrepancies on pilot tickets, and keep user adoption above 70% during the first quarter.
+- **A.** Cut in-scope domestic dispute handle time from 22 min to $\le$ 9 min and misrouting from 9% to $\le$ 2.5% over a 45-day pilot, keeping total TCO $\le$ $15k/month with 0 unapproved ERP writes.
+- **B.** Achieve $\ge$ 96% LLM-as-a-judge helpfulness across 500 synthetic dispute emails, keep P95 Claude API latency under 2.0 seconds, and cap monthly Anthropic API token spend under $15k overall.
+- **C.** Automate 80% of all 4,000 monthly vendor invoice disputes end-to-end with an autonomous agent within 30 days, cutting Finance headcount hours by 50% with $\ge$ 4.5/5 internal satisfaction ratings.
+- **D.** Reduce average vendor invoice dispute handle time by 50% relative to industry benchmarks, ensure Claude accurately identifies discrepancies on pilot tickets, and keep user adoption above 70% in Q1.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**

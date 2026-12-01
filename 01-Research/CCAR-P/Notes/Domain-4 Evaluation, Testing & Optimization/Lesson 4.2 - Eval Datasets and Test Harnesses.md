@@ -95,10 +95,10 @@ flowchart TD
 An engineering team is preparing to launch a Claude-based insurance claims triage system. Over three weeks, engineers iteratively tuned the system prompt and added 12 few-shot examples directly drawn from errors they observed in their **60-case evaluation spreadsheet**. Scores climbed from 71% to 98%. However, during a pre-launch pilot with real claims adjusters, accuracy dropped to 76%, especially on multi-policy exclusions and ambiguous phrasing.
 
 What is the primary methodological flaw in the team's evaluation setup, and how should it be corrected?
-- **A.** The 60-case dataset lacked sufficient token length to exercise Claude's long-context attention; expand each existing case with additional synthetic policy background text and re-run the suite.
-- **B.** The team overfit their prompt and few-shot examples to a single small dev set without an unseen benchmark; construct a larger, stratified Golden Dataset (spanning happy paths, multi-policy edge cases, and refusals) split into separate Dev and Held-Out Test sets curated from anonymized historical claims.
-- **C.** Running Claude at `temperature = 0.2` introduced random variance between staging and pilot; lock `temperature = 0` and enforce JSON Schema validation to restore the 98% accuracy observed in staging.
-- **D.** Few-shot prompting degrades generalization on insurance workflows; remove all 12 few-shot examples and rely solely on zero-shot Chain-of-Thought evaluated against the same 60-case benchmark.
+- **A.** The 60-case dataset lacked sufficient token length to exercise long-context attention; expand each existing case with synthetic policy background text and re-run the staging evaluation.
+- **B.** The prompt and few-shot examples overfit a small dev set; build a larger stratified Golden Dataset from anonymized claims split into separate Dev and Held-Out Test sets.
+- **C.** Running Claude at temperature 0.2 introduced nondeterministic variance between staging and pilot; lock temperature to 0 and enforce strict JSON Schema validation to recover 98% accuracy.
+- **D.** Few-shot prompting degraded generalization on complex insurance exclusions; remove all 12 few-shot examples and switch to zero-shot Chain-of-Thought against the same 60-case benchmark.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
@@ -111,10 +111,10 @@ What is the primary methodological flaw in the team's evaluation setup, and how 
 You are architecting the automated CI/CD evaluation harness for a Claude customer-operations agent that can query order history, issue partial refunds, and trigger replacement shipments via MCP tools. Releases happen three times per week, and stakeholders require proof that prompt or model updates neither introduce flaky multi-step behavior nor corrupt customer records during testing.
 
 Which test harness design best satisfies these engineering and reliability requirements?
-- **A.** Execute the agent against deterministic mocked tool stubs and a resettable sandbox state in CI, run multiple trials (`k = 3–5`) per critical scenario to gate on `pass^k` consistency alongside per-stratum regression thresholds, and run a fast deterministic smoke suite on every PR with the full suite before release.
-- **B.** Connect the CI harness to a read-only replica of the production database while pointing refund and shipment write tools to a live staging vendor endpoint, executing one trial per test case at `temperature = 0` to keep CI runtime under five minutes.
-- **C.** Evaluate only Claude's final natural-language summary using an LLM-as-a-Judge in CI without invoking any tools, since verifying intermediate tool arguments tightly couples the test harness to backend API schemas.
-- **D.** Record a static library of 500 production transcripts and replay Claude's single-turn responses offline with exact-match assertions, skipping multi-turn agent execution because multi-turn harnesses are inherently non-deterministic.
+- **A.** Run the agent against mocked tool stubs in a resettable sandbox, gate multi-trial pass^k consistency and per-stratum thresholds, and run fast smoke tests on PRs plus full suites pre-release.
+- **B.** Connect CI to a read-only production replica while pointing refund and shipment tools to live staging endpoints, running one trial per case at temperature 0 to stay under five minutes.
+- **C.** Score only Claude's final natural-language summary with an LLM-as-a-Judge in CI without invoking tools, avoiding tight coupling between the evaluation harness and backend API schemas.
+- **D.** Record 500 static production transcripts and replay single-turn Claude outputs offline with exact-match checks, skipping multi-turn agent execution to avoid nondeterministic CI failures.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**

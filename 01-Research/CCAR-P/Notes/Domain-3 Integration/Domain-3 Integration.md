@@ -42,16 +42,16 @@ tags:
 
 ## 2. Lesson-by-Lesson Map (3.1 – 3.8) — Bản đồ 8 Bài học
 
-| Lesson | Topic (EN) | Nội dung trọng tâm (VI) |
-| :--- | :--- | :--- |
-| **3.1** | [[Lesson 3.1 - Spotting Over-Privileged Tool Configs]] | Nguyên lý Least Privilege cho tool/MCP, nhận diện wildcard scope & raw SQL/shell, tách Read/Write, giới hạn bán kính nổ (blast radius), HITL cho tác động phá hủy |
-| **3.2** | [[Lesson 3.2 - Auth and Authorization Gaps]] | AuthN vs. AuthZ, lỗi Confused Deputy, truyền danh tính người dùng (OBO / OAuth token exchange), lọc ACL **trước khi truy xuất (pre-retrieval)** trong RAG, cô lập đa khách hàng (multi-tenant) |
-| **3.3** | [[Lesson 3.3 - Accuracy vs Latency Trade-Offs]] | Giải phẫu độ trễ (TTFT, TPOT, E2E, P95/P99), thực thi tool song song, Streaming vs. E2E, tầng Cache, đánh đổi top-k/reranker/reasoning budget |
-| **3.4** | [[Lesson 3.4 - Observability for Agents at Scale]] | Distributed Tracing (OTel spans cho LLM/Tool/RAG), chỉ số riêng cho agent, che lọc PII trước khi log, Tail-Based Sampling, xuất telemetry bất đồng bộ |
-| **3.5** | [[Lesson 3.5 - RAG Pipelines, Chunking and Indexing]] | Đường ống Ingestion → Parse → Chunk → Metadata/ACL → Embed → Index; Fixed vs. Structure-Aware vs. Parent-Child vs. Contextual Retrieval; đồng bộ CDC, xóa tài liệu cũ, ghim phiên bản embedding |
-| **3.6** | [[Lesson 3.6 - Choosing a Retrieval Strategy]] | BM25 vs. Dense Vector vs. Hybrid (RRF) vs. Reranking vs. Metadata/SQL vs. GraphRAG vs. Agentic Retrieval; biến đổi truy vấn (Query Rewrite/Decomposition) |
-| **3.7** | [[Lesson 3.7 - MCP, API-CLI or Agent-to-Agent]] | So sánh 4 mẫu tích hợp: **MCP** (chuẩn hóa N×M), **Direct API** (1-1 tốc độ cao), **CLI Sandbox** (dev/ops), **Agent-to-Agent (A2A)** (ủy quyền tự trị liên miền) |
-| **3.8** | [[Lesson 3.8 - Progressive vs Full Context Loading]] | Khi nào nạp toàn bộ (Full Context + Prompt Caching) vs. nạp dần (Progressive Disclosure / Deferred Tool Loading / Skills) vs. kiến trúc Hybrid |
+| Lesson  | Topic (EN)                                             | Nội dung trọng tâm (VI)                                                                                                                                                                         |
+| :------ | :----------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **3.1** | [[Lesson 3.1 - Spotting Over-Privileged Tool Configs]] | Nguyên lý Least Privilege cho tool/MCP, nhận diện wildcard scope & raw SQL/shell, tách Read/Write, giới hạn bán kính nổ (blast radius), HITL cho tác động phá hủy                               |
+| **3.2** | [[Lesson 3.2 - Auth and Authorization Gaps]]           | AuthN vs. AuthZ, lỗi Confused Deputy, truyền danh tính người dùng (OBO / OAuth token exchange), lọc ACL **trước khi truy xuất (pre-retrieval)** trong RAG, cô lập đa khách hàng (multi-tenant)  |
+| **3.3** | [[Lesson 3.3 - Accuracy vs Latency Trade-Offs]]        | Giải phẫu độ trễ (TTFT, TPOT, E2E, P95/P99), thực thi tool song song, Streaming vs. E2E, tầng Cache, đánh đổi top-k/reranker/reasoning budget                                                   |
+| **3.4** | [[Lesson 3.4 - Observability for Agents at Scale]]     | Distributed Tracing (OTel spans cho LLM/Tool/RAG), chỉ số riêng cho agent, che lọc PII trước khi log, Tail-Based Sampling, xuất telemetry bất đồng bộ                                           |
+| **3.5** | [[Lesson 3.5 - RAG Pipelines, Chunking and Indexing]]  | Đường ống Ingestion → Parse → Chunk → Metadata/ACL → Embed → Index; Fixed vs. Structure-Aware vs. Parent-Child vs. Contextual Retrieval; đồng bộ CDC, xóa tài liệu cũ, ghim phiên bản embedding |
+| **3.6** | [[Lesson 3.6 - Choosing a Retrieval Strategy]]         | BM25 vs. Dense Vector vs. Hybrid (RRF) vs. Reranking vs. Metadata/SQL vs. GraphRAG vs. Agentic Retrieval; biến đổi truy vấn (Query Rewrite/Decomposition)                                       |
+| **3.7** | [[Lesson 3.7 - MCP, API-CLI or Agent-to-Agent]]        | So sánh 4 mẫu tích hợp: **MCP** (chuẩn hóa N×M), **Direct API** (1-1 tốc độ cao), **CLI Sandbox** (dev/ops), **Agent-to-Agent (A2A)** (ủy quyền tự trị liên miền)                               |
+| **3.8** | [[Lesson 3.8 - Progressive vs Full Context Loading]]   | Khi nào nạp toàn bộ (Full Context + Prompt Caching) vs. nạp dần (Progressive Disclosure / Deferred Tool Loading / Skills) vs. kiến trúc Hybrid                                                  |
 
 ```mermaid
 flowchart TD

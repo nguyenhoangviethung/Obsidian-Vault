@@ -87,10 +87,10 @@ flowchart TD
 A product team wants to improve their Claude-powered contract review assistant. In a single sprint, engineers simultaneously (1) switched from a pinned Sonnet snapshot to Haiku, (2) rewrote the system prompt with new XML instructions, and (3) increased RAG retrieval from `top_k = 4` to `top_k = 12`. When tested on the staging eval suite, overall clause-extraction F1 dropped by 6.5% while token costs rose by 18%. Stakeholders now debate whether to abandon Haiku or revert the RAG change.
 
 What is the most rigorous architectural course of action?
-- **A.** Revert only the model change back to Sonnet while keeping the new XML prompt and `top_k = 12`, because model capability drops are statistically the dominant cause of F1 regressions in legal workflows.
-- **B.** Launch a four-way live production A/B test immediately across 100% of active legal reviewers to observe which combination achieves the highest real-world acceptance rate over the next 48 hours.
-- **C.** Restore the pinned baseline configuration, isolate and test each variable independently (prompt change alone, `top_k` sweep alone, and model tier alone) on the offline Golden Dataset, and combine only changes proven to improve target metrics without violating cost or accuracy guardrails.
-- **D.** Keep all three changes together and add 10 few-shot legal clause examples to the system prompt so Haiku can compensate for the wider `top_k = 12` context window.
+- **A.** Revert only the model tier back to Sonnet while retaining the new XML prompt and top_k = 12, assuming model capability drops account for most F1 regressions in legal extraction workflows.
+- **B.** Launch a four-way live production A/B test across 100% of active legal reviewers to measure which configuration achieves the highest real-world clause acceptance rate over the next 48 hours.
+- **C.** Restore the pinned baseline, test the prompt, top_k sweep, and model tier independently on the offline Golden Dataset, and combine only changes passing accuracy and cost guardrails.
+- **D.** Retain all three configuration changes and append 10 few-shot legal clause examples to the system prompt so Haiku can compensate for the broader top_k = 12 retrieval context window.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -103,10 +103,10 @@ What is the most rigorous architectural course of action?
 A retail bank has validated a new Claude Sonnet prompt and reranking pipeline offline for its live multi-turn customer support chat (passing all Golden Dataset and Held-Out thresholds). Leadership wants to prove that the new version improves **self-service issue resolution rate** in production before a full rollout, while strictly guaranteeing that **P95 latency stays under 2.5 seconds**, **policy refusal accuracy does not regress**, and **customers never experience abrupt style changes mid-conversation**.
 
 Which rollout and experimentation design best meets every requirement?
-- **A.** Run a two-week Shadow Deployment mirroring 100% of live chat requests to the new pipeline, and promote the new pipeline to production if shadow logs show higher self-service issue resolution rates than the current system.
-- **B.** Perform a 50/50 per-request randomized A/B test so every incoming chat message is independently routed to Control or Treatment, stopping the test as soon as Treatment shows a +3% resolution lead on the first 200 messages.
-- **C.** Deploy directly to 100% of production traffic during off-peak weekend hours and compare Monday-to-Friday resolution rates against the prior week's historical baseline to avoid A/B routing infrastructure overhead.
-- **D.** Run a brief Shadow Deployment (or low-percentage Canary) to verify live P95 latency and stability, then execute a Live A/B Test using sticky user/session bucketing with pre-calculated statistical sample size, measuring self-service resolution as the primary metric alongside automated guardrail alerts (P95 latency, policy refusals, escalation rate) tied to instant config rollback.
+- **A.** Run a two-week Shadow Deployment mirroring 100% of live chat traffic to the candidate pipeline, promoting it to production once shadow logs report higher self-service issue resolution rates.
+- **B.** Run a 50/50 per-request randomized A/B test routing each incoming chat message independently to Control or Treatment, stopping once Treatment shows a +3% resolution lead over 200 messages.
+- **C.** Deploy the candidate pipeline to 100% of production chat traffic during off-peak weekend hours and compare Monday-to-Friday resolution rates against the prior week's historical baseline.
+- **D.** Validate live P95 latency via brief shadow or canary rollout, then run a sticky-session A/B test with pre-sized samples, resolution metrics, and guardrail-triggered instant rollback.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**

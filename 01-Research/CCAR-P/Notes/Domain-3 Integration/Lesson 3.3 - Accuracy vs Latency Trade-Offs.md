@@ -89,10 +89,10 @@ An e-commerce support assistant has a strict **P95 E2E latency SLA of 3.0 second
 Stakeholders mandate **zero degradation in policy accuracy**.
 
 Which architectural redesign best meets the 3.0-second P95 E2E SLA while preserving accuracy?
-- **A.** Enable Server-Sent Events (SSE) streaming on the Claude Sonnet responses and migrate the 4 MCP servers onto gRPC so tokens reach the checkout service earlier and transport serialization overhead drops.
-- **B.** Switch the agent from Claude Sonnet to Claude Haiku across every ReAct loop iteration and reduce the static policy prompt from 7,500 tokens to 1,500 summarized tokens so TTFT and intermediate loop steps run faster.
-- **C.** Replace the open-ended sequential ReAct loop with a deterministic orchestrator that fetches all 4 independent MCP data sources in parallel (`~0.6s` wall-clock), enable Prompt Caching on the 7,500-token static policy prefix, and invoke Claude Sonnet once to synthesize the final structured JSON.
-- **D.** Introduce a Model Cascading architecture where Claude Haiku executes the 4-step ReAct loop and generates the JSON response, escalating to Claude Sonnet only when schema validation or confidence checks fail.
+- **A.** Enable SSE streaming on Claude Sonnet responses and migrate all four MCP servers onto binary gRPC connections to deliver earlier tokens and trim transport serialization overhead.
+- **B.** Switch every ReAct iteration from Claude Sonnet to Claude Haiku and condense the 7,500-token static policy prompt into a 1,500-token summary to speed up TTFT and intermediate steps.
+- **C.** Fetch all four MCP sources in parallel via a deterministic orchestrator, cache the 7,500-token static policy prefix, and run Claude Sonnet once to build the final JSON.
+- **D.** Adopt Model Cascading where Claude Haiku runs the four-step ReAct loop and drafts the JSON payload, escalating to Claude Sonnet only when schema validation or confidence checks fail.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -105,10 +105,10 @@ Which architectural redesign best meets the 3.0-second P95 E2E SLA while preserv
 A financial advisory portal gives advisors real-time answers to client portfolio questions with a **2.5-second TTFT** and **4.5-second P95 E2E** requirement. Product also wants a rigorous 12-point FINRA compliance audit on every generated draft using Claude Opus with Extended Thinking (which takes ~9 seconds per audit).
 
 Which integration design satisfies both the real-time advisor experience and the compliance audit requirement?
-- **A.** Run fast deterministic policy/PII guardrails inline on the synchronous Claude Sonnet + Prompt Caching response (meeting the 4.5s SLA with Streaming), label the output as an *Unverified Draft* locked from client export, and trigger the Claude Opus Extended Thinking compliance audit asynchronously in the background to unlock client-ready status or flag violations.
-- **B.** Execute the Claude Sonnet answer generation and the Claude Opus Extended Thinking compliance audit in parallel using the same client query so both complete within the 4.5-second P95 SLA without serializing two LLM calls.
-- **C.** Replace the asynchronous Claude Opus audit with a lightweight zero-shot Claude Haiku compliance check running synchronously after Sonnet so advisors receive fully compliance-certified client text within 4.5 seconds.
-- **D.** Stream the Claude Sonnet response directly to the advisor while running the 9-second Claude Opus compliance check synchronously before closing the HTTP stream, keeping TTFT under 2.5 seconds and guaranteeing full compliance.
+- **A.** Stream a cached Claude Sonnet reply with inline deterministic guardrails as an export-locked draft, then run the Claude Opus Extended Thinking audit asynchronously.
+- **B.** Execute Claude Sonnet answer generation and the Claude Opus Extended Thinking compliance audit in parallel on the incoming query so both models finish without serializing calls.
+- **C.** Replace the Claude Opus audit with a lightweight zero-shot Claude Haiku compliance check executed synchronously after Sonnet to deliver certified client copy within 4.5 seconds.
+- **D.** Stream the Claude Sonnet draft directly to the advisor while running the nine-second Claude Opus compliance check synchronously before closing the HTTP stream to ensure accuracy.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**

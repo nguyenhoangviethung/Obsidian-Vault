@@ -98,10 +98,10 @@ A CFO asks you to prioritize two AI proposals for next quarter:
 - **Proposal 2:** Build a custom Claude-assisted workflow to analyze proprietary commercial real-estate lease clauses across 800 properties (no off-the-shelf SaaS supports the firm's internal risk rubric; manual review currently costs $1.4M/year).
 
 Which recommendation reflects CCAR-P business-value principles?
-- **A.** Prioritize Proposal 1 first because cutting $4,000/month down to $650/month delivers immediate, guaranteed monthly savings with low scope, then fund Proposal 2 next quarter.
-- **B.** Approve both proposals on a single shared custom multi-agent platform so engineering amortizes infrastructure, monitoring, and evaluation overhead across Payroll and Real Estate simultaneously.
-- **C.** Reject Proposal 1 (retain the deterministic payroll tax engine—raw token fees ignore full TCO and LLMs add unacceptable compliance risk to deterministic tax math) and prioritize Proposal 2 as a narrow-scope MVP starting with offline golden-set validation and Shadow Mode.
-- **D.** Buy a generic commercial contract-summary SaaS for Proposal 2 to accelerate Time-to-Value, and fine-tune a custom Claude model for Proposal 1 so payroll tax calculations become deterministic.
+- **A.** Prioritize Proposal 1 first to capture immediate monthly savings from $4,000 down to $650 with narrow engineering scope, then fund Proposal 2 in the following fiscal quarter.
+- **B.** Approve both proposals on a single shared custom multi-agent platform so engineering amortizes infrastructure, monitoring, and evaluation overhead across Payroll and Real Estate.
+- **C.** Reject Proposal 1 to retain the deterministic payroll tax engine and avoid hidden TCO and compliance risk; fund Proposal 2 as a narrow MVP with golden-set evals and Shadow Mode.
+- **D.** Buy a generic commercial contract-summary SaaS for Proposal 2 to accelerate Time-to-Value, and fine-tune a custom Claude model for Proposal 1 to make payroll tax math deterministic.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -114,10 +114,10 @@ Which recommendation reflects CCAR-P business-value principles?
 Your team built a Claude workflow that drafts prior-authorization medical necessity letters for nurses to submit to insurers. Offline golden-dataset evaluation reached 94% accuracy. Leadership wants real-world proof of handle-time savings with **zero regulatory exposure** before expanding to all 400 nurses.
 
 Which rollout strategy is most defensible?
-- **A.** Run a time-boxed Shadow Mode phase on live cases to compare AI drafts silently against nurse baselines with zero patient/insurer impact, then launch a narrow-scope HITL Copilot pilot with 20 nurses measuring handle-time reduction and edit rates before scaling.
-- **B.** Deploy directly to a 10% Canary Rollout where Claude automatically submits prior-authorization letters for low-value claims without nurse review, measuring insurer denial rates over 14 days to prove true end-to-end ROI.
-- **C.** Launch immediately to all 400 nurses in optional "beta copilot" mode with a prominent UI banner stating *"Verify all AI outputs before submission"*, gathering voluntary satisfaction surveys after 30 days.
-- **D.** Extend offline testing for 6 more months using 10,000 LLM-generated synthetic cases until offline accuracy reaches 99.9% before allowing any nurse to interact with the tool.
+- **A.** Run a time-boxed Shadow Mode phase on live cases against nurse baselines with zero insurer impact, then run a 20-nurse HITL pilot tracking handle time and edit rates before scaling.
+- **B.** Deploy directly to a 10% Canary Rollout where Claude automatically submits prior-authorization letters for low-value claims without nurse review, measuring insurer denials over 14 days.
+- **C.** Launch immediately to all 400 nurses in optional beta copilot mode with a prominent banner telling nurses to verify all AI outputs, gathering voluntary satisfaction surveys after 30 days.
+- **D.** Extend offline testing for 6 more months using 10,000 LLM-generated synthetic cases until offline accuracy hits 99.9% before allowing any nurse to interact with the drafting tool.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**

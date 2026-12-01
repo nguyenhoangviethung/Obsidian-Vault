@@ -85,10 +85,10 @@ A wealth-management RAG system indexes 15,000 multi-year PDF financial reports (
 2. Questions referencing multi-column financial tables produce hallucinated numbers because row labels and column headers are split across separate chunks.
 
 Which ingestion redesign directly resolves both failure modes?
-- **A.** Increase fixed chunk size from 500 tokens to 4,000 tokens with a 50% overlap and upgrade the generation model from Claude Sonnet to Claude Opus so the model can reconstruct misaligned table columns and infer the company from surrounding prose.
-- **B.** Switch to a layout-aware parser that preserves financial tables intact as Markdown/HTML (keeping headers attached), adopt structure-aware / parent-child chunking, and apply Contextual Retrieval (using Prompt Caching during ingestion to prepend concise company, period, and section context to every chunk before embedding and BM25 indexing).
-- **C.** Keep the plain-text extractor and 500-token chunks to avoid rebuilding the ingestion pipeline, but expand retrieval from `top-5` to `top-40` chunks and add a cross-encoder reranker so Claude sees enough surrounding fragments to piece tables back together.
-- **D.** Switch the embedding model to a higher-dimensional model for all newly uploaded 2025–2026 filings and instruct Claude in the system prompt to verify column alignment before quoting figures.
+- **A.** Increase fixed chunk size from 500 to 4,000 tokens with 50% overlap and upgrade generation to Claude Opus so the model reconstructs split table columns and infers company names.
+- **B.** Parse PDFs with a layout-aware parser preserving table headers, use structure-aware chunking, and prepend company and period context via Contextual Retrieval before indexing.
+- **C.** Keep the plain-text extractor and 500-token chunks to avoid re-ingestion, expand retrieval from `top-5` to `top-40`, and add a cross-encoder reranker to reassemble split tables.
+- **D.** Switch to a higher-dimensional embedding model for newly uploaded 2025–2026 filings only, and instruct Claude in the system prompt to verify column alignment before quoting figures.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
@@ -101,10 +101,10 @@ Which ingestion redesign directly resolves both failure modes?
 An enterprise HR RAG system indexes 8,000 policy documents from Confluence. Every night, a batch script appends modified pages as new vector chunks without removing prior versions. Employees frequently receive outdated 2023 parental-leave rules alongside 2026 rules. Separately, the ML team wants to upgrade from `embed-v2` to `embed-v3` to improve retrieval recall by 14% with zero downtime.
 
 Which indexing lifecycle strategy addresses both issues cleanly?
-- **A.** Add a `last_updated` timestamp to every chunk, keep all historical chunks in the index for auditability, switch the ingestion pipeline to `embed-v3` for tonight's batch run, and prompt Claude to prioritize chunks with the newest `last_updated` date.
-- **B.** Delete and rebuild the entire production vector index from scratch every night inside the live production cluster using `embed-v3`, accepting a 45-minute nightly search window where the assistant falls back to ungrounded Claude answers.
-- **C.** Implement incremental CDC/event-driven sync keyed by canonical `doc_id` that atomically upserts updated chunks and tombstones/deletes obsolete versions (or hard-filters `status=active` pre-retrieval), and perform the `embed-v2 → embed-v3` upgrade via a Blue/Green parallel full re-index validated on the Golden Dataset before atomic traffic cutover.
-- **D.** Keep `embed-v2` vectors in the existing index, store `embed-v3` vectors in a secondary metadata column for new documents, and average the cosine similarity scores of both models at query time to avoid re-indexing historical policies.
+- **A.** Add a `last_updated` timestamp while retaining historical chunks, switch tonight's ingestion batch to `embed-v3`, and instruct Claude to prioritize chunks with the newest dates.
+- **B.** Rebuild the entire production vector index nightly inside the live cluster using `embed-v3`, accepting a 45-minute window where the assistant falls back to ungrounded answers.
+- **C.** Run `doc_id`-keyed CDC sync that upserts updates and tombstones obsolete versions, and upgrade to `embed-v3` via a Golden-Dataset-validated Blue/Green full re-index with atomic cutover.
+- **D.** Keep `embed-v2` vectors in the main index, store `embed-v3` vectors in a secondary metadata field for new documents, and average both cosine similarity scores at query time.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**

@@ -85,10 +85,10 @@ Khi tỷ lệ thất bại trên Golden Set là 22%, **đừng sửa lặt vặt
 An industrial equipment manufacturer operates a Claude Sonnet RAG assistant indexing 25,000 maintenance manuals. Field technicians report that while conceptual troubleshooting answers are strong, the assistant frequently gives wrong torque specifications or claims a component does not exist whenever technicians query **exact alphanumeric part codes** (such as `VLV-4092-B`). An inspection of 40 failed traces reveals that in **34 out of 40 cases**, the manual chunk containing `VLV-4092-B` was absent from the top-5 chunks passed to Claude.
 
 Which intervention directly resolves the dominant root cause?
-- **A.** Upgrade the retrieval layer from vector-only search to Hybrid Search (BM25 lexical + dense vector) with metadata filtering and a cross-encoder reranker, then verify improved `Recall@5` on part-code queries in the offline eval suite before modifying the prompt.
-- **B.** Migrate the generation layer from Claude Sonnet to Claude Opus with Extended Thinking enabled so the model can deduce missing torque specifications from adjacent valve families in the retrieved manuals.
-- **C.** Rewrite the system prompt with 8 few-shot examples demonstrating exact alphanumeric part-code extraction and add a strict instruction forbidding Claude from answering unless the exact SKU appears verbatim.
-- **D.** Increase the RAG chunk overlap from 10% to 50% and expand `top_k` from 5 to 40 chunks on every query so every possible valve manual is packed into Claude's 200k context window.
+- **A.** Upgrade vector-only retrieval to Hybrid Search combining BM25, dense vectors, metadata filters, and a reranker, then verify Recall@5 on part-code queries before changing the prompt.
+- **B.** Migrate the generation tier from Claude Sonnet to Claude Opus with Extended Thinking enabled so the model can infer missing torque specifications from adjacent valve families in the manuals.
+- **C.** Rewrite the system prompt with 8 few-shot alphanumeric extraction examples and add a strict rule forbidding Claude from answering unless the exact SKU appears verbatim in context.
+- **D.** Increase RAG chunk overlap from 10% to 50% and expand top_k from 5 to 40 chunks per query so every potentially relevant valve manual fits inside Claude's 200k context window.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**
@@ -103,10 +103,10 @@ A Claude-powered IT helpdesk agent has access to 38 MCP tools across Active Dire
 2. When the Jira API rejects a malformed date format with an empty HTTP `400` body, the agent retries the identical malformed call up to 12 times until hitting a timeout.
 
 Which **TWO** architectural fixes best resolve these root causes? *(Choose TWO)*
-- **A.** Increase the agent's context window budget and switch all tool-selection turns from Claude Sonnet to Claude Opus so the model can disambiguate the 38 tools without altering existing MCP tool schemas.
-- **B.** Consolidate overlapping MCP tools, rewrite tool descriptions and parameter schemas with sharp positive/negative usage boundaries (explicitly stating when to use each tool and validating date formats via strict JSON Schema), and dynamically expose only relevant tool subsets per intent.
-- **C.** Remove the `max_steps` limit and configure automatic infinite exponential backoff inside the MCP client so transient Jira errors eventually succeed without prematurely aborting user tickets.
-- **D.** Update the tool wrapper to return actionable structured error payloads (e.g., specifying the exact invalid parameter and expected `YYYY-MM-DD` format) while enforcing deterministic step caps / repeated-call circuit breakers in the orchestration layer.
+- **A.** Increase the agent's context window budget and switch all tool-selection turns from Claude Sonnet to Claude Opus so the model can disambiguate 38 tools without altering existing MCP schemas.
+- **B.** Consolidate overlapping MCP tools, define clear usage boundaries and strict date JSON Schemas in descriptions, and dynamically expose only intent-relevant tool subsets.
+- **C.** Remove the max_steps ceiling and configure automatic infinite exponential backoff inside the MCP client so rejected Jira calls keep retrying until transient errors clear without aborting tickets.
+- **D.** Return structured tool errors naming invalid parameters and expected YYYY-MM-DD formats while enforcing deterministic step caps and repeated-call circuit breakers in orchestration.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B, D**

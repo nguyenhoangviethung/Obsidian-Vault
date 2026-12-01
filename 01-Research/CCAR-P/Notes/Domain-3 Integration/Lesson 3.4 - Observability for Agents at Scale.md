@@ -86,10 +86,10 @@ flowchart TD
 A healthcare insurance assistant handles 800,000 queries/day using Claude Sonnet with RAG and 6 internal MCP tools. Standard APM dashboards show **99.98% HTTP 200 success**, yet monthly Claude API costs doubled in two weeks and support escalations rose 18%. Engineering currently logs only final HTTP status codes and average API latency, and uses 1% head-based sampling on raw application logs. Strict HIPAA rules prohibit storing unredacted patient PHI in external logging platforms.
 
 Which observability architecture best enables rapid root-cause diagnosis while complying with HIPAA and controlling telemetry cost?
-- **A.** Increase raw payload logging from 1% to 100% synchronously on the agent orchestrator and stream all full prompts, tool payloads, and responses to an external SaaS tracing vendor under a standard TLS connection.
-- **B.** Replace head-based sampling with 10% uniform head-based sampling inside the VPC, and log only the final user question and Claude's final response to minimize storage volume while keeping PHI inside the network boundary.
-- **C.** Add a synchronous Claude Opus LLM-as-a-Judge call at the end of every user turn to score faithfulness and classify whether an agent loop occurred, writing only the numeric scores to Prometheus so zero PHI is stored.
-- **D.** Instrument every orchestrator step (retrieval, MCP tool calls, LLM invocations, guardrails) with OpenTelemetry spans tagged with prompt/model/index versions, export asynchronously through an in-VPC collector with pre-ingestion PII/PHI redaction, compute 100% aggregated metrics (tokens/task, cache hit rate, step counts, tool errors), and apply Tail-Based Sampling (100% of error/high-latency/high-step/escalated traces + small healthy baseline).
+- **A.** Increase raw payload logging from 1% to 100% synchronously on the orchestrator and stream full prompts, tool payloads, and responses over TLS to an external SaaS tracing vendor.
+- **B.** Switch to 10% uniform head-based sampling inside the VPC and record only the final user question and final Claude response to shrink storage volume within the network boundary.
+- **C.** Run a synchronous Claude Opus LLM-as-a-Judge call after every user turn to score faithfulness and detect agent loops, writing only numeric scores to Prometheus so zero PHI is saved.
+- **D.** Export version-tagged OpenTelemetry step spans asynchronously via an in-VPC PHI-redacting collector, compute 100% aggregated cost and loop metrics, and apply tail-based sampling.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -102,10 +102,10 @@ Which observability architecture best enables rapid root-cause diagnosis while c
 After rolling out a new prompt template and an updated MCP tool server for an enterprise IT helpdesk agent, ticket resolution quality drops sharply and P95 token consumption spikes 3× within two hours—even though error rates remain under 0.5%.
 
 Which **TWO** observability practices would most directly help the on-call team detect and isolate this regression within minutes? *(Choose TWO)*
-- **A.** Tag every trace and metric series with `prompt_version`, `model_snapshot_id`, and `tool_schema_version`, and alert on sudden shifts in Prompt Cache hit ratio, average tool-calls-per-task, and P95 tokens-per-task sliced by version.
-- **B.** Alert strictly on HTTP 5xx error rates and container CPU/memory utilization on the orchestrator pods to avoid alert fatigue from non-deterministic LLM fluctuations.
-- **C.** Capture structured tool-call spans recording tool name, validation/retry counts, truncated sanitized outputs, and `stop_reason` (e.g., `max_tokens`, `tool_use` loop ceiling) alongside async online evaluation scores linked to the same `trace_id`.
-- **D.** Disable trace correlation across the orchestrator and downstream MCP servers so each microservice monitors its own isolated P50 latency independently without header propagation overhead.
+- **A.** Tag traces and metrics with prompt version, model snapshot ID, and tool schema version, alerting on version-sliced cache hit ratio, tool calls, and P95 tokens per task.
+- **B.** Alert strictly on HTTP 5xx error rates and orchestrator pod CPU or memory utilization across cluster nodes to prevent on-call alert fatigue from non-deterministic LLM swings.
+- **C.** Emit structured tool-call spans capturing tool names, retries, sanitized outputs, and stop reasons, linked by shared trace IDs to async online evaluation scores.
+- **D.** Disable distributed trace correlation between the orchestrator and downstream MCP servers so each service tracks isolated P50 latency metrics without header propagation overhead.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A & C**

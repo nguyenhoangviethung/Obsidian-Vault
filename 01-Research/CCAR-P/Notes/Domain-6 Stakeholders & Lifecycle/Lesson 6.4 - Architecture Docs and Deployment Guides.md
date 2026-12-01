@@ -86,10 +86,10 @@ Chín tháng sau khi hệ thống chạy, 2 kỹ sư gốc chuyển team. Kỹ s
 Eighteen months after launching a mission-critical Claude underwriting workflow, the original lead architect leaves the company. Newly hired senior engineers notice the system uses a fixed 3-step Prompt Chaining workflow with deterministic Python risk scoring instead of an autonomous multi-agent framework. Unable to find why the design was chosen in the 200-slide kickoff deck, they begin refactoring the workflow into an autonomous agent—unknowingly reintroducing an auditability and P95 latency violation that Legal and SRE had previously rejected.
 
 Which documentation practice would have best prevented this failure?
-- **A.** Require architects to record a 60-minute video walkthrough at initial launch and store the recording in the company's shared drive for all future engineers to watch during onboarding.
-- **B.** Maintain an automatically generated API Swagger specification and weekly commit-log exports in Confluence so new engineers can trace every function call in the codebase.
-- **C.** Prohibit any future architectural modifications to production AI systems once they pass initial compliance sign-off, locking the repository to bug fixes only.
-- **D.** Maintain lightweight, Git-versioned Architecture Decision Records (ADRs) co-located with the repository—explicitly documenting context, hard Legal/SRE constraints, rejected alternatives (including autonomous agents), trade-offs, and revisit triggers—and require PR reviews to check relevant ADRs before altering core patterns.
+- **A.** Require lead architects to record a 60-minute video walkthrough of the system design at launch and store it in the company shared drive for all incoming engineers to watch during onboarding.
+- **B.** Maintain an automatically generated API Swagger specification alongside weekly commit-log exports in Confluence so incoming engineers can trace every runtime function call and recent code change.
+- **C.** Prohibit all future architectural modifications to production AI systems once initial compliance sign-off is granted, permanently locking the underwriting repository to minor defect patches only.
+- **D.** Maintain Git-versioned ADRs inside the repo recording Legal and SRE constraints, rejected autonomous-agent alternatives, trade-offs, and revisit triggers, and require PR checks against them.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -102,10 +102,10 @@ Which documentation practice would have best prevented this failure?
 A product engineering team finishes building a high-volume Claude customer-billing assistant and asks the SRE team to assume 24/7 on-call ownership next Monday. During the Operational Readiness Review (ORR), SRE inspects the repository and discovers: (1) production config points to a floating `"latest"` Claude model alias, (2) API keys are shared across Staging and Production, (3) prompt templates live in an unversioned admin web UI separate from Git, and (4) the only operations document is a high-level system architecture diagram. SRE refuses sign-off.
 
 Which remediation package resolves all ORR blockers for a production-grade handoff?
-- **A.** Keep the unversioned admin UI so business analysts can hot-fix prompts rapidly during incidents, add a second floating model alias as backup, and schedule a 2-hour knowledge-transfer call with SRE before Monday.
-- **B.** Move on-call pager duty back to the product engineering team permanently while deploying to production as scheduled on Monday, avoiding any delay to the launch timeline.
-- **C.** Pin exact immutable Claude model version IDs in config, isolate per-environment secrets with spend caps, move prompts/tool schemas into Git alongside CI/CD eval gates for atomic rollback, and ship AI-specific 3 AM Incident Runbooks (covering `429/529` fallback/circuit-breaker, cost spikes, quality regressions, PII/injection kill switches, and escalation paths) for formal ORR re-review.
-- **D.** Export a 100-page PDF design specification covering every prompt word and LLM capability, attach vendor SLA hyperlinks, and grant SRE full admin credentials to the shared API account so they can troubleshoot freely.
+- **A.** Keep the unversioned admin UI so analysts can hot-fix prompts rapidly during outages, add a second floating model alias as a fallback target, and host a two-hour knowledge-transfer call with SRE.
+- **B.** Reassign 24/7 on-call pager duty permanently to the product engineering team while launching into production on Monday as scheduled, bypassing the remaining SRE readiness sign-off gates.
+- **C.** Pin exact model IDs, separate environment secrets with spend caps, version prompts and schemas in Git with CI eval gates for atomic rollback, and ship AI incident runbooks for ORR review.
+- **D.** Export a 100-page PDF design specification covering all prompt wording and vendor SLA links, and grant SRE full admin credentials to the shared API account so responders can debug directly.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**

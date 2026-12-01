@@ -83,10 +83,10 @@ You are presenting the architecture for a customer-service refund & policy assis
 Offline golden-set tests show: all-Haiku meets latency (1.1s) and lowest cost, but misinterprets 18% of complex multi-policy edge cases; all-Opus achieves 97% accuracy but averages 6.8s latency and triples TCO; a **routed workflow** (Haiku classifier → Haiku for simple FAQ / Sonnet + Prompt Caching for complex policy lookups + deterministic code enforcing refund dollar caps and mandatory HITL for refunds ≥ $250) achieves 95.5% accuracy, 2.1s P95 latency, and 58% lower cost than all-Opus.
 
 How should you present your recommendation to gain alignment?
-- **A.** Present a structured options & trade-off matrix comparing all three architectures across each stakeholder's primary metrics (full TCO/unit cost, policy error rate & audit controls, and P95 latency), explicitly recommend the routed workflow with deterministic refund caps and tiered HITL, disclose residual risks, and propose a time-boxed Shadow Mode gate to verify live performance against the current human baseline.
-- **B.** Present only the routed workflow architecture in deep technical detail (token economics, routing prompts, and JSON schemas) so the committee stays focused on one clean design without being distracted by rejected options.
-- **C.** Recommend the all-Haiku architecture to secure the CFO's immediate budget sign-off and satisfy the VP of Support's latency target, while adding stricter legal disclaimers to the System Prompt to address the General Counsel's concerns.
-- **D.** Let the committee vote between all-Haiku and all-Opus without declaring an architectural recommendation, keeping your role strictly neutral as a technical advisor while they decide which constraint to relax.
+- **A.** Compare all three options across TCO, audit controls, and P95 latency, recommend the routed workflow with code refund caps and tiered HITL, disclose residual risks, and validate via Shadow Mode.
+- **B.** Present only the routed workflow in deep technical detail covering token math, routing prompts, and JSON schemas, keeping the committee focused on one clean design without rejected alternatives.
+- **C.** Recommend the all-Haiku design to win CFO budget approval and meet the VP of Support's latency goal, while adding stricter legal disclaimers to the System Prompt to satisfy the General Counsel.
+- **D.** Hold a committee vote between all-Haiku and all-Opus without stating an architectural recommendation, staying strictly neutral as a technical advisor while executives choose which constraint to relax.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**
@@ -99,10 +99,10 @@ How should you present your recommendation to gain alignment?
 During an architecture review for a clinical documentation assistant that summarizes physician notes into structured billing-code suggestions, the Chief Compliance Officer states: *"Healthcare audits carry heavy fines. Unless you can guarantee 100% coding accuracy with zero hallucinations from Claude, I will not approve moving to a pilot."*
 
 What is the most effective way to respond and move the decision forward?
-- **A.** Guarantee 100% accuracy by upgrading to Claude Opus with Extended Thinking enabled, setting `temperature = 0`, and appending a strict compliance instruction forbidding unverified billing codes.
-- **B.** Agree that LLMs cannot achieve 100% deterministic accuracy and formally recommend cancelling the entire initiative so the hospital avoids all compliance exposure.
-- **C.** Explain transparently that no probabilistic model (or human coder) guarantees 100% accuracy in isolation, then reframe reliability at the system level: pair Claude's draft suggestions with mandatory inline source-note citations, deterministic billing-rule validation code, and mandatory certified-coder HITL review before claim submission—proposing a zero-risk Shadow Mode comparison against the current manual coding error baseline.
-- **D.** Reframe the compliance requirement as a soft preference, launch a silent unannounced pilot with five cooperative physicians, and return to the Chief Compliance Officer in 60 days with favorable accuracy numbers.
+- **A.** Guarantee 100% coding accuracy by upgrading to Claude Opus with Extended Thinking, setting `temperature = 0`, and appending a strict compliance rule forbidding any unverified billing codes.
+- **B.** Concede that probabilistic LLMs cannot deliver 100% deterministic coding accuracy and formally recommend cancelling the entire initiative so the hospital avoids all compliance exposure.
+- **C.** Acknowledge no model or human guarantees 100% accuracy alone, pair drafts with inline source citations, deterministic rule checks, and certified-coder HITL review, and run a Shadow Mode test.
+- **D.** Treat the compliance mandate as a soft preference, launch a silent unannounced pilot with five cooperative physicians using real notes, and return in 60 days with favorable accuracy results.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**

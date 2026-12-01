@@ -99,10 +99,10 @@ A checkout fraud-review microservice calls Claude Sonnet synchronously to evalua
 - Verbose prose explanation + JSON verdict: **450 output tokens** (**1.7s**)
 
 Which architectural redesign best brings P95 end-to-end latency reliably under 4.0 seconds **without sacrificing fraud-detection accuracy**?
-- **A.** Enable Server-Sent Events (SSE) Streaming on the Claude API response and keep the existing sequential tool workflow so the payment gateway receives the first tokens in under 2 seconds and avoids timing out.
-- **B.** Move the fraud-review calls to the Message Batches API with high-priority queueing and downgrade the model to Claude Haiku while removing the 10 few-shot examples to slash prefill time.
-- **C.** Enable Prompt Caching on the 7,500-token static policy/few-shot prefix, prefetch or execute the 3 independent enrichment tools in parallel (collapsing 3 sequential round-trips into 1), and tighten the output schema to concise structured JSON reason codes instead of 450-token prose—validating accuracy on the Golden Dataset.
-- **D.** Implement Model Cascading starting with Claude Haiku for every order and escalating ambiguous orders to Claude Sonnet and then Claude Opus, ensuring the median order completes in under 1.5 seconds.
+- **A.** Enable Server-Sent Events streaming on the Claude API while retaining the sequential tool flow so the payment gateway receives initial tokens in under 2 seconds and avoids timing out.
+- **B.** Move fraud-review requests to the Message Batches API with priority queueing, downgrade to Claude Haiku, and remove the 10 few-shot examples to minimize prefill computation time.
+- **C.** Cache the 7,500-token static prefix, run or prefetch the three independent enrichment tools in parallel, tighten output to concise JSON reason codes, and validate on the Golden Dataset.
+- **D.** Implement Model Cascading starting with Claude Haiku for every order and escalating ambiguous transactions to Claude Sonnet and Opus so median orders finish in under 1.5 seconds.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -117,10 +117,10 @@ A legal-tech platform spends $140,000/month on Claude Sonnet across two workload
 - **Workload 2 (60% of spend):** Nightly batch indexing and clause-risk classification of 80,000 archived contracts that must finish before 7:00 AM the next morning.
 
 Leadership mandates cutting monthly Claude spend by **at least 45%** with **zero accuracy regression** on either workload. Which optimization plan best achieves this?
-- **A.** Downgrade both Workload 1 and Workload 2 globally from Claude Sonnet to Claude Haiku, and shorten the 9,000-token statutory playbook to a 1,500-token summary to save 70% immediately.
-- **B.** Reorder the system prompt so the 9,000-token static statutory playbook sits first with Prompt Caching enabled across both workloads, migrate Workload 2 (nightly archival processing) to the Message Batches API for a 50% token discount, prune verbose non-essential output fields, and verify zero regression on the Golden Dataset.
-- **C.** Deploy a global cross-tenant Semantic Cache in front of Workload 1 and Workload 2 so semantically similar contract clauses reuse cached risk classifications from other law firms without calling Claude.
-- **D.** Keep both workloads on synchronous Claude Sonnet with full uncached prompts, and reduce monthly spend by capping `max_tokens = 80` on every response to cut output token volume by 60%.
+- **A.** Downgrade both Workload 1 and Workload 2 globally from Claude Sonnet to Claude Haiku, and compress the 9,000-token statutory playbook into a 1,500-token summary to cut costs by 70% immediately.
+- **B.** Place the 9,000-token playbook first with Prompt Caching, move Workload 2 to the Message Batches API, trim non-essential output fields, and verify zero regression on the Golden Dataset.
+- **C.** Deploy a global cross-tenant Semantic Cache in front of Workload 1 and Workload 2 so similar contract clauses reuse cached risk classifications from other law firms without invoking Claude.
+- **D.** Keep both workloads on synchronous uncached Claude Sonnet and enforce a hard max_tokens = 80 cap across every API response to reduce overall generated output token spend by roughly 60%.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**

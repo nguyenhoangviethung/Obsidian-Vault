@@ -95,10 +95,10 @@ Claude Code có thể chạy phi tương tác trong pipeline CI/CD (`claude -p "
 A 30-engineer backend team uses Claude Code for cross-cutting refactors spanning 10–25 files per change. Currently, engineers open a single long session, ask Claude to immediately start editing files, inspect 30+ log and dependency files inside the same session, and then ask the same session to "review your own changes for security and edge-case bugs" before pushing. Tech leads observe three recurring problems: (1) Claude frequently restructures the wrong abstractions halfway through, requiring full rollbacks; (2) the main session hits context limits before tests are fixed; and (3) self-reviews miss obvious authorization bugs.
 
 Which **TWO** workflow improvements directly address these three root causes? *(Choose TWO.)*
-- **A.** Adopt a Plan Mode phase before editing—having Claude inspect the architecture in read-only mode and produce a file-by-file plan with a test strategy for engineer sign-off before mutating code, paired with deterministic test/typecheck verification loops during implementation.
-- **B.** Switch the team's default model from Sonnet to Opus with maximum Extended Thinking budget on every single turn so the single session retains higher accuracy without splitting exploration or changing workflow structure.
-- **C.** Delegate noisy codebase/log exploration and independent PR review to specialized Subagents (`.claude/agents/`) with isolated context windows and least-privilege read-only tool scopes (e.g., an independent `security-reviewer` subagent with no write permissions) that return concise findings to the main session.
-- **D.** Append a 1,500-token self-review checklist to the root `CLAUDE.md` and instruct engineers to run `claude --dangerously-skip-permissions` so edits and reviews execute faster without interruptions.
+- **A.** Adopt Plan Mode before editing so Claude inspects code read-only and produces a file-by-file plan for engineer sign-off, paired with deterministic test and typecheck loops.
+- **B.** Switch the team default from Sonnet to Opus with maximum Extended Thinking on every turn so one continuous session retains high accuracy without splitting exploration or workflow steps.
+- **C.** Delegate noisy exploration and independent review to `.claude/agents/` Subagents with isolated context and read-only `security-reviewer` scopes returning concise findings.
+- **D.** Append a 1,500-token self-review checklist to the root `CLAUDE.md` and instruct engineers to launch `claude --dangerously-skip-permissions` so edits and reviews run without interruptions.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answers / Đáp án đúng: A and C**
@@ -111,10 +111,10 @@ Which **TWO** workflow improvements directly address these three root causes? *(
 An enterprise engineering platform team supports 18 complex internal engineering workflows (such as Kafka schema evolution, zero-downtime Postgres migrations, GraphQL federation updates, and PCI audit prep—each with 1,000–2,000 tokens of edge-case rules and validation scripts). They also want to run an automated PR pre-check in GitHub Actions that summarizes risk areas and flags missing tests on incoming PRs from both internal teams and external contractor forks.
 
 Which combination of Claude Code patterns best fits both requirements?
-- **A.** Merge all 18 playbooks into the root `CLAUDE.md` so every developer has constant access to all standards, and run `claude -p` in GitHub Actions with full `Bash` and `Write` tools enabled so Claude can automatically fix and push commits directly to the PR branch.
-- **B.** Convert all 18 playbooks into `PreToolUse` hooks that inject the full text of all 18 playbooks before every tool call, and trigger interactive Claude Code sessions manually from a shared bastion host whenever a PR is opened.
-- **C.** Package the 18 specialized playbooks as modular Skills (`.claude/skills/*/SKILL.md`) using Progressive Disclosure (with explicit team Slash Commands for frequently invoked workflows), and run GitHub Actions using bounded headless mode (`claude -p`) with read-only `--allowedTools`, `--max-turns` / budget caps, sandboxed execution, and untrusted-input isolation for external fork PRs.
-- **D.** Expose all 18 playbooks as 18 separate MCP servers in `.mcp.json` so Claude fetches every rule over HTTP on each turn, and disable tool restrictions in GitHub Actions while relying on a system prompt warning telling Claude to ignore malicious instructions inside PR diffs.
+- **A.** Merge all 18 playbooks into root `CLAUDE.md` for constant access, and run `claude -p` in GitHub Actions with full `Bash` and `Write` tools to auto-fix and push commits to PR branches.
+- **B.** Convert all 18 playbooks into `PreToolUse` hooks that inject the full text before every tool call, and launch interactive Claude Code sessions manually from a shared bastion host on PRs.
+- **C.** Package playbooks as Progressive Disclosure Skills with Slash Commands, and run sandboxed `claude -p` in CI with read-only `--allowedTools`, `--max-turns`, budget caps, and fork isolation.
+- **D.** Expose all 18 playbooks as 18 separate MCP servers in `.mcp.json` queried over HTTP on each turn, and remove CI tool limits while relying on a system prompt warning to ignore malicious PR diffs.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**

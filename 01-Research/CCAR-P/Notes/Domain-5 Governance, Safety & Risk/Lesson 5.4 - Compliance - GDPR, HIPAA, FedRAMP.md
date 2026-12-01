@@ -91,10 +91,10 @@ Cách kiến trúc chuẩn để thỏa mãn **đồng thời cả hai**:
 A US hospital network is building a Claude-powered clinical summarization copilot that reads electronic health record (EHR) notes containing Protected Health Information (PHI) to draft discharge summaries for physicians. The engineering team has already provisioned Claude inside their AWS account using **Amazon Bedrock** under an executed AWS **BAA**, with VPC PrivateLink and KMS encryption enabled. However, during architecture review, the security architect notices that the team plans to send full unredacted EHR prompts and Claude outputs to a popular third-party LLM observability SaaS (for latency and quality tracing) that does **not** sign HIPAA BAAs, and plans to send full patient identifiers (name, DOB, MRN, address) to Claude even though the discharge summary template can be populated via deterministic post-merge.
 
 Which architecture revision fully brings the system into HIPAA compliance?
-- **A.** Keep the third-party observability SaaS since it encrypts data with TLS 1.3 and AES-256 at rest, and add a System Prompt instruction telling Claude not to repeat patient names or MRNs in its generated output.
-- **B.** Switch from Amazon Bedrock to the direct commercial Claude API with Zero Data Retention (ZDR) enabled, because ZDR eliminates the need for a BAA across both the LLM provider and downstream logging tools.
-- **C.** Disable all logging and audit trails across the entire clinical application so zero PHI can ever be persisted outside the EHR database.
-- **D.** Apply the Minimum Necessary principle by de-identifying/tokenizing direct patient identifiers at a server-side gateway before calling Bedrock (re-hydrating identifiers deterministically after generation), and replace the non-BAA observability SaaS with either a BAA-covered / VPC-hosted telemetry pipeline or strictly scrubbed metadata-only logs containing zero PHI.
+- **A.** Keep the third-party observability SaaS using TLS 1.3 and AES-256 encryption at rest, and instruct Claude via the System Prompt not to echo patient names or MRNs in outputs.
+- **B.** Switch from Amazon Bedrock to the direct commercial Claude API with Zero Data Retention enabled, relying on ZDR to remove BAA obligations for the model host and logging SaaS.
+- **C.** Disable all application logging, operational telemetry, and access audit trails across the entire clinical copilot so zero patient PHI can ever be persisted outside the EHR database.
+- **D.** Tokenize patient identifiers at a server gateway before Bedrock with deterministic post-merge, and replace the non-BAA SaaS with BAA-covered VPC telemetry or zero-PHI metadata logs.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -107,10 +107,10 @@ Which architecture revision fully brings the system into HIPAA compliance?
 A global enterprise software vendor is deploying two separate Claude-based document-intelligence workspaces: **(1)** an EU citizen-services portal subject to **GDPR** (including Right to Erasure and EU data residency), and **(2)** a US federal civilian agency workspace requiring **FedRAMP High** authorization.
 
 Which TWO architectural decisions are mandatory to satisfy both regulatory regimes? *(Choose TWO.)*
-- **A.** For the EU workspace, deploy Claude on an EU-regional cloud endpoint (e.g., AWS Bedrock / Vertex AI in an EU region) with Zero Data Retention, store all user-identifiable records exclusively in externalized EU RAG/DB stores keyed by `subject_id` (never fine-tuning personal data into model weights) to guarantee GDPR Right to Erasure, and implement meaningful human review for any legally significant automated decisions (Article 22).
-- **B.** Fine-tune a single shared global Claude model on both EU and US datasets to maximize cross-region accuracy, then apply prompt-level geofencing instructions to separate responses by jurisdiction.
-- **C.** For the US federal agency workspace, deploy exclusively within a FedRAMP High-authorized cloud boundary (such as AWS Bedrock in GovCloud or Google Cloud Vertex AI Assured Workloads) with FIPS 140-2/140-3 validated cryptography, US-sovereign operational boundaries, and zero egress to unapproved third-party MCP servers or commercial SaaS endpoints.
-- **D.** Route the US federal agency workload to the standard public commercial Claude API endpoint using TLS 1.3 and an enterprise ZDR addendum, since ZDR satisfies FedRAMP High boundary requirements without needing an ATO.
+- **A.** Host the EU portal on an EU cloud endpoint with ZDR, keep personal data in external subject_id stores rather than model weights for erasure, and require Article 22 human review.
+- **B.** Fine-tune a single shared global Claude model across both EU and US agency datasets to maximize cross-region accuracy, applying prompt-level geofencing instructions per jurisdiction.
+- **C.** Deploy the US federal workspace inside a FedRAMP High cloud boundary such as GovCloud Bedrock or Assured Workloads with FIPS cryptography and zero egress to unapproved external endpoints.
+- **D.** Route the US federal agency workload to the standard public commercial Claude API over TLS 1.3 with an enterprise ZDR addendum, treating ZDR as equivalent to a FedRAMP High ATO.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answers / Đáp án đúng: A và C**

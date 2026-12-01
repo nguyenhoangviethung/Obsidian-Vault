@@ -103,10 +103,10 @@ flowchart TD
 A wealth-advisory assistant currently runs one Claude agent connected to **34 MCP tools** spanning portfolio analytics, tax-lot lookup, CRM notes, compliance disclosures, and calendar booking. Production traces show two problems: (1) a **21% tool-selection error rate** across similarly named tools, and (2) by turn 7, verbose tool payloads degrade attention to the client's initial risk-tolerance profile. End-to-end SLA is **6 seconds**.
 
 Which architectural redesign best solves both issues without over-engineering?
-- **A.** Retain the single agent with all 34 tools, enable Extended Thinking on every turn so Claude deliberates more carefully over tool schemas, and re-inject the client's risk profile at the bottom of every tool output.
-- **B.** Replace the single agent with a 6-agent autonomous debate network (Planner, Portfolio, Tax, CRM, Compliance, Critic) passing full conversation transcripts between agents until the Critic approves the final output.
-- **C.** Place a lightweight Router / Coordinator in front of domain-scoped workflows or specialist subagents (each restricted to 4–6 relevant tools in an isolated context), passing an immutable structured client-constraint object and returning distilled JSON results.
-- **D.** Distribute the 34 tools evenly across 4 identical general-purpose subagents running in parallel fan-out so each subagent holds fewer than 10 tools and votes on the best response.
+- **A.** Retain the single agent with all 34 tools, enable Extended Thinking on every turn for tool selection, and re-inject the client's risk profile at the bottom of every tool output.
+- **B.** Replace the single agent with a 6-agent debate network spanning Planner, Portfolio, Tax, CRM, Compliance, and Critic roles, passing full transcripts until the Critic approves.
+- **C.** Place a lightweight Router or Coordinator ahead of domain-scoped subagents restricted to 4–6 tools in isolated contexts, passing an immutable constraint object and returning compact JSON.
+- **D.** Distribute all 34 tools evenly across 4 identical general-purpose subagents running in parallel fan-out so each holds fewer than 10 tools and votes on the best final response.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -119,10 +119,10 @@ Which architectural redesign best solves both issues without over-engineering?
 A logistics platform runs a Coordinator with 3 parallel subagents inspecting supplier shipments (Customs, Carrier APIs, Warehouse Inventory) and updating an order's `risk_status` and `eta` in PostgreSQL. Audits uncover two production bugs: (1) subagents occasionally recommend air-freight rerouting despite an explicit `"no-air-freight"` contract rule in the original request, and (2) parallel subagents intermittently overwrite each other's `risk_status` updates on the same order row.
 
 Which fix structurally eliminates **both** failure modes?
-- **A.** Pass an immutable structured constraint envelope (`contract_constraints: ["no-air-freight"]`) explicitly into every subagent brief, restrict all 3 parallel subagents to read-only analysis returning proposed JSON patches, and funnel all PostgreSQL writes through a single deterministic transactional code layer.
-- **B.** Convert the parallel fan-out into a sequential handoff chain (`Customs → Carrier → Warehouse`) so only one subagent writes to PostgreSQL at a time, with each subagent writing a rich natural-language summary for the next agent.
-- **C.** Give all 3 parallel subagents read/write access to a shared natural-language scratchpad where each posts `"Locking Order #123"` before calling the DB write tool, and emphasize the `"no-air-freight"` rule in the Coordinator's system prompt.
-- **D.** Upgrade all 3 parallel subagents to the flagship reasoning model with `temperature = 0` so they retain contract constraints accurately and coordinate database status merges without overwriting prior updates.
+- **A.** Pass an immutable structured constraint envelope to each subagent, restrict all three parallel subagents to read-only JSON patches, and commit DB writes via one transactional code layer.
+- **B.** Convert the parallel fan-out into a sequential handoff chain from Customs to Carrier to Warehouse so only one subagent writes to PostgreSQL at a time, passing rich prose summaries forward.
+- **C.** Give all three parallel subagents read/write access to a shared natural-language scratchpad to post record locks before DB writes, and emphasize the air-freight rule in the Coordinator prompt.
+- **D.** Upgrade all three parallel subagents to the flagship reasoning model at `temperature = 0` so they retain contract constraints and coordinate PostgreSQL status merges without overwriting rows.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**

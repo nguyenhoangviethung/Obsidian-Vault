@@ -78,10 +78,10 @@ flowchart TD
 An internal workplace assistant originally had 12 MCP tools and 3 playbooks, achieving 94% tool-selection accuracy. Over six months, teams onboarded 14 more MCP servers, expanding the assistant to **160 tool definitions and 45 department playbooks (~68,000 tokens loaded into every request)**. Accuracy has dropped to 71% (Claude frequently invokes wrong similarly named tools or applies conflicting HR/IT rules), TTFT doubled, and token spend tripled—even though 80% of daily user requests only need 6 core search/ticket tools.
 
 Which architecture best restores tool-selection accuracy, speed, and cost efficiency?
-- **A.** Keep all 160 tool schemas and 45 playbooks loaded upfront to avoid extra round-trip latency, enable Prompt Caching on the 68,000-token prefix, and upgrade from Claude Sonnet to Claude Opus so the model handles the larger schema set cleanly.
-- **B.** Adopt a Hybrid Progressive Context Loading architecture: keep only core invariants, the 6 high-frequency universal tools, and a crisp, trigger-rich catalog/index pinned (and Prompt Cached) upfront; load specialized MCP tool schemas and department playbooks on demand (via Tool Search / Progressive Disclosure Skills) when matched, and validate discovery recall on the Golden Dataset.
-- **C.** Remove all pinned tools from the initial context—including the 6 core search/ticket tools—and force every single user request through a 3-step sequential metadata-discovery pipeline before calling any tool so input token count starts near zero.
-- **D.** Split the 160 tools and 45 playbooks randomly across 8 fixed buckets of 20 tools each and run 8 parallel Claude Haiku calls on every user request, merging whichever bucket returns a valid tool call.
+- **A.** Keep all 160 tool schemas and 45 playbooks loaded upfront, enable Prompt Caching on the 68,000-token prefix, and upgrade from Claude Sonnet to Claude Opus for better selection.
+- **B.** Pin and cache the 6 core tools with a trigger-rich catalog upfront, load specialized schemas and playbooks on demand via Tool Search or Skills, and track Golden-Dataset discovery recall.
+- **C.** Remove all pinned tools—including the 6 core search and ticket tools—and force every request through a three-step sequential metadata-discovery pipeline before executing any call.
+- **D.** Split the 160 tools and 45 playbooks randomly across 8 fixed buckets of 20 tools and run 8 parallel Claude Haiku calls per user request, merging whichever bucket matches.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
@@ -94,10 +94,10 @@ Which architecture best restores tool-selection accuracy, speed, and cost effici
 A corporate M&A legal team reviews a single target company's acquisition package consisting of **9 tightly interdependent documents totaling 42,000 tokens** (Main Purchase Agreement + 8 Disclosure Schedules). Over 48 hours, 15 attorneys run roughly 600 analytical queries against this exact frozen package—many requiring **cross-document contradiction detection** (e.g., *"Find every representation in Section 4 that is implicitly contradicted or carved out by any footnote in Schedules B, D, or G"*).
 
 Which context loading strategy is optimal for this scenario?
-- **A.** Chunk the 9 documents into 300-token segments in a vector database and retrieve only the `top-8` chunks per query using Hybrid Search so every attorney query stays under 3,000 input tokens and minimizes cost.
-- **B.** Use Progressive Context Loading where Claude sees only a 1-page table of contents initially and iteratively calls `read_section(doc, page)` one page at a time until it believes it has located every contradiction across all 9 documents.
-- **C.** Use Full Context Loading with Prompt Caching: place the entire 42,000-token frozen acquisition package in the static cached prefix before each attorney's dynamic question so Claude performs global cross-document synthesis in a single pass while achieving ~90% input token cost reduction and low TTFT across the 600 queries.
-- **D.** Pre-summarize each of the 9 documents into a 500-token executive abstract (4,500 tokens total) and load only the 9 abstracts upfront so the model can spot footnote carve-outs without hitting Lost-in-the-Middle degradation.
+- **A.** Chunk all nine documents into 300-token vector segments and retrieve only the `top-8` chunks via Hybrid Search so every attorney query stays under 3,000 input tokens.
+- **B.** Apply Progressive Context Loading showing only a one-page table of contents upfront, iteratively calling `read_section(doc, page)` page by page to locate every contradiction.
+- **C.** Use Full Context Loading with Prompt Caching, placing the frozen 42,000-token package in the static prefix for single-pass synthesis across all 600 queries.
+- **D.** Pre-summarize each of the nine documents into a 500-token executive abstract totaling 4,500 tokens and load only those abstracts upfront to avoid Lost-in-the-Middle degradation.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**

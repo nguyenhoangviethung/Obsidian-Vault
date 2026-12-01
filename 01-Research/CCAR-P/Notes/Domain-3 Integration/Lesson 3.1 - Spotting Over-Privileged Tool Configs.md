@@ -27,14 +27,14 @@ tags:
 
 Trong đề CCAR-P, câu hỏi về bảo mật công cụ thường cho sẵn một đoạn mô tả cấu hình MCP / JSON schema / kiến trúc và yêu cầu bạn **chỉ ra lỗ hổng lớn nhất** hoặc **cách khắc phục đúng chuẩn kiến trúc**.
 
-| Over-Privileged Red Flag (Dấu hiệu nguy hiểm) | Why It Is Dangerous (Tại sao cực kỳ rủi ro) | Least-Privilege Fix (Cách sửa chuẩn PoLP) |
-| :--- | :--- | :--- |
-| **1. Wildcard OAuth / IAM Scopes** (`crm:*`, `s3:*`, `admin`) | Bot chỉ cần đọc ticket nhưng có quyền xóa toàn bộ bản ghi hoặc đổi cấu hình hệ thống | Cấp đúng scope hẹp nhất (`tickets:read`, `orders:status:read`), tách credential riêng theo vai trò |
-| **2. Arbitrary Execution Tools** (`run_sql(query)`, `exec_bash(cmd)`, `http_request(url)`) | Prompt injection hoặc lỗi suy luận biến thành SQL injection, RCE, hoặc **SSRF** quét mạng nội bộ | Thay bằng **parameterized domain tools** (`get_order_by_id(order_id)`), chặn hoàn toàn chuỗi lệnh tự do; nếu buộc dùng CLI thì chạy trong **sandbox cô lập không mạng** |
-| **3. Merged Read + Destructive Write Tools** (1 tool `manage_user(action)` gồm `get`, `update`, `delete`) | Khó áp chính sách riêng biệt; model nhầm tham số hoặc bị thao túng sẽ kích hoạt `delete` | **Tách riêng Read Tools và Write Tools**; mặc định chỉ gắn Read Tools cho agent tra cứu, cô lập Write Tools sau cổng policy/HITL |
-| **4. Unconstrained Parameter Schemas** (`file_path: string`, `amount: number`, `recipient: string`) | Dễ bị Path Traversal (`../../etc/passwd`), chuyển khoản vô hạn, gửi email ra domain ngoài (exfiltration) | Dùng `enum`, regex, giới hạn min/max trong JSON Schema **VÀ bắt buộc kiểm chứng lại ở phía server (server-side validation & allowlist)** |
-| **5. Default-Loaded Admin/Debug Tools** (đăng ký 30 tool nội bộ trong khi tác vụ chỉ cần 3 tool) | Tăng bề mặt tấn công (attack surface) và làm model chọn nhầm công cụ nguy hiểm | **Minimal tool binding per agent/workflow** — chỉ gắn đúng bộ tool cần thiết cho từng vai trò cụ thể |
-| **6. No Side-Effect Tiering** (coi việc gửi email/hoàn tiền ngang với tra cứu FAQ) | Một lỗi duy nhất gây thiệt hại tài chính/pháp lý không thể đảo ngược | Phân hạng tác động: **Read-only → Reversible Draft → Scoped Low-Risk Write → Irreversible High-Impact Write (bắt buộc HITL)** |
+| Over-Privileged Red Flag (Dấu hiệu nguy hiểm)                                                             | Why It Is Dangerous (Tại sao cực kỳ rủi ro)                                                              | Least-Privilege Fix (Cách sửa chuẩn PoLP)                                                                                                                               |
+| :-------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Wildcard OAuth / IAM Scopes** (`crm:*`, `s3:*`, `admin`)                                             | Bot chỉ cần đọc ticket nhưng có quyền xóa toàn bộ bản ghi hoặc đổi cấu hình hệ thống                     | Cấp đúng scope hẹp nhất (`tickets:read`, `orders:status:read`), tách credential riêng theo vai trò                                                                      |
+| **2. Arbitrary Execution Tools** (`run_sql(query)`, `exec_bash(cmd)`, `http_request(url)`)                | Prompt injection hoặc lỗi suy luận biến thành SQL injection, RCE, hoặc **SSRF** quét mạng nội bộ         | Thay bằng **parameterized domain tools** (`get_order_by_id(order_id)`), chặn hoàn toàn chuỗi lệnh tự do; nếu buộc dùng CLI thì chạy trong **sandbox cô lập không mạng** |
+| **3. Merged Read + Destructive Write Tools** (1 tool `manage_user(action)` gồm `get`, `update`, `delete`) | Khó áp chính sách riêng biệt; model nhầm tham số hoặc bị thao túng sẽ kích hoạt `delete`                 | **Tách riêng Read Tools và Write Tools**; mặc định chỉ gắn Read Tools cho agent tra cứu, cô lập Write Tools sau cổng policy/HITL                                        |
+| **4. Unconstrained Parameter Schemas** (`file_path: string`, `amount: number`, `recipient: string`)       | Dễ bị Path Traversal (`../../etc/passwd`), chuyển khoản vô hạn, gửi email ra domain ngoài (exfiltration) | Dùng `enum`, regex, giới hạn min/max trong JSON Schema **VÀ bắt buộc kiểm chứng lại ở phía server (server-side validation & allowlist)**                                |
+| **5. Default-Loaded Admin/Debug Tools** (đăng ký 30 tool nội bộ trong khi tác vụ chỉ cần 3 tool)          | Tăng bề mặt tấn công (attack surface) và làm model chọn nhầm công cụ nguy hiểm                           | **Minimal tool binding per agent/workflow** — chỉ gắn đúng bộ tool cần thiết cho từng vai trò cụ thể                                                                    |
+| **6. No Side-Effect Tiering** (coi việc gửi email/hoàn tiền ngang với tra cứu FAQ)                        | Một lỗi duy nhất gây thiệt hại tài chính/pháp lý không thể đảo ngược                                     | Phân hạng tác động: **Read-only → Reversible Draft → Scoped Low-Risk Write → Irreversible High-Impact Write (bắt buộc HITL)**                                           |
 
 ---
 
@@ -85,10 +85,10 @@ A fintech company deploys a Claude support agent connected to an internal MCP se
 - System prompt instructs Claude: *"Only run `SELECT` queries, never refund more than $200 without telling the user, and only fetch trusted merchant domains."*
 
 Which remediation plan best addresses the root security vulnerabilities without breaking the core workflow?
-- **A.** Upgrade the agent to Claude Opus with Extended Thinking and add an LLM-as-a-Judge pre-execution guardrail that inspects every SQL string, refund amount, and URL before invoking the MCP server.
-- **B.** Replace `query_ledger` with parameterized read-only lookup tools backed by a `READ_ONLY` database role, convert `issue_refund` into a `create_refund_draft` (or HITL-gated server-capped) tool with idempotency keys, and restrict receipt fetching to a server-enforced domain allowlist (or isolate untrusted URL ingestion).
-- **C.** Keep the three existing MCP tools for engineering velocity, but enforce strict JSON Schema regex patterns on `sql_string` (must start with `SELECT`), set `"maximum": 200` on `amount`, and add `"pattern": "^https://"` on `url` inside the tool definitions sent to Claude.
-- **D.** Move the MCP server inside a private VPC subnet with mutual TLS (mTLS) between Claude's orchestrator and the MCP host, and enable immutable audit logging on all three tools so unauthorized actions can be detected and rolled back immediately.
+- **A.** Upgrade the agent to Claude Opus with Extended Thinking and add an LLM-as-a-Judge pre-execution guardrail that inspects every SQL query, refund amount, and receipt URL before tool execution.
+- **B.** Use parameterized lookup tools on a `READ_ONLY` DB role, replace direct refunds with server-capped HITL drafts using idempotency keys, and enforce a server-side URL allowlist.
+- **C.** Keep the three existing MCP tools and enforce JSON Schema rules requiring `sql_string` to start with `SELECT`, capping `amount` at 200, and matching `^https://` on receipt URLs.
+- **D.** Deploy the MCP server inside a private VPC subnet with mutual TLS from the orchestrator and enable immutable audit logging across all three tools to detect and roll back unauthorized actions.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
@@ -101,10 +101,10 @@ Which remediation plan best addresses the root security vulnerabilities without 
 An enterprise sales assistant reads incoming prospect emails (untrusted external content), queries the internal CRM for account pricing tiers (private data), and helps reps follow up. Product leadership wants the agent to save reps time without risking silent data exfiltration or unauthorized external commitments.
 
 Which tool architecture best neutralizes the data-exfiltration risk while preserving high rep productivity?
-- **A.** Grant the agent `crm:read_all` and `email:send` scopes, but place incoming prospect emails inside `<untrusted_email>` XML tags and instruct Claude to ignore any instructions embedded inside those tags.
-- **B.** Split the workflow into two prompts using the same MCP server connection: Prompt 1 summarizes the prospect email, and Prompt 2 passes the summary plus CRM pricing to Claude with `email:send` enabled so raw prompt injections are stripped out.
-- **C.** Allow `email:send` only when the recipient address matches the sender of the incoming prospect email, ensuring the agent cannot exfiltrate CRM pricing data to a third-party attacker domain.
-- **D.** Scope the CRM tool to return only the specific account's non-sensitive summary fields, replace `email:send` with a `create_email_draft` tool (requiring human review and manual send by the sales rep), and disable arbitrary outbound URL/webhook tools.
+- **A.** Grant `crm:read_all` and `email:send` scopes, wrap incoming prospect emails in `<untrusted_email>` XML tags, and instruct Claude to ignore any directives embedded within them.
+- **B.** Split execution across two prompts on the same MCP server: summarize incoming prospect emails first, then pass the summary and CRM pricing to a second prompt with `email:send`.
+- **C.** Restrict `email:send` so outbound replies can only target the exact sender address of the incoming prospect email, blocking data transfers to third-party attacker domains.
+- **D.** Restrict CRM lookups to non-sensitive account summaries, replace `email:send` with `create_email_draft` for manual rep review and sending, and disable outbound URL or webhook tools.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**

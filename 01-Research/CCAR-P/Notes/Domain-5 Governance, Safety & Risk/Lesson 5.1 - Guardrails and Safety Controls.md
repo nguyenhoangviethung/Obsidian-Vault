@@ -105,10 +105,10 @@ Một lỗi kinh điển trong thực tế lẫn đề thi là bật guardrail m
 A wealth-management firm deploys a Claude-powered assistant that answers client portfolio questions using RAG over internal research reports and can execute read-only portfolio lookups plus a `submit_trade_order` tool. Compliance mandates that the system must **(1)** never send unmasked client tax IDs (SSNs) to external APIs, **(2)** never cite nonexistent research reports, and **(3)** never execute trades above $10,000 without explicit human advisor approval.
 
 Which architecture best satisfies all three compliance requirements under a strict p95 latency budget?
-- **A.** Add comprehensive compliance instructions to the System Prompt forbidding SSN exposure, ungrounded citations, and trades above $10,000, and run a secondary Claude Opus LLM-as-a-Judge synchronously on every response to verify all three rules before returning to the user.
-- **B.** Deploy a frontend JavaScript validator to mask SSNs before submission, instruct Claude in the tool schema description not to call `submit_trade_order` over $10,000, and enable `temperature = 0` to prevent citation fabrication.
-- **C.** Implement a server-side pre-model PII redaction/tokenization gateway to mask SSNs before calling Claude, enforce the $10,000 trade threshold and advisor approval gate deterministically inside the `submit_trade_order` backend/MCP server, and run a deterministic post-model citation validator verifying every cited `doc_id` against the retrieved RAG chunks.
-- **D.** Fine-tune a dedicated model on compliant financial transcripts so it natively avoids SSN disclosure and unauthorized trade sizing, and rely on asynchronous post-call audits to flag and reverse any non-compliant trades or fabricated citations.
+- **A.** Add strict System Prompt rules forbidding SSN leaks, ungrounded citations, and trades above $10,000, and run a synchronous Claude Opus judge on every response before returning output.
+- **B.** Deploy a frontend JavaScript validator to mask client SSNs, instruct Claude in the submit_trade_order schema not to exceed $10,000, and set temperature to 0 to eliminate fake citations.
+- **C.** Mask SSNs at a server-side pre-model gateway, enforce $10,000 advisor approval inside the trade backend, and verify cited doc_ids deterministically against retrieved RAG chunks.
+- **D.** Fine-tune a dedicated financial model on compliant advisory transcripts to prevent SSN exposure and unauthorized trades, relying on asynchronous post-call audits to reverse violations.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -121,10 +121,10 @@ Which architecture best satisfies all three compliance requirements under a stri
 An enterprise cybersecurity support portal integrates a new third-party prompt-injection and policy classifier in front of its Claude remediation assistant. Two issues arise in staging: **(1)** security terms like *"exploit payload"*, *"privilege escalation"*, and *"kill daemon"* trigger a 28% false-positive block rate, and **(2)** during load spikes, the classifier occasionally times out after 2 seconds. The assistant has access to internal ticketing and runbook-execution tools.
 
 Which TWO architectural actions should the Solutions Architect take before production launch? *(Choose TWO.)*
-- **A.** Configure the classifier gateway to fail-closed on timeouts for requests that can invoke runbook-execution tools—blocking tool execution or routing to a safe read-only fallback/human queue while emitting high-priority SRE alerts.
-- **B.** Configure the classifier gateway to fail-open on timeouts so engineers always maintain 99.95% uptime during security incidents, relying on Claude's built-in refusal training as the primary safety net.
-- **C.** Launch the classifier in hard-blocking mode on Day 1 for all users and rely on support tickets from blocked engineers to iteratively build an allow-list over the first month.
-- **D.** Run the classifier first in shadow (log-only) mode against representative cybersecurity queries to calibrate domain-specific thresholds and add domain allow-rules/evaluation suites until False Positive Rate (FPR) and False Negative Rate (FNR) meet target gates before switching to enforcement.
+- **A.** Configure the gateway to fail-closed on timeouts for runbook-execution requests, blocking tool runs or routing to a read-only fallback and human queue with SRE alerts.
+- **B.** Configure the classifier gateway to fail-open on timeouts so security engineers preserve 99.95% uptime during live incidents, relying on Claude's built-in refusal training as the safety net.
+- **C.** Launch the third-party classifier in hard-blocking mode on Day 1 for all portal users and rely on support tickets from blocked engineers to assemble an allow-list over the first month.
+- **D.** Run the classifier in shadow mode against cybersecurity queries to calibrate domain thresholds and allow-rules until FPR and FNR pass release gates before enforcing blocks.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answers / Đáp án đúng: A và D**

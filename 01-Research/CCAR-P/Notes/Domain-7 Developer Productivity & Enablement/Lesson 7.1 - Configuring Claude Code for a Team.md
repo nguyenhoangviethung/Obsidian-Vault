@@ -107,10 +107,10 @@ flowchart TD
 A fintech company is rolling out Claude Code to 120 backend engineers working on a payment platform monorepo. Security and Compliance mandate three **non-negotiable** controls: (1) Claude must never read or modify `.env*` files or `infra/prod-terraform/`, (2) Claude must never execute `git push --force` or `terraform apply`, and (3) individual engineers must not be able to override these restrictions via local settings or by approving prompts manually. During a pilot, putting bold `CRITICAL SECURITY RULES` at the top of the root `CLAUDE.md` still resulted in two accidental attempts to inspect `.env.staging` during long debugging sessions.
 
 Which architecture satisfies all three compliance mandates with deterministic enforcement?
-- **A.** Rewrite the root `CLAUDE.md` using XML `<security_policy>` tags, move it into a shared `SKILL.md` marked as mandatory, and configure a `PostToolUse` hook that reverts any unauthorized edits via `git checkout --` and sends a Slack alert to Security.
-- **B.** Commit strict `deny` rules and a `PreToolUse` validation script into `.claude/settings.json` inside the repository, instruct engineers not to modify `.claude/settings.local.json`, and run weekly CI audits that scan commit histories for policy violations.
-- **C.** Enable Claude Code's `plan` mode globally in `~/.claude/settings.json` on each engineer's workstation, require Extended Thinking on every turn so Claude double-checks security rules, and isolate `.env*` files by instructing developers to store them outside the Git repository.
-- **D.** Deploy enterprise managed settings (`managed-settings.json`) via IT/MDM that enforce non-overridable `deny` rules for `.env*`, `infra/prod-terraform/`, `git push --force`, and `terraform apply`, paired with a managed `PreToolUse` hook (returning exit code `2` on policy violations) and OS/container sandboxing for autonomous workflows.
+- **A.** Wrap security rules in XML tags inside a mandatory `SKILL.md`, and add a `PostToolUse` hook that reverts unauthorized edits via `git checkout` while sending Slack alerts to Security.
+- **B.** Commit `deny` rules and a `PreToolUse` check into repo `.claude/settings.json`, tell engineers not to edit local overrides, and run weekly CI audits scanning commits for violations.
+- **C.** Enable `plan` mode globally in `~/.claude/settings.json` on each workstation, require Extended Thinking on every turn, and ask developers to keep `.env*` files outside the Git repo.
+- **D.** Deploy IT-managed `managed-settings.json` with non-overridable `deny` rules for the restricted paths and commands, a managed `PreToolUse` hook returning exit code `2`, and container sandboxing.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
@@ -123,10 +123,10 @@ Which architecture satisfies all three compliance mandates with deterministic en
 An e-commerce organization maintains a single monorepo containing 9 microservices (`checkout`, `inventory`, `search`, `fraud`, etc.) across 45 engineers. Initially, the platform team placed every service's conventions, build flags, and database rules into the root `CLAUDE.md` (now 7,200 tokens) and committed `.mcp.json` containing a shared admin Jira API token so onboarding would be frictionless. Engineers now complain that Claude frequently applies `inventory` ORM conventions when editing `checkout` code, sessions start with high token overhead, and Security flagged the shared Jira credential in Git.
 
 What is the best configuration redesign for this team?
-- **A.** Delete all `CLAUDE.md` files to eliminate context overhead, require engineers to paste relevant service conventions manually at the start of each prompt, and move the shared Jira admin token into `.claude/settings.local.json` distributed via Slack.
-- **B.** Trim the root `CLAUDE.md` to concise repo-wide commands and invariants, split service-specific rules into subdirectory `CLAUDE.md` files (`services/checkout/CLAUDE.md`, etc.) loaded on demand, keep personal overrides in gitignored `CLAUDE.local.md`, and update the committed `.mcp.json` to use per-user OAuth or environment variable interpolation (`${JIRA_API_TOKEN}`) instead of a hardcoded shared admin secret.
-- **C.** Keep the 7,200-token root `CLAUDE.md` intact so Prompt Caching caches it across all 9 teams, add explicit headings telling Claude to ignore sections for other services, and encrypt the shared admin Jira token inside `.mcp.json` using a repo-wide symmetric key stored in `.claude/settings.json`.
-- **D.** Split the monorepo into 9 separate Git repositories solely to isolate `CLAUDE.md` files, and replace the MCP server with a `PreToolUse` hook that shells out to `curl` using a centralized service-account token mounted in `~/.claude/`.
+- **A.** Delete all `CLAUDE.md` files to cut overhead, have engineers paste service rules manually per prompt, and share the Jira admin token in `.claude/settings.local.json` distributed via Slack.
+- **B.** Trim root `CLAUDE.md` to repo invariants, split service rules into subdirectory `CLAUDE.md` and `CLAUDE.local.md`, and use per-user OAuth or `${JIRA_API_TOKEN}` in `.mcp.json`.
+- **C.** Keep the 7,200-token root `CLAUDE.md` for Prompt Caching, add headings telling Claude to ignore unrelated services, and encrypt the Jira token in `.mcp.json` using a key in `.claude/settings.json`.
+- **D.** Split the monorepo into 9 separate Git repositories solely to isolate `CLAUDE.md` files, and replace MCP with a `PreToolUse` hook calling `curl` via a shared service-account token in `~/.claude/`.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**

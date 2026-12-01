@@ -101,10 +101,10 @@ flowchart TD
 An insurance company uses Claude to process 12,000 routine and complex health-claim inquiries daily. To satisfy early governance concerns, leadership mandated synchronous human adjuster review for **100% of Claude's drafted responses and payout recommendations**. Six months later, an internal audit reveals two problems: claim resolution SLA has degraded by 3x, and adjusters spend an average of **3.5 seconds** per ticket, blindly clicking *"Approve"* on **98.4%** of items—allowing several high-dollar hallucinated coverage approvals to reach policyholders.
 
 Which architectural change best resolves BOTH the SLA bottleneck and the missed high-dollar errors?
-- **A.** Replace blanket 100% review with risk-tiered HITL routing: auto-process low-risk, reversible informational inquiries with asynchronous random sampling (HOTL); route low-grounding edge cases and all high-dollar or irreversible payout determinations to a dedicated synchronous HITL queue that displays highlighted policy citations and explicit flag reasons.
-- **B.** Retain 100% synchronous human review for all 12,000 daily items, but add a mandatory 15-second UI countdown timer before the *"Approve"* button becomes clickable so adjusters are forced to read every draft thoroughly.
-- **C.** Remove human adjusters from the loop completely for claims under $50,000 and add a second Claude Opus review agent to verify the first agent's payout recommendations synchronously before notifying policyholders.
-- **D.** Keep the current 100% review queue, configure any ticket waiting longer than 10 minutes to auto-approve so SLA targets are met, and send monthly summary reports of auto-approved claims to compliance leadership.
+- **A.** Use risk-tiered routing: automate low-risk inquiries with HOTL sampling, and send high-dollar payouts or edge cases to HITL with highlighted citations and flag reasons.
+- **B.** Retain 100% synchronous human review for all 12,000 daily items while adding a mandatory 15-second UI countdown timer before Approve activates so adjusters read every draft thoroughly.
+- **C.** Remove human adjusters completely for claims under $50,000 and deploy a second Claude Opus review agent to verify payout recommendations synchronously before notifying policyholders.
+- **D.** Keep the existing 100% review queue, configure any claim waiting longer than 10 minutes to auto-approve so SLA targets hold, and send monthly auto-approval summaries to compliance.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A**
@@ -117,10 +117,10 @@ Which architectural change best resolves BOTH the SLA bottleneck and the missed 
 A B2B legal-operations team has already narrowed its Claude contract-redlining HITL queue to only medium- and high-risk clauses (~800 clauses/week). However, leadership wants concrete mechanisms to **(1)** verify that legal reviewers are not slipping back into automation bias over time, and **(2)** ensure that recurring redlining mistakes caught by lawyers systematically improve Claude's accuracy in future releases.
 
 Which TWO governance mechanisms should the Solutions Architect implement? *(Choose TWO.)*
-- **A.** Hide all source policy citations from the HITL interface and show only Claude's final confidence score so lawyers rely on their own legal judgment without clutter.
-- **B.** Inject periodic honeypot / seeded-error calibration cases (with known policy violations) into the live review queue and monitor reviewer catch rate, time-on-task, and inter-rater agreement (Cohen's κ) to detect automation bias early.
-- **C.** Capture structured override reason codes and edited diffs whenever lawyers modify or reject Claude's redlines, scrub sensitive client identifiers, and feed these labeled failure cases back into the CI/CD Golden Evaluation Dataset to drive prompt, RAG, and guardrail improvements.
-- **D.** Automatically fine-tune the production foundation model every night directly on raw, unvetted reviewer edits so the model adapts immediately without waiting for release cycles.
+- **A.** Hide all source policy citations from the HITL interface and display only Claude's final confidence score so legal reviewers rely on independent legal judgment without screen clutter.
+- **B.** Inject seeded-error calibration cases into the live review queue and track catch rate, review time, and Cohen's κ inter-rater agreement to surface automation bias early.
+- **C.** Capture structured override codes and scrubbed edit diffs from lawyer rejections and feed those labeled failure cases into the CI/CD Golden Dataset to guide future fixes.
+- **D.** Automatically fine-tune the production foundation model every night directly on raw, unvetted reviewer edits so redlining behavior adapts immediately without waiting for release cycles.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answers / Đáp án đúng: B và C**

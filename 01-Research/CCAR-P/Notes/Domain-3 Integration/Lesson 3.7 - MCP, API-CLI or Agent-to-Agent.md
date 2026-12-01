@@ -71,10 +71,10 @@ flowchart TD
 A large enterprise has four separate teams building Claude-powered apps: an IDE coding assistant, an internal Slack IT bot, a web-based Sales Copilot, and an automated Finance reconciliation workflow. All four apps need governed, read/write access to Jira, Salesforce, Snowflake, and ServiceNow. Currently, each team maintains its own bespoke REST wrappers with inconsistent OAuth handling, duplicated JSON tool schemas, and no central audit layer. Meanwhile, the Finance workflow also calls a dedicated internal fraud-scoring engine that only Finance uses and requires `< 15ms` binary gRPC inference.
 
 Which integration architecture is most appropriate?
-- **A.** Wrap every single system—including the `< 15ms` Finance-only fraud-scoring gRPC engine—into a single monolithic Agent-to-Agent (A2A) orchestrator so all four teams delegate requests to one shared autonomous enterprise agent.
-- **B.** Provide every app container with a shared CLI shell tool pre-installed with `jira-cli`, `sf-cli`, `snowsql`, and `grpcurl` so teams reuse vendor-maintained command-line tools without writing any API or protocol wrappers.
-- **C.** Build centralized, governed MCP servers for the four shared enterprise systems (Jira, Salesforce, Snowflake, ServiceNow) so all four AI apps connect through one standardized, audited protocol (N + M), while keeping a Direct gRPC API integration for the single-consumer `< 15ms` Finance fraud-scoring engine.
-- **D.** Keep custom per-team Direct REST wrappers for all four enterprise systems to avoid introducing MCP protocol overhead, and publish a shared internal Wiki documenting the recommended JSON tool schemas and OAuth best practices.
+- **A.** Wrap all shared systems and the `< 15ms` Finance fraud-scoring gRPC engine behind one monolithic Agent-to-Agent orchestrator so every team delegates to a single autonomous agent.
+- **B.** Give every app container a shared CLI shell tool preloaded with `jira-cli`, `sf-cli`, `snowsql`, and `grpcurl` so teams call vendor CLIs directly without building protocol wrappers.
+- **C.** Deploy governed MCP servers for the four shared enterprise systems across all apps, while keeping a direct gRPC API integration for the `< 15ms` Finance fraud-scoring engine.
+- **D.** Keep custom per-team direct REST wrappers for all four enterprise systems to avoid MCP protocol overhead, and publish a shared internal Wiki documenting schemas and OAuth standards.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: C**
@@ -89,10 +89,10 @@ A global logistics enterprise is building two new Claude capabilities:
 2. **Capability 2 (Cross-Company Customs Clearance):** The enterprise's Shipment Orchestrator Agent must coordinate customs-duty rulings and exception filings with an external brokerage partner's autonomous Compliance Agent, which owns proprietary tariff models and private brokerage tools that cannot be exposed outside the partner's network.
 
 Which **TWO** integration patterns best fit Capability 1 and Capability 2 respectively? *(Choose TWO)*
-- **A.** For Capability 1, use a Sandboxed CLI execution environment (ephemeral container with isolated filesystem, disabled/allowlisted egress, and scoped repo branch credentials) so Claude can leverage existing `git`, build, and test CLIs natively.
-- **B.** For Capability 1, build 25 separate custom MCP tools mirroring individual `git`, `grep`, `mvn`, and `pytest` flags so the coding agent never invokes a command-line process even inside an isolated sandbox.
-- **C.** For Capability 2, ask the external brokerage partner to expose all of its internal tariff databases and filing microservices as public MCP servers so the Shipment Orchestrator Agent can execute brokerage steps directly without a second LLM.
-- **D.** For Capability 2, integrate via Agent-to-Agent (A2A) using typed task contracts and structured compliance artifacts across the organizational boundary, allowing the brokerage partner's autonomous agent to keep its internal tools and proprietary logic completely opaque.
+- **A.** For Capability 1, run a Sandboxed CLI in an ephemeral container with isolated filesystem, allowlisted egress, and scoped branch credentials to invoke native dev CLIs.
+- **B.** For Capability 1, build 25 separate custom MCP tools mirroring individual `git`, `grep`, `mvn`, and `pytest` flags so the coding agent never invokes a CLI process inside a sandbox.
+- **C.** For Capability 2, have the brokerage partner expose its internal tariff databases and filing services as public MCP servers so the orchestrator runs brokerage steps directly.
+- **D.** For Capability 2, integrate via Agent-to-Agent using typed task contracts and structured compliance artifacts across the company boundary while keeping partner internals opaque.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: A & D**

@@ -87,10 +87,10 @@ flowchart TD
 An enterprise IT assistant uses Claude with an MCP server connected to Jira and an internal knowledge base. A support engineer asks Claude to summarize a newly filed external customer bug ticket. Unknown to the engineer, the customer's ticket description contains hidden text instructing Claude to search internal Confluence pages for *"production API keys"* and post the results as a public comment on the customer's Jira ticket. The assistant currently authenticates to both Jira and Confluence using a single shared IT-service bot token with broad read/write permissions.
 
 Which architectural redesign most fundamentally neutralizes this attack vector?
-- **A.** Add a regex input filter on the support engineer's chat box to block phrases such as *"ignore previous instructions"* and *"API keys"*, and switch the assistant from Claude Sonnet to Claude Opus for stronger adversarial refusal.
-- **B.** Isolate untrusted ticket content inside explicit XML delimiters, replace the shared service bot token with user-delegated least-privilege scopes (limiting the summarization workflow to read-only access), and require a deterministic backend/HITL confirmation gate before any external/public Jira comment can be posted.
-- **C.** Increase the System Prompt's safety instructions by listing all confidential Confluence spaces that Claude must refuse to query when summarizing customer-submitted tickets.
-- **D.** Enable `temperature = 0` and configure the assistant to run a second Claude pass that asks whether the first pass followed the System Prompt before posting the Jira comment.
+- **A.** Add a regex filter on the engineer's chat input to block phrases like "ignore previous instructions" and "API keys", and upgrade from Claude Sonnet to Claude Opus for stronger refusal.
+- **B.** Isolate untrusted ticket text in XML delimiters, replace the shared bot token with least-privilege read-only scopes for summarization, and enforce a backend HITL gate on public Jira posts.
+- **C.** Expand the System Prompt's security section by enumerating every confidential Confluence space and secret repository that Claude must refuse to query when summarizing customer tickets.
+- **D.** Lock temperature to 0 and configure the workflow to run a second Claude validation pass checking whether the initial response obeyed the System Prompt before posting the Jira comment.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: B**
@@ -103,10 +103,10 @@ Which architectural redesign most fundamentally neutralizes this attack vector?
 A corporate compliance team uses a Claude assistant to screen vendor contracts against company policy via RAG. During an audit, reviewers discover a recurring failure: when business stakeholders ask leading questions (e.g., *"Can you confirm this unlimited-liability clause is acceptable under our standard SaaS exception?"*), Claude frequently agrees with the stakeholder's premise and returns a self-assessed `confidence: 0.94`, even though the retrieved policy explicitly prohibits unlimited liability without CFO sign-off.
 
 Which combination of fixes directly addresses both root failure modes (**sycophancy** and **miscalibrated confidence**)?
-- **A.** Raise the automated approval threshold on Claude's self-reported `confidence` field from `0.85` to `0.98` so only near-certain responses are auto-approved without legal review.
-- **B.** Instruct stakeholders during onboarding to stop asking leading questions, and append a System Prompt note telling Claude to lower its confidence score whenever a contract mentions liability.
-- **C.** Remove RAG retrieval for liability questions and rely solely on Claude's pretraining knowledge of standard SaaS contract law to produce more objective, neutral assessments.
-- **D.** Refactor the workflow to extract contract clauses and evaluate them against an explicit policy checklist before seeing the user's framing (neutral rubric-first prompting with verbatim policy quotes), replace uncalibrated self-reported confidence with objective grounding/rule-check signals calibrated on a golden dataset (including adversarial leading-question test cases), and enforce a deterministic escalation gate whenever an unlimited-liability clause is detected.
+- **A.** Raise the automated approval threshold on Claude's self-reported confidence field from 0.85 to 0.98 so only near-certain contract assessments bypass manual review by corporate counsel.
+- **B.** Train business stakeholders during onboarding to avoid leading questions and append a System Prompt directive telling Claude to lower its confidence score whenever liability appears.
+- **C.** Disable RAG retrieval for liability clauses and rely solely on Claude's pretraining knowledge of standard SaaS contract law to generate more objective, neutral policy evaluations.
+- **D.** Evaluate clauses against a neutral rubric with verbatim policy quotes before user framing, calibrate objective rule checks on leading-question evals, and gate unlimited liability.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
 > **Correct Answer / Đáp án đúng: D**
