@@ -70,12 +70,12 @@ flowchart TD
 
 ## 3. Exam Keywords & Traps — Bẫy đề thi Bài 3.3
 
-| Trap (Bẫy trong đề) | Why It Fails (Tại sao sai) | Correct Mindset (Tư duy đúng) |
-| :--- | :--- | :--- |
-| **"Enable Streaming to meet a strict 2.5s E2E SLA for a downstream JSON API"** | Downstream JSON API phải chờ token cuối cùng mới parse được → tổng E2E không đổi! | Dùng **Parallel execution + Prompt Caching + concise output / faster tier**, không trông chờ Streaming cho E2E |
-| **"Replace Sonnet with Haiku globally to cut latency by 50%"** *(khi đề khóa accuracy hoặc chưa profile)* | Có thể 70% độ trễ đến từ **4 lần gọi tool nối tiếp** chứ không phải do Sonnet! Hạ model vừa vỡ accuracy vừa không hết chậm | **Profile từng thành phần độ trễ trước**; tối ưu I/O nối tiếp & Prompt Caching trước khi đụng vào tầng model |
-| **"Add an LLM-as-a-Judge verification call synchronously in front of every real-time user reply"** | Nhân đôi số lượt gọi LLM → tăng mạnh E2E latency và phá vỡ SLA real-time | Dùng **guardrail code siêu nhanh (ms)** ở đường sync; đẩy **LLM-as-a-Judge** chạy bất đồng bộ (offline/async sampling) trừ ca rủi ro cực cao có SLA lỏng |
-| **"Optimize based on average (P50) latency"** | P50 đẹp (1.5s) nhưng 5% người dùng bị kẹt vòng lặp tool mất 18s → trải nghiệm sụp đổ & vi phạm P95 SLA | Luôn thiết kế, kiểm thử và cảnh báo theo **P95 / P99 latency** |
+| Trap (Bẫy trong đề)                                                                                       | Why It Fails (Tại sao sai)                                                                                                 | Correct Mindset (Tư duy đúng)                                                                                                                            |
+| :-------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **"Enable Streaming to meet a strict 2.5s E2E SLA for a downstream JSON API"**                            | Downstream JSON API phải chờ token cuối cùng mới parse được → tổng E2E không đổi!                                          | Dùng **Parallel execution + Prompt Caching + concise output / faster tier**, không trông chờ Streaming cho E2E                                           |
+| **"Replace Sonnet with Haiku globally to cut latency by 50%"** *(khi đề khóa accuracy hoặc chưa profile)* | Có thể 70% độ trễ đến từ **4 lần gọi tool nối tiếp** chứ không phải do Sonnet! Hạ model vừa vỡ accuracy vừa không hết chậm | **Profile từng thành phần độ trễ trước**; tối ưu I/O nối tiếp & Prompt Caching trước khi đụng vào tầng model                                             |
+| **"Add an LLM-as-a-Judge verification call synchronously in front of every real-time user reply"**        | Nhân đôi số lượt gọi LLM → tăng mạnh E2E latency và phá vỡ SLA real-time                                                   | Dùng **guardrail code siêu nhanh (ms)** ở đường sync; đẩy **LLM-as-a-Judge** chạy bất đồng bộ (offline/async sampling) trừ ca rủi ro cực cao có SLA lỏng |
+| **"Optimize based on average (P50) latency"**                                                             | P50 đẹp (1.5s) nhưng 5% người dùng bị kẹt vòng lặp tool mất 18s → trải nghiệm sụp đổ & vi phạm P95 SLA                     | Luôn thiết kế, kiểm thử và cảnh báo theo **P95 / P99 latency**                                                                                           |
 
 ---
 
