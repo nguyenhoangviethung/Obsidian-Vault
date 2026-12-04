@@ -27,12 +27,12 @@ tags:
 
 Tài liệu kiến trúc chuẩn CCAR-P **không phải** một file PDF 120 trang viết xong rồi bỏ xó trên SharePoint. Nó là **4 hiện vật gọn nhẹ, có chủ sở hữu rõ ràng, nằm trong Git (Docs-as-Code)** và cập nhật cùng PR với code/prompt:
 
-| Artifact *(Tài liệu)* | Core Question Answered *(Trả lời câu hỏi gì?)* | Must-Have Contents *(Nội dung bắt buộc)* | Primary Audience *(Người đọc chính)* |
-| :--- | :--- | :--- | :--- |
-| **1. Architecture Decision Record (ADR)** | *"TẠI SAO ta chọn kiến trúc này thay vì phương án khác?"* | Status, Context, **Decision**, **Rejected Alternatives**, Consequences/Trade-Offs, **Revisit Triggers** | Kiến trúc sư, Kỹ sư mới, Kiểm toán viên |
-| **2. System & Trust-Boundary Blueprint** | *"Dữ liệu đi đâu, đâu là ranh giới tin cậy và ai kiểm soát?"* | Sơ đồ luồng dữ liệu & PII, AuthN/AuthZ, MCP/Tool boundaries, Model/Prompt/Cache inventory, Retention policy | InfoSec, Legal, Platform Eng |
-| **3. Deployment & Rollback Guide** | *"Triển khai an toàn & lùi bản thế nào không cần đoán?"* | Dev/Staging/Prod parity, **Exact Pinned Model IDs**, Secrets Manager (không hardcode), CI/CD Eval Gates, Feature Flags, lệnh Rollback | DevOps, Release Eng, SRE |
-| **4. AI Incident Runbook** | *"3 giờ sáng báo động kêu thì làm bước 1–2–3 gì ngay lập tức?"* | Phân loại Severity, cách xử lý `429/529`, đột biến chi phí, prompt injection, rò rỉ PII, **Kill Switch / Fallback**, Escalation tree | SRE On-Call, Security Ops |
+| Artifact *(Tài liệu)*                     | Core Question Answered *(Trả lời câu hỏi gì?)*                  | Must-Have Contents *(Nội dung bắt buộc)*                                                                                              | Primary Audience *(Người đọc chính)*    |
+| :---------------------------------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------- |
+| **1. Architecture Decision Record (ADR)** | *"TẠI SAO ta chọn kiến trúc này thay vì phương án khác?"*       | Status, Context, **Decision**, **Rejected Alternatives**, Consequences/Trade-Offs, **Revisit Triggers**                               | Kiến trúc sư, Kỹ sư mới, Kiểm toán viên |
+| **2. System & Trust-Boundary Blueprint**  | *"Dữ liệu đi đâu, đâu là ranh giới tin cậy và ai kiểm soát?"*   | Sơ đồ luồng dữ liệu & PII, AuthN/AuthZ, MCP/Tool boundaries, Model/Prompt/Cache inventory, Retention policy                           | InfoSec, Legal, Platform Eng            |
+| **3. Deployment & Rollback Guide**        | *"Triển khai an toàn & lùi bản thế nào không cần đoán?"*        | Dev/Staging/Prod parity, **Exact Pinned Model IDs**, Secrets Manager (không hardcode), CI/CD Eval Gates, Feature Flags, lệnh Rollback | DevOps, Release Eng, SRE                |
+| **4. AI Incident Runbook**                | *"3 giờ sáng báo động kêu thì làm bước 1–2–3 gì ngay lập tức?"* | Phân loại Severity, cách xử lý `429/529`, đột biến chi phí, prompt injection, rò rỉ PII, **Kill Switch / Fallback**, Escalation tree  | SRE On-Call, Security Ops               |
 
 ```mermaid
 flowchart TD
