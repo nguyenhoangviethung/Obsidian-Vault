@@ -40,13 +40,13 @@ tags:
 
 ## 2. Lesson-by-Lesson Map (6.1 – 6.5) — Bản đồ 5 Bài học
 
-| Lesson | Topic (EN) | Nội dung trọng tâm (VI) |
-| :--- | :--- | :--- |
-| **6.1** | [[Lesson 6.1 - Structured Discovery and Requirements]] | Bản đồ Stakeholder & RACI (nhóm có quyền phủ quyết), Discovery có cấu trúc (As-Is shadowing, FR vs. NFR), hóa giải yêu cầu xung đột, chốt Out-of-Scope & Sign-off |
-| **6.2** | [[Lesson 6.2 - Presenting Decisions and Trade-Offs]] | Giao tiếp theo 4 nhóm đối tượng (Exec/Legal/Eng/Users), Ma trận đánh đổi 2–3 phương án, giải thích bản chất xác suất & Calibrated Trust, xử lý phản biện bằng bằng chứng |
-| **6.3** | [[Lesson 6.3 - Feedback Loops, Expectations and SLAs]] | Phân biệt **SLI → SLO → SLA & Error Budget**, bẫy SLA cho AI (không hứa 100% accuracy, tính upstream dependency), vòng phản hồi khép kín nuôi Golden Dataset, chống Automation Bias |
+| Lesson  | Topic (EN)                                               | Nội dung trọng tâm (VI)                                                                                                                                                               |
+| :------ | :------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **6.1** | [[Lesson 6.1 - Structured Discovery and Requirements]]   | Bản đồ Stakeholder & RACI (nhóm có quyền phủ quyết), Discovery có cấu trúc (As-Is shadowing, FR vs. NFR), hóa giải yêu cầu xung đột, chốt Out-of-Scope & Sign-off                     |
+| **6.2** | [[Lesson 6.2 - Presenting Decisions and Trade-Offs]]     | Giao tiếp theo 4 nhóm đối tượng (Exec/Legal/Eng/Users), Ma trận đánh đổi 2–3 phương án, giải thích bản chất xác suất & Calibrated Trust, xử lý phản biện bằng bằng chứng              |
+| **6.3** | [[Lesson 6.3 - Feedback Loops, Expectations and SLAs]]   | Phân biệt **SLI → SLO → SLA & Error Budget**, bẫy SLA cho AI (không hứa 100% accuracy, tính upstream dependency), vòng phản hồi khép kín nuôi Golden Dataset, chống Automation Bias   |
 | **6.4** | [[Lesson 6.4 - Architecture Docs and Deployment Guides]] | **ADR** (Context → Decision → Alternatives → Consequences), sơ đồ Trust Boundary, **Deployment Guide** (pin model ID, secrets, rollback), **Incident Runbook** & **ORR** bàn giao SRE |
-| **6.5** | [[Lesson 6.5 - Guiding the Solution Lifecycle]] | Quản trị nâng cấp & **Model Deprecation** (eval lại trước khi chuyển), 4 loại **Drift**, mở rộng đa phòng ban an toàn, và quy trình **Graceful Sunsetting / Decommissioning** |
+| **6.5** | [[Lesson 6.5 - Guiding the Solution Lifecycle]]          | Quản trị nâng cấp & **Model Deprecation** (eval lại trước khi chuyển), 4 loại **Drift**, mở rộng đa phòng ban an toàn, và quy trình **Graceful Sunsetting / Decommissioning**         |
 
 ```mermaid
 flowchart TD
