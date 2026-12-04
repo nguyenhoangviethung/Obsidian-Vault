@@ -113,7 +113,7 @@ An enterprise engineering platform team supports 18 complex internal engineering
 Which combination of Claude Code patterns best fits both requirements?
 - **A.** Merge all 18 playbooks into root `CLAUDE.md` for constant access, and run `claude -p` in GitHub Actions with full `Bash` and `Write` tools to auto-fix and push commits to PR branches.
 - **B.** Convert all 18 playbooks into `PreToolUse` hooks that inject the full text before every tool call, and launch interactive Claude Code sessions manually from a shared bastion host on PRs.
-- **C.** Package playbooks as Progressive Disclosure Skills with Slash Commands, and run sandboxed `claude -p` in CI with read-only `--allowedTools`, `--max-turns`, budget caps, and fork isolation.
+- **C.** Package playbooks as Progressive Disclosure Skills with Slash Commands, and run sandboxed `claude -p` in CI with read-only `--allowedTools`, `--max-turns`, budget caps, and fork isolation. 
 - **D.** Expose all 18 playbooks as 18 separate MCP servers in `.mcp.json` queried over HTTP on each turn, and remove CI tool limits while relying on a system prompt warning to ignore malicious PR diffs.
 
 > [!success]- Answer & Rationale / Đáp án & Giải thích bẫy (Click to reveal)
