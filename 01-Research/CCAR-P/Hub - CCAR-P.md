@@ -90,6 +90,7 @@ tags:
   - [[Lesson 7.3 - Debugging Claude Code in Operations]]
 
 ### Core KeyNotes (`01-Research/CCAR-P/KeyNotes/`)
+- [[CCAR-P Mindmap - Master Tree]] — *Sơ đồ tư duy toàn bộ 7 Domain (1.1 → 7.3)*
 - [[CCAR-P Glossary - Core Terms]]
 
 ### Practice & Mock Exams (`01-Research/CCAR-P/Practice/`)
