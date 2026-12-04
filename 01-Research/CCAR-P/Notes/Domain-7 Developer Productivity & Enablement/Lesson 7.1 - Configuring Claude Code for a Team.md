@@ -87,12 +87,12 @@ flowchart TD
 
 ### Permission Modes & Principle of Least Privilege — Chế độ Quyền & Cô lập Sandbox
 
-| Mode / Layer | Behavior (Cơ chế) | When Appropriate (Khi nào dùng) |
-| :--- | :--- | :--- |
-| **Default (Ask)** + Scoped `allow`/`deny` | Tự động cho phép các lệnh an toàn đã whitelist (`git status`, `pytest`, `Read`), hỏi xác nhận khi sửa file nhạy cảm/chạy shell lạ, chặn cứng danh sách `deny` | **Chuẩn mặc định** cho lập trình viên hàng ngày qua `.claude/settings.json` |
-| **Plan Mode** | Chỉ đọc (*read-only*), không ghi file hay chạy lệnh làm thay đổi trạng thái | Khám phá codebase, lập kế hoạch refactor đa file trước khi duyệt sửa |
-| **OS-Level Sandboxing / Container** | Cô lập filesystem (chỉ được ghi trong workspace) + kiểm soát outbound network (chỉ cho phép domain được duyệt) | Giảm mỏi xác nhận (*approval fatigue*) mà vẫn giữ biên an toàn cứng; bắt buộc cho luồng tự động hóa / CI |
-| **`--dangerously-skip-permissions`** | Tắt toàn bộ hộp thoại xin quyền | **CHỈ** dùng bên trong container/VM cô lập hoàn toàn không có internet tùy ý & không có production credentials — **TUYỆT ĐỐI CẤM** trên máy laptop kỹ sư! |
+| Mode / Layer                              | Behavior (Cơ chế)                                                                                                                                             | When Appropriate (Khi nào dùng)                                                                                                                           |
+| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Default (Ask)** + Scoped `allow`/`deny` | Tự động cho phép các lệnh an toàn đã whitelist (`git status`, `pytest`, `Read`), hỏi xác nhận khi sửa file nhạy cảm/chạy shell lạ, chặn cứng danh sách `deny` | **Chuẩn mặc định** cho lập trình viên hàng ngày qua `.claude/settings.json`                                                                               |
+| **Plan Mode**                             | Chỉ đọc (*read-only*), không ghi file hay chạy lệnh làm thay đổi trạng thái                                                                                   | Khám phá codebase, lập kế hoạch refactor đa file trước khi duyệt sửa                                                                                      |
+| **OS-Level Sandboxing / Container**       | Cô lập filesystem (chỉ được ghi trong workspace) + kiểm soát outbound network (chỉ cho phép domain được duyệt)                                                | Giảm mỏi xác nhận (*approval fatigue*) mà vẫn giữ biên an toàn cứng; bắt buộc cho luồng tự động hóa / CI                                                  |
+| **`--dangerously-skip-permissions`**      | Tắt toàn bộ hộp thoại xin quyền                                                                                                                               | **CHỈ** dùng bên trong container/VM cô lập hoàn toàn không có internet tùy ý & không có production credentials — **TUYỆT ĐỐI CẤM** trên máy laptop kỹ sư! |
 
 ### Sharing MCP Servers Safely Across a Team (`.mcp.json`)
 1. **Version-controlled `.mcp.json` at repo root:** Mọi thành viên clone repo về là có ngay cấu hình MCP thống nhất (GitHub, Jira, Sentry, Staging Read-Only DB).
