@@ -85,13 +85,13 @@ flowchart TD
 
 ## 4. Exam Keywords & Traps — Bẫy đề thi Bài 5.3
 
-| Exam Trap (Bẫy) | Why It Fails (Tại sao sai) | Correct Architecture (Cách làm đúng) |
-| :--- | :--- | :--- |
-| **Requiring 100% synchronous human approval for all outputs "to eliminate AI risk"** | Gây nút cổ chai vận hành, đội chi phí nhân sự và kích hoạt **rubber-stamping** do mỏi cảnh báo | Áp dụng **Risk-Tiered / Exception-Based HITL**: tự động ca thấp (có HOTL hậu kiểm mẫu), đặt cổng người ở ca rủi ro cao/không đảo ngược |
-| **Auto-approving queued HITL actions after a 15-minute timeout to preserve SLA** | Biến hàng đợi quá tải thành cửa hậu bỏ qua hoàn toàn kiểm soát rủi ro cao | Cấu hình **Escalation sang hàng đợi dự phòng** hoặc **Fail-Closed Hold** khi hết hạn SLA |
-| **Showing only Claude's final recommendation + a single "Approve" button** | Kích hoạt **Automation Bias**: người duyệt không có bằng chứng để phản biện nên bấm đồng ý theo quán tính | Hiển thị **bằng chứng trích dẫn nguồn, diff thay đổi, lý do gắn cờ**, và bắt buộc **Reason Code** khi sửa/từ chối |
-| **Treating HITL overrides as throwaway operational logs** | Lãng phí nguồn dữ liệu lỗi thực tế quý giá nhất; hệ thống mãi lặp lại cùng một sai lầm | Xây **Closed-Loop Feedback Pipeline** đưa các ca human override (đã lọc PII) vào **Golden Eval Set** để cải tiến liên tục |
-| **Using uncalibrated LLM confidence alone to decide HITL escalation** | Model hay **quá tự tin khi sai** → ca nguy hiểm lại không bao giờ tới tay người duyệt | Kết hợp **quy tắc rủi ro tất định** (loại hành động, ngưỡng tiền, chính sách) + **độ tin cậy đã hiệu chỉnh** + tín hiệu RAG |
+| Exam Trap (Bẫy)                                                                      | Why It Fails (Tại sao sai)                                                                                | Correct Architecture (Cách làm đúng)                                                                                                   |
+| :----------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| **Requiring 100% synchronous human approval for all outputs "to eliminate AI risk"** | Gây nút cổ chai vận hành, đội chi phí nhân sự và kích hoạt **rubber-stamping** do mỏi cảnh báo            | Áp dụng **Risk-Tiered / Exception-Based HITL**: tự động ca thấp (có HOTL hậu kiểm mẫu), đặt cổng người ở ca rủi ro cao/không đảo ngược |
+| **Auto-approving queued HITL actions after a 15-minute timeout to preserve SLA**     | Biến hàng đợi quá tải thành cửa hậu bỏ qua hoàn toàn kiểm soát rủi ro cao                                 | Cấu hình **Escalation sang hàng đợi dự phòng** hoặc **Fail-Closed Hold** khi hết hạn SLA                                               |
+| **Showing only Claude's final recommendation + a single "Approve" button**           | Kích hoạt **Automation Bias**: người duyệt không có bằng chứng để phản biện nên bấm đồng ý theo quán tính | Hiển thị **bằng chứng trích dẫn nguồn, diff thay đổi, lý do gắn cờ**, và bắt buộc **Reason Code** khi sửa/từ chối                      |
+| **Treating HITL overrides as throwaway operational logs**                            | Lãng phí nguồn dữ liệu lỗi thực tế quý giá nhất; hệ thống mãi lặp lại cùng một sai lầm                    | Xây **Closed-Loop Feedback Pipeline** đưa các ca human override (đã lọc PII) vào **Golden Eval Set** để cải tiến liên tục              |
+| **Using uncalibrated LLM confidence alone to decide HITL escalation**                | Model hay **quá tự tin khi sai** → ca nguy hiểm lại không bao giờ tới tay người duyệt                     | Kết hợp **quy tắc rủi ro tất định** (loại hành động, ngưỡng tiền, chính sách) + **độ tin cậy đã hiệu chỉnh** + tín hiệu RAG            |
 
 ---
 
