@@ -71,12 +71,12 @@ Chín tháng sau khi hệ thống chạy, 2 kỹ sư gốc chuyển team. Kỹ s
 
 ### 3 AM AI Incident Runbook Scenarios *(Kịch bản trực sự cố đặc thù AI)*
 
-| Incident Symptom *(Triệu chứng 3 giờ sáng)* | Immediate Containment *(Khoanh vùng tức thì)* | Verification & Recovery *(Xác minh & Khôi phục)* |
-| :--- | :--- | :--- |
-| **Upstream `HTTP 429` / `529` / Outage** | Kích hoạt **Circuit Breaker / Graceful Degradation** (chuyển sang fallback search / hàng đợi bất đồng bộ); bật backoff+jitter | Xác nhận tải ổn định trên status page & dashboard trước khi mở lại traffic từng bước |
-| **Sudden Token / Cost Spike** | Kiểm tra `cache_read` hit rate (có bị lỗi phá cache không?) hoặc agent loop; kích hoạt **per-tenant rate cap / kill switch** | Rollback PR gần nhất hoặc siết `max_tokens` / `max_iterations` |
-| **Quality / Schema Validity Drop** | So sánh phiên bản prompt/model/RAG index mới nhất; chạy nhanh smoke eval trên Golden Set | **Rollback** đồng bộ prompt + RAG index về bản `last-known-good` |
-| **Suspected Prompt Injection / PII Leak** | Bật **Kill Switch** cô lập tính năng/tool bị ảnh hưởng; giữ nguyên log bất biến phục vụ điều tra (**không xóa log!**) | Leo thang ngay sang **InfoSec Incident Response** theo đúng escalation tree |
+| Incident Symptom *(Triệu chứng 3 giờ sáng)* | Immediate Containment *(Khoanh vùng tức thì)*                                                                                 | Verification & Recovery *(Xác minh & Khôi phục)*                                     |
+| :------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| **Upstream `HTTP 429` / `529` / Outage**    | Kích hoạt **Circuit Breaker / Graceful Degradation** (chuyển sang fallback search / hàng đợi bất đồng bộ); bật backoff+jitter | Xác nhận tải ổn định trên status page & dashboard trước khi mở lại traffic từng bước |
+| **Sudden Token / Cost Spike**               | Kiểm tra `cache_read` hit rate (có bị lỗi phá cache không?) hoặc agent loop; kích hoạt **per-tenant rate cap / kill switch**  | Rollback PR gần nhất hoặc siết `max_tokens` / `max_iterations`                       |
+| **Quality / Schema Validity Drop**          | So sánh phiên bản prompt/model/RAG index mới nhất; chạy nhanh smoke eval trên Golden Set                                      | **Rollback** đồng bộ prompt + RAG index về bản `last-known-good`                     |
+| **Suspected Prompt Injection / PII Leak**   | Bật **Kill Switch** cô lập tính năng/tool bị ảnh hưởng; giữ nguyên log bất biến phục vụ điều tra (**không xóa log!**)         | Leo thang ngay sang **InfoSec Incident Response** theo đúng escalation tree          |
 
 ---
 
