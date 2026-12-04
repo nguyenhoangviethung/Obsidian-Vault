@@ -61,12 +61,12 @@ flowchart TD
 
 ## 3. Production Alerting & Drift Detection Matrix — Ma trận Cảnh báo & Phát hiện Drift
 
-| Signal Category (Nhóm tín hiệu) | Concrete Leading Indicators (Chỉ báo sớm cụ thể) | What It Usually Reveals (Thường phơi bày lỗi gì) |
-| :--- | :--- | :--- |
-| **Operational & Reliability** | P95/P99 Latency, `429 Rate Limit` / `529 Overloaded`, `stop_reason = max_tokens` spike, Schema Validation Failure Rate | Vỡ SLA, hết hạn mức TPM/RPM, output bị cắt cụt giữa chừng, cấu trúc JSON hỏng |
-| **Token & Cost Anomalies** | **Cache Hit Rate drop**, Tokens/Session spike, Average Agent Steps/Request jump | Biến động lọt lên đầu System Prompt (cache-busting!), vòng lặp tool retry ngầm, tool trả JSON phình to |
-| **Quality & Semantic Drift** | **Sampled Async LLM-as-a-Judge** (Faithfulness / Helpfulness), **Refusal Rate** tăng/giảm đột biến, User Thumbs-Down / Regenerate / **Human Escalation Rate** | **Input/Data Drift** (chủ đề mùa vụ mới), **Corpus Drift** (tài liệu RAG cũ/hỏng), **Prompt/Tool Drift** (API nguồn đổi schema ngầm) |
-| **Safety & Security** | Prompt Injection detector triggers, Output PII-filter hits, Unauthorized Tool-Call blocks | Tấn công thăm dò có chủ đích, cấu hình RBAC/filter bị hở |
+| Signal Category (Nhóm tín hiệu) | Concrete Leading Indicators (Chỉ báo sớm cụ thể)                                                                                                              | What It Usually Reveals (Thường phơi bày lỗi gì)                                                                                     |
+| :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------- |
+| **Operational & Reliability**   | P95/P99 Latency, `429 Rate Limit` / `529 Overloaded`, `stop_reason = max_tokens` spike, Schema Validation Failure Rate                                        | Vỡ SLA, hết hạn mức TPM/RPM, output bị cắt cụt giữa chừng, cấu trúc JSON hỏng                                                        |
+| **Token & Cost Anomalies**      | **Cache Hit Rate drop**, Tokens/Session spike, Average Agent Steps/Request jump                                                                               | Biến động lọt lên đầu System Prompt (cache-busting!), vòng lặp tool retry ngầm, tool trả JSON phình to                               |
+| **Quality & Semantic Drift**    | **Sampled Async LLM-as-a-Judge** (Faithfulness / Helpfulness), **Refusal Rate** tăng/giảm đột biến, User Thumbs-Down / Regenerate / **Human Escalation Rate** | **Input/Data Drift** (chủ đề mùa vụ mới), **Corpus Drift** (tài liệu RAG cũ/hỏng), **Prompt/Tool Drift** (API nguồn đổi schema ngầm) |
+| **Safety & Security**           | Prompt Injection detector triggers, Output PII-filter hits, Unauthorized Tool-Call blocks                                                                     | Tấn công thăm dò có chủ đích, cấu hình RBAC/filter bị hở                                                                             |
 
 > [!caution] Critical Architecture Rule: Online Eval Must Be Asynchronous & Sampled!
 > **KHÔNG BAO GIỜ** chặn luồng trả lời trực tiếp của người dùng để chờ Claude Opus LLM-as-a-Judge chấm điểm 100% lưu lượng (trừ lớp guardrail bảo mật/code siêu nhẹ vài mili-giây). Hãy đẩy trace vào hàng đợi **bất đồng bộ (async)** để chấm trên **mẫu trích phân tầng (VD: 5–10% traffic thường + 100% ca có thumbs-down / leo thang nhân viên)**.
@@ -85,12 +85,12 @@ Ghi log để gỡ lỗi AI là **con dao hai lưỡi** trong môi trường doa
 
 ## 5. Exam Keywords & Traps — Bẫy đề thi Bài 4.6
 
-| Trap (Bẫy trong đề) | Why It Fails (Tại sao sai) | Correct Mindset (Tư duy đúng) |
-| :--- | :--- | :--- |
-| **"Rely on HTTP 200 status codes, CPU usage, and P95 latency alerts to monitor AI health"** | Bỏ lọt hoàn toàn **Silent Semantic Degradation** (ảo giác, từ chối sai, RAG trả tài liệu cũ) | Bổ sung **Sampled Async Online Evals**, theo dõi `stop_reason`, refusal rate, schema errors & user escalation rate |
-| **"Insert a synchronous Opus LLM-as-a-Judge before returning every answer to catch drift in real time"** | Cộng thêm 2–4 giây độ trễ, tăng gấp đôi chi phí và tạo thêm điểm lỗi trên đường live | Chạy LLM-as-a-Judge **bất đồng bộ (out-of-band)** trên mẫu trích + tín hiệu hành vi; chỉ dùng guardrail nhanh/code trên đường đồng bộ |
-| **"Log complete raw user prompts and retrieved medical/financial records to a shared debugging dashboard"** | Vi phạm nghiêm trọng **GDPR / HIPAA / PCI-DSS**, rò rỉ dữ liệu nhạy cảm vào kho log | **PII/PHI Redaction trước khi ghi log** + phân quyền RBAC + TTL tự hủy |
-| **"Wait for quarterly manual reviews to update the Golden Dataset"** | Lỗi production tái diễn nhiều tháng và drift bị bỏ qua quá lâu | Khép kín **Observability → Golden Dataset Flywheel** liên tục từ các trace lỗi & escalation |
+| Trap (Bẫy trong đề)                                                                                         | Why It Fails (Tại sao sai)                                                                   | Correct Mindset (Tư duy đúng)                                                                                                         |
+| :---------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| **"Rely on HTTP 200 status codes, CPU usage, and P95 latency alerts to monitor AI health"**                 | Bỏ lọt hoàn toàn **Silent Semantic Degradation** (ảo giác, từ chối sai, RAG trả tài liệu cũ) | Bổ sung **Sampled Async Online Evals**, theo dõi `stop_reason`, refusal rate, schema errors & user escalation rate                    |
+| **"Insert a synchronous Opus LLM-as-a-Judge before returning every answer to catch drift in real time"**    | Cộng thêm 2–4 giây độ trễ, tăng gấp đôi chi phí và tạo thêm điểm lỗi trên đường live         | Chạy LLM-as-a-Judge **bất đồng bộ (out-of-band)** trên mẫu trích + tín hiệu hành vi; chỉ dùng guardrail nhanh/code trên đường đồng bộ |
+| **"Log complete raw user prompts and retrieved medical/financial records to a shared debugging dashboard"** | Vi phạm nghiêm trọng **GDPR / HIPAA / PCI-DSS**, rò rỉ dữ liệu nhạy cảm vào kho log          | **PII/PHI Redaction trước khi ghi log** + phân quyền RBAC + TTL tự hủy                                                                |
+| **"Wait for quarterly manual reviews to update the Golden Dataset"**                                        | Lỗi production tái diễn nhiều tháng và drift bị bỏ qua quá lâu                               | Khép kín **Observability → Golden Dataset Flywheel** liên tục từ các trace lỗi & escalation                                           |
 
 ---
 
