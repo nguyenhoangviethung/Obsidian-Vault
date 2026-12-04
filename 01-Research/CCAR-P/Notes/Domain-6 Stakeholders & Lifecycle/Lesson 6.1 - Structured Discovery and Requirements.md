@@ -29,14 +29,14 @@ Trong doanh nghiệp, người khởi xướng dự án (**Executive Sponsor**) 
 
 ### Enterprise AI Stakeholder & RACI Map — Bản đồ Vai trò & Quyền hạn
 
-| Stakeholder Group *(Nhóm liên quan)* | Primary Concern *(Mối quan tâm chính)* | Role in Discovery *(Vai trò trong Discovery)* | Risk If Omitted *(Rủi ro nếu bỏ sót)* |
-| :--- | :--- | :--- | :--- |
-| **Executive Sponsor / Business Owner** | ROI, TCO, Time-to-Value, mục tiêu chiến lược | **Accountable (A)** — Chốt bài toán, ngân sách, ưu tiên | Dự án thiếu nguồn lực hoặc lệch KPI kinh doanh |
-| **Frontline End Users / SMEs** | Ma sát quy trình, tốc độ, độ tin cậy, quyền sửa tay | **Consulted (C)** — Cho bóng sát quy trình (shadowing) & dán nhãn ca biên | Xây ra công cụ "đẹp trên slide" nhưng nhân viên từ chối dùng |
-| **InfoSec & Privacy** | PII/PHI, AuthN/AuthZ, data residency, prompt injection | **Consulted / Veto Gate** — Khóa ràng buộc bảo mật cứng | Bị chặn triển khai ở vòng Security Review phút chót |
-| **Legal, Risk & Compliance** | Trách nhiệm pháp lý, lưu vết kiểm toán, quy định ngành (HIPAA/GDPR/SOC2) | **Consulted / Veto Gate** — Xác định mức tự động hóa & yêu cầu HITL | Phải đập bỏ kiến trúc tự động để thêm cổng duyệt thủ công |
-| **Data Owners & Platform/IT** | Quyền truy cập dữ liệu, chất lượng nguồn, API rate limit, schema | **Responsible / Consulted** — Xác nhận dữ liệu có thật và sạch không | Kẹt 3 tháng vì không có quyền đọc DB hoặc dữ liệu quá bẩn |
-| **SRE / Operations** | P95 latency, uptime, chi phí vận hành, on-call, rollback | **Consulted / Informed** — Chốt NFR, SLO và tiêu chí bàn giao | Đội vận hành từ chối tiếp nhận hệ thống khi ra mắt |
+| Stakeholder Group *(Nhóm liên quan)*   | Primary Concern *(Mối quan tâm chính)*                                   | Role in Discovery *(Vai trò trong Discovery)*                             | Risk If Omitted *(Rủi ro nếu bỏ sót)*                        |
+| :------------------------------------- | :----------------------------------------------------------------------- | :------------------------------------------------------------------------ | :----------------------------------------------------------- |
+| **Executive Sponsor / Business Owner** | ROI, TCO, Time-to-Value, mục tiêu chiến lược                             | **Accountable (A)** — Chốt bài toán, ngân sách, ưu tiên                   | Dự án thiếu nguồn lực hoặc lệch KPI kinh doanh               |
+| **Frontline End Users / SMEs**         | Ma sát quy trình, tốc độ, độ tin cậy, quyền sửa tay                      | **Consulted (C)** — Cho bóng sát quy trình (shadowing) & dán nhãn ca biên | Xây ra công cụ "đẹp trên slide" nhưng nhân viên từ chối dùng |
+| **InfoSec & Privacy**                  | PII/PHI, AuthN/AuthZ, data residency, prompt injection                   | **Consulted / Veto Gate** — Khóa ràng buộc bảo mật cứng                   | Bị chặn triển khai ở vòng Security Review phút chót          |
+| **Legal, Risk & Compliance**           | Trách nhiệm pháp lý, lưu vết kiểm toán, quy định ngành (HIPAA/GDPR/SOC2) | **Consulted / Veto Gate** — Xác định mức tự động hóa & yêu cầu HITL       | Phải đập bỏ kiến trúc tự động để thêm cổng duyệt thủ công    |
+| **Data Owners & Platform/IT**          | Quyền truy cập dữ liệu, chất lượng nguồn, API rate limit, schema         | **Responsible / Consulted** — Xác nhận dữ liệu có thật và sạch không      | Kẹt 3 tháng vì không có quyền đọc DB hoặc dữ liệu quá bẩn    |
+| **SRE / Operations**                   | P95 latency, uptime, chi phí vận hành, on-call, rollback                 | **Consulted / Informed** — Chốt NFR, SLO và tiêu chí bàn giao             | Đội vận hành từ chối tiếp nhận hệ thống khi ra mắt           |
 
 ---
 
