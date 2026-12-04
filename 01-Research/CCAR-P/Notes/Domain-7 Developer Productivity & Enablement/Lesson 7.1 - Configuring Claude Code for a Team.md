@@ -36,14 +36,14 @@ flowchart TD
 
 ### Bảng phân biệt các tệp cấu hình nhóm (Team Configuration Matrix)
 
-| File / Path | Commit to Git? | Owner | Purpose & Best Practice (Mục đích & Chuẩn thực hành) |
-| :--- | :-: | :--- | :--- |
-| **`managed-settings.json`** *(OS policy path)* | No *(MDM/IT)* | SecOps / Platform | Áp đặt **deny rules** không thể vượt qua (chặn lệnh/đường dẫn nhạy cảm, giới hạn danh sách MCP server, ép bật OTel telemetry, khóa permission mode). |
-| **`./CLAUDE.md`** *(hoặc `./.claude/CLAUDE.md`)* | **Yes** | Engineering Team | Ngắn gọn, có thể kiểm chứng: lệnh build/test/lint chuẩn, sơ đồ kiến trúc cấp cao, quy ước branch/PR. Có thể tách gọn bằng `@import` sang file tài liệu chuyên biệt. |
-| **`<subdir>/CLAUDE.md`** | **Yes** | Service/Domain Team | Chỉ chứa quy tắc đặc thù của module đó (vd: `services/billing/CLAUDE.md`). Chỉ nạp vào context khi Claude thực sự làm việc trong thư mục con → **chống Context Bloat** trong monorepo! |
-| **`.claude/settings.json`** | **Yes** | Engineering Team | Quyền `allow` / `ask` / `deny` dùng chung (vd: cho phép `npm test`, hỏi trước khi `git push`, cấm đọc `.env`), định nghĩa team **Hooks**. |
-| **`.claude/settings.local.json` & `CLAUDE.local.md`** | **No** *(gitignored)* | Individual Dev | Tùy chỉnh cá nhân trong repo (local DB port, test account, sở thích output) mà không làm bẩn lịch sử Git của team. |
-| **`.mcp.json`** | **Yes** | Engineering Team | Khai báo MCP servers dùng chung (Jira, GitHub, Sentry, staging docs). **Bắt buộc** dùng biến môi trường (`${VAR}`) hoặc OAuth — **tuyệt đối không hardcode secret!** |
+| File / Path                                           |    Commit to Git?     | Owner               | Purpose & Best Practice (Mục đích & Chuẩn thực hành)                                                                                                                                   |
+| :---------------------------------------------------- | :-------------------: | :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`managed-settings.json`** *(OS policy path)*        |     No *(MDM/IT)*     | SecOps / Platform   | Áp đặt **deny rules** không thể vượt qua (chặn lệnh/đường dẫn nhạy cảm, giới hạn danh sách MCP server, ép bật OTel telemetry, khóa permission mode).                                   |
+| **`./CLAUDE.md`** *(hoặc `./.claude/CLAUDE.md`)*      |        **Yes**        | Engineering Team    | Ngắn gọn, có thể kiểm chứng: lệnh build/test/lint chuẩn, sơ đồ kiến trúc cấp cao, quy ước branch/PR. Có thể tách gọn bằng `@import` sang file tài liệu chuyên biệt.                    |
+| **`<subdir>/CLAUDE.md`**                              |        **Yes**        | Service/Domain Team | Chỉ chứa quy tắc đặc thù của module đó (vd: `services/billing/CLAUDE.md`). Chỉ nạp vào context khi Claude thực sự làm việc trong thư mục con → **chống Context Bloat** trong monorepo! |
+| **`.claude/settings.json`**                           |        **Yes**        | Engineering Team    | Quyền `allow` / `ask` / `deny` dùng chung (vd: cho phép `npm test`, hỏi trước khi `git push`, cấm đọc `.env`), định nghĩa team **Hooks**.                                              |
+| **`.claude/settings.local.json` & `CLAUDE.local.md`** | **No** *(gitignored)* | Individual Dev      | Tùy chỉnh cá nhân trong repo (local DB port, test account, sở thích output) mà không làm bẩn lịch sử Git của team.                                                                     |
+| **`.mcp.json`**                                       |        **Yes**        | Engineering Team    | Khai báo MCP servers dùng chung (Jira, GitHub, Sentry, staging docs). **Bắt buộc** dùng biến môi trường (`${VAR}`) hoặc OAuth — **tuyệt đối không hardcode secret!**                   |
 
 > [!tip] Lean `CLAUDE.md` Rule — Nguyên tắc Giữ `CLAUDE.md` Gọn & Sắc
 > - Chỉ viết những gì Claude **không thể tự suy ra nhanh từ code** (lệnh chạy test đúng flag, quy tắc nghiệp vụ ngầm, bẫy môi trường, ranh giới kiến trúc).
@@ -55,12 +55,12 @@ flowchart TD
 
 Đây là ranh giới kiến trúc quan trọng bậc nhất của Domain 7 (nối tiếp nguyên lý *"Prompts guide; Code enforces"* từ Domain 2 & 5):
 
-| Criterion (Tiêu chí) | `CLAUDE.md` Instructions | Claude Code **Hooks** |
-| :--- | :--- | :--- |
-| **Execution Nature** | **Probabilistic (Xác suất)** — đi qua LLM attention | **Deterministic (Tất định 100%)** — chạy script/shell ngoài LLM |
-| **Guarantee under long context / injection** | Có thể bị quên ở turn 20 hoặc bị prompt injection vượt qua | **Không thể bị LLM bỏ qua** — chạy ở tầng runtime theo sự kiện vòng đời |
-| **Ideal Use Cases** | Quy ước đặt tên, kiến trúc ưu tiên, cách viết commit message, hướng dẫn lệnh test | **Chặn cứng** sửa `.env`/migrations/production IaC, chặn `rm -rf`/`--force`, quét secret, **tự động format/lint** sau mỗi lần sửa file |
-| **Cost & Latency** | Tiêu tốn input token ở mọi lượt gọi | Không tốn token suy luận; chạy nhanh (≤ vài giây nếu viết đúng phạm vi) |
+| Criterion (Tiêu chí)                         | `CLAUDE.md` Instructions                                                          | Claude Code **Hooks**                                                                                                                  |
+| :------------------------------------------- | :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| **Execution Nature**                         | **Probabilistic (Xác suất)** — đi qua LLM attention                               | **Deterministic (Tất định 100%)** — chạy script/shell ngoài LLM                                                                        |
+| **Guarantee under long context / injection** | Có thể bị quên ở turn 20 hoặc bị prompt injection vượt qua                        | **Không thể bị LLM bỏ qua** — chạy ở tầng runtime theo sự kiện vòng đời                                                                |
+| **Ideal Use Cases**                          | Quy ước đặt tên, kiến trúc ưu tiên, cách viết commit message, hướng dẫn lệnh test | **Chặn cứng** sửa `.env`/migrations/production IaC, chặn `rm -rf`/`--force`, quét secret, **tự động format/lint** sau mỗi lần sửa file |
+| **Cost & Latency**                           | Tiêu tốn input token ở mọi lượt gọi                                               | Không tốn token suy luận; chạy nhanh (≤ vài giây nếu viết đúng phạm vi)                                                                |
 
 ### Lifecycle Hook Events & Exit Code Semantics — Các Điểm Chặn Vòng đời
 
