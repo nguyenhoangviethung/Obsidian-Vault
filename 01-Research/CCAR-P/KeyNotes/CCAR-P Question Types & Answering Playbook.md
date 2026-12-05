@@ -205,7 +205,46 @@ tags:
 
 ---
 
-## 11. Checklist 3 Giây Trước Khi Bấm Submit Mỗi Câu
+## 11. Công thức Đọc-Hiểu Đề Tiếng Anh CCAR-P (4 Bước + 3 Bẫy Ngữ pháp)
+
+Khi gặp câu đề tiếng Anh ngắn nhưng đọc lên thấy "lú" *(VD: "After a model-version upgrade, grounded responses began including claims the retrieved source documents don't support. Which mitigation targets this failure mode most directly?")*, áp dụng đúng **4 bước** sau:
+
+### Bước 1 — Đọc CÂU HỎI CUỐI trước để chốt đích ngắm
+- Khoanh ngay đề đang hỏi **cái gì**:
+  - `targets this failure mode` $\rightarrow$ Tìm biện pháp **trị đúng lỗi vừa mô tả** (không trị thời điểm xảy ra).
+  - `isolate the root cause` $\rightarrow$ Tìm bước **điều tra** (chưa sửa).
+  - `must be done BEFORE [X]` $\rightarrow$ Tìm **đầu vào bắt buộc** của `[X]`.
+  - `justify [X] before [Y]` $\rightarrow$ Tìm **1 ý ủng hộ `[X]` + 1 ý chê `[Y]`**.
+
+### Bước 2 — Tách câu đề thành `[Bối cảnh]` vs. `[Sự cố thật]`
+- Các cụm bắt đầu bằng **`After...` / `During...` / `When...` / `In a...`** chỉ là **BỐI CẢNH** — rất hay được dùng làm **mồi nhử** sang đáp án nhiễu!
+  - *Ví dụ:* `After a model-version upgrade` chỉ là thời điểm lộ lỗi (mồi kéo sang đáp án *chấm adversarial mỗi lần nâng cấp*); **sự cố thật** nằm ở vế chính phía sau (*câu trả lời bắt đầu bịa thông tin ngoài tài liệu nguồn* $\rightarrow$ trị bằng *ép bám nguồn + trích dẫn + kiểm chứng*).
+
+### Bước 3 — Gỡ 2 bẫy ngữ pháp tiếng Anh kỹ thuật xuất hiện liên tục
+
+1. **Bẫy 1 — Mệnh đề quan hệ bị rút gọn mất chữ `that` (*Quy tắc tự chèn chữ `"MÀ"`*):**
+   - Hễ thấy **`[Danh từ 1] + [Danh từ 2] + [Động từ]`** đứng sát nhau $\rightarrow$ **tự chèn chữ `"MÀ"` (`that`) vào giữa** để không dịch nhầm danh từ thành động từ!
+   - *4 ví dụ thực tế trong bộ đề:*
+     - `claims` **[MÀ]** `the retrieved source documents don't support` $\rightarrow$ *các khẳng định **MÀ** tài liệu nguồn không chứng minh* (= ảo giác).
+     - `criteria` **[MÀ]** `it never evaluated` $\rightarrow$ *các tiêu chí **MÀ** trợ lý chưa từng đánh giá*.
+     - `generalizations about people` **[MÀ]** `the data doesn't support` $\rightarrow$ *các quy chụp về con người **MÀ** dữ liệu không chứng minh*.
+     - `bias` **[MÀ]** `the underwriters themselves introduced` $\rightarrow$ *thiên lệch **MÀ** chính người thẩm định tạo ra*.
+
+2. **Bẫy 2 — Cụm danh từ ghép dài (*Quy tắc dịch NGƯỢC từ cuối cụm về trước*):**
+   - Trong tiếng Anh kỹ thuật, **danh từ chính luôn đứng ở CUỐI cụm**; các từ đứng trước chỉ bổ nghĩa cho nó:
+     - `retrieved source documents` $\leftarrow$ *tài liệu* (`documents`) + *nguồn* (`source`) + *đã truy xuất* (`retrieved`).
+     - `source-supported content` $\leftarrow$ *nội dung* (`content`) + *được nguồn hỗ trợ* (`source-supported`).
+     - `tool-selection latency` $\leftarrow$ *độ trễ* (`latency`) của việc *chọn tool* (`tool-selection`).
+     - `approval-rate parity` $\leftarrow$ *sự ngang bằng* (`parity`) về *tỷ lệ duyệt* (`approval-rate`).
+
+### Bước 4 — Tóm đề thành 1 câu tiếng Việt 5–8 chữ TRƯỚC KHI nhìn A/B/C/D
+- Ví dụ sau Bước 1–3, tự dịch nhẩm trong đầu:
+  > **"Model bịa thông tin ngoài tài liệu $\rightarrow$ cách nào trị đúng lỗi này?"**
+- Lúc này mới đọc 4 đáp án A/B/C/D $\rightarrow$ đáp án đúng sẽ bật ra rõ ràng và bạn không bị cuốn theo các từ khóa mồi nhử ở phần bối cảnh!
+
+---
+
+## 12. Checklist 3 Giây Trước Khi Bấm Submit Mỗi Câu
 
 1. **Đọc lại câu hỏi cuối:** Đề hỏi cái **chặn được** hay cái **bỏ sót**? Hỏi bước **TRƯỚC (`BEFORE`)** hay bước **SAU**?
 2. **Kiểm tra dữ kiện gốc:** Đáp án mình chọn có bám thẳng vào dữ kiện đề nêu không, hay đang tự suy diễn (`may not`, `probably`, `sample size`)?
