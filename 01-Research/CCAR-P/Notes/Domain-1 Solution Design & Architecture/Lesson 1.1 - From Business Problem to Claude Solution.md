@@ -84,6 +84,15 @@ tags:
 
 ### Step 4 — Build Path (`HOW`: Hard Constraints First)
 
+**4 Tầng Build Path theo Quyền quản lý Runtime (*Who Owns the Loop & Runtime?*):**
+
+| Tầng Build Path | Ai chạy Agent Loop? | Ai quản lý Runtime / Sandbox? | Khi nào chọn? |
+| :--- | :---: | :---: | :--- |
+| **Claude.ai / Enterprise** *(Projects, Skills, Connectors)* | Anthropic | Anthropic | Nhân viên dùng trực tiếp, không cần nhúng vào app riêng. |
+| **Claude Managed Agents** *(Agents · Environments · Sessions · Events)* | Anthropic | Anthropic *(sandbox + durable session + crash recovery)* | Agent đa bước chạy nền/multi-tenant ở production, muốn *zero infra management* (không vướng yêu cầu tự host VPC/FedRAMP). |
+| **Claude Agent SDK** *(Python / TS)* | SDK chạy trong tiến trình của bạn | **Bạn tự host** *(VPC / container)* | Cần sẵn harness mạnh (*hooks, subagents, MCP, compaction*) nhưng phải tự host trong hạ tầng nội bộ. |
+| **Messages API** *(Direct / Bedrock / Vertex)* | **100% Bạn tự code** | **100% Bạn tự quản lý** | Deterministic Workflows, kiểm soát sát từng byte/latency, hoặc bắt buộc **Bedrock/Vertex** cho VPC / EU Residency / FedRAMP. |
+
 **Nguyên tắc "Phễu loại trừ 2 vòng" (*2-Round Elimination Funnel*):**
 - **Build Path** là tổ hợp quyết định kỹ thuật để xây hệ thống: *Hạ tầng* (Direct API vs. Bedrock/Vertex), *Kiến trúc* (Prompt đơn vs. Workflow vs. RAG vs. Agent), *Chế độ gọi* (Sync+Streaming vs. Batch), và *Lớp kiểm soát* (Prompt vs. Code Guardrails/HITL).
 - **Vòng 1 — Lọc bằng Hard Constraints trước:** Lấy từng ràng buộc cứng từ Step 1 làm bộ lọc. Phương án nào vi phạm **dù chỉ 1 điều kiện** $\rightarrow$ **loại ngay**, bất kể rẻ hơn hay "xịn" hơn.

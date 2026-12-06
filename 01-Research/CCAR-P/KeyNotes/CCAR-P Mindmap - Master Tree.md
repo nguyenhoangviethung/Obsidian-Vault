@@ -83,9 +83,22 @@ flowchart TD
     Q4 -->|"No"| STREAM["Synchronous + Streaming (SSE)<br/>+ Response/Prompt Cache + Circuit Breaker (1.2)"]
 ```
 
+### Decision Tree 1C — Chọn Tầng Runtime / Build Path Ownership (1.1)
+
+```mermaid
+flowchart TD
+    R["Ai sở hữu Agent Loop & Runtime? (1.1)"] --> Q1{"Cần nhúng vào ứng dụng/backend riêng?"}
+    Q1 -->|"No (Dùng trực tiếp nội bộ)"| CAI["Claude.ai / Claude for Enterprise<br/>(Projects · Skills · Connectors — Zero Code)"]
+    Q1 -->|"Yes"| Q2{"Là Workflow cố định / 1-shot HOẶC bắt buộc<br/>Bedrock/Vertex (VPC · EU Residency · FedRAMP)?"}
+    Q2 -->|"Yes"| MSG["Messages API (Direct / Bedrock / Vertex)<br/>100% BẠN tự quản loop, state & runtime"]
+    Q2 -->|"No (Agent tự chủ đa bước)"| Q3{"Muốn Anthropic lo trọn sandbox,<br/>durable session log & crash recovery (zero infra)?"}
+    Q3 -->|"Yes"| MGD["Claude Managed Agents<br/>(Agents · Environments · Sessions · Events)"]
+    Q3 -->|"No (Phải tự host trong VPC/container nội bộ)"| SDK["Claude Agent SDK (Python / TS)<br/>Harness có sẵn (hooks · subagents · compaction) chạy trong hạ tầng của bạn"]
+```
+
 ### Cây mục lục Domain 1 (`1.1` → `1.6`)
 - **[[Lesson 1.1 - From Business Problem to Claude Solution|1.1 From Business Problem to Claude Solution]]**
-  - 5 quyết định tuần tự: *Step 1 Problem (`WHY`: Baseline · Target · Constraints · Scope) → Step 2 Tasks (One Clear Test) → Step 3 Owners (Claude · Code · Specialized System · HITL) → Step 4 Build Path (Hard Constraints First) → Step 5 Falsifiable Success Criteria (Counter-Metrics)*
+  - 5 quyết định tuần tự: *Step 1 Problem (`WHY`: Baseline · Target · Constraints · Scope) → Step 2 Tasks (One Clear Test) → Step 3 Owners (Claude · Code · Specialized System · HITL) → Step 4 Build Path (Hard Constraints First · Runtime Tiers: Claude.ai / Managed Agents / Agent SDK / Messages API) → Step 5 Falsifiable Success Criteria (Counter-Metrics)*
 - **[[Lesson 1.2 - Designing the End-to-End Architecture|1.2 Designing the End-to-End Architecture]]**
   - 4 lớp kiểm soát quanh Claude: *Pre-Processing → Orchestration → Inference → Post-Processing*
   - Execution Modes: *Sync Non-Stream · Sync + Streaming (TTFT) · Async Queue · Message Batch API*

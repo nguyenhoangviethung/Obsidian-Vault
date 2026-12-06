@@ -90,7 +90,7 @@ tags:
   - [[Lesson 7.3 - Debugging Claude Code in Operations]]
 
 ### Core KeyNotes (`01-Research/CCAR-P/KeyNotes/`)
-- [[CCAR-P Mindmap - Master Tree]] — *Sơ đồ tư duy & 14 Decision Trees toàn bộ 7 Domain (1.1 → 7.3)*
+- [[CCAR-P Mindmap - Master Tree]] — *Sơ đồ tư duy & 15 Decision Trees toàn bộ 7 Domain (1.1 → 7.3)*
 - [[CCAR-P Question Types & Answering Playbook]] — *8 dạng câu hỏi CCAR-P, công thức giải & bẫy phòng thi*
 - [[CCAR-P Glossary - Core Terms]]
 
