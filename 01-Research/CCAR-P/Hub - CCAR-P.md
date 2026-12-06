@@ -95,6 +95,7 @@ tags:
 - [[CCAR-P Glossary - Core Terms]]
 
 ### Practice & Mock Exams (`01-Research/CCAR-P/Practice/`)
+- [[CCAR-P Decision Tree Drill - Set 03 (15 Câu Tương tác)]] — *15 câu tương tác checkbox phủ đủ 15 Decision Trees (7 Domains)*
 - [[CCAR-P Mock Exam Resources]]
 - [[CCAR-P Exam Traps & Anti-Patterns Cheatsheet]]
 - [[CCAR-P Sample Questions - Set 01]]
