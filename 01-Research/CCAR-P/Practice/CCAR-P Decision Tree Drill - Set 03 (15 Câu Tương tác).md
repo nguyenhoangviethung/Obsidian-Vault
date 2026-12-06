@@ -42,7 +42,7 @@ A fintech team wants to automate standard merchant dispute refunds. Every case f
 
 Which architecture best fits these requirements?
 - [ ] **A.** Deploy a single autonomous Claude agent with PostgreSQL, calculator, and payout tools, instructing it in the system prompt to request analyst sign-off above `$500`.
-- [ ] **B.** Build a deterministic workflow using Claude only for email classification and reply drafting, deterministic code for DB lookups and fee math, and a code-enforced HITL gate above `$500`.
+- [x] **B.** Build a deterministic workflow using Claude only for email classification and reply drafting, deterministic code for DB lookups and fee math, and a code-enforced HITL gate above `$500`.
 - [ ] **C.** Deploy three autonomous subagents (triage, math, and payout) coordinated by an Opus supervisor, setting temperature to `0` to guarantee exact fee calculations across every dispute.
 - [ ] **D.** Use a single Augmented LLM call with a detailed system prompt containing the dispute policy, fee formula, and few-shot refund examples so every case completes in one low-latency turn.
 
