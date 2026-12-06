@@ -61,7 +61,7 @@ A wealth-management portal lets clients chat live with a Claude advisor about po
 Which execution design satisfies both legal and latency requirements?
 - [ ] **A.** Stream tokens directly to the client UI via SSE for the lowest TTFT, running an async post-check that retracts and replaces the message if any fee figure mismatches the database.
 - [ ] **B.** Route live client questions through the Message Batch API with a 5-minute polling loop so compliance validators can audit fee percentages offline before returning responses.
-- [ ] **C.** Generate the full response server-side in non-streaming mode with Prompt Caching on the fee manual, validate every fee figure against the database in code, and only render after validation passes.
+- [x] **C.** Generate the full response server-side in non-streaming mode with Prompt Caching on the fee manual, validate every fee figure against the database in code, and only render after validation passes.
 - [ ] **D.** Buffer client questions inside an async Kafka queue and email validated answers 15 minutes later so rate limits never interrupt the database fee-verification workflow.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
@@ -79,7 +79,7 @@ Which Claude build path fits best?
 - [ ] **A.** Claude.ai Enterprise with shared Projects and Skills so engineers can paste staging logs manually without running any agent runtime inside the bank's network.
 - [ ] **B.** Claude Managed Agents so Anthropic hosts the sandboxed execution environments, durable session logs, and crash recovery outside the bank's VPC.
 - [ ] **C.** Raw stateless Messages API calls where the engineering team writes its own custom tool loop, hook dispatcher, subagent manager, and compaction engine from scratch.
-- [ ] **D.** Claude Agent SDK deployed inside containers in the bank's own VPC, leveraging the built-in agent harness (hooks, subagents, MCP, compaction) while keeping all execution internal.
+- [x] **D.** Claude Agent SDK deployed inside containers in the bank's own VPC, leveraging the built-in agent harness (hooks, subagents, MCP, compaction) while keeping all execution internal.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
 > **Đáp án đúng: D**
@@ -96,7 +96,7 @@ Which Claude build path fits best?
 A support-triage pipeline handles 80% straightforward routing queries and 20% ambiguous multi-policy escalations. Zero-shot prompting already achieves strong logic on routine tickets, but frequently invents non-standard JSON key names on three tricky billing edge cases. Leadership wants to fix schema consistency while controlling cost and latency.
 
 Which model and prompting strategy is most appropriate?
-- [ ] **A.** Use Model Routing to send routine queries to Haiku and complex escalations to Sonnet, adding 3–5 diverse few-shot examples anchored to exact JSON key names for the billing edge cases.
+- [x] **A.** Use Model Routing to send routine queries to Haiku and complex escalations to Sonnet, adding 3–5 diverse few-shot examples anchored to exact JSON key names for the billing edge cases.
 - [ ] **B.** Upgrade 100% of tickets to Claude Opus with Extended Thinking enabled at a high token budget so the flagship model infers internal JSON key conventions without adding prompt examples.
 - [ ] **C.** Keep every ticket on Haiku with zero-shot instructions, setting `temperature = 0` and appending bold warnings in the system prompt to forbid inventing any non-standard JSON keys.
 - [ ] **D.** Run Chain-of-Thought reasoning by default on every single routine and complex ticket, switching all traffic to Opus during peak hours to eliminate schema naming drift completely.
@@ -114,7 +114,7 @@ A legal research assistant analyzes 60,000-token merger filings. Attorneys ask ~
 
 Which combination of decisions is most appropriate?
 - [ ] **A.** Summarize each 60k-token filing into a 3,000-token brief at upload time and point the API to the floating `-latest` Sonnet alias so accuracy automatically improves over time.
-- [ ] **B.** Place the static tools, system prompt, and 60k-token filing at the front with Prompt Caching breakpoints, keep dynamic user questions at the end, and pin an exact model Snapshot ID.
+- [x] **B.** Place the static tools, system prompt, and 60k-token filing at the front with Prompt Caching breakpoints, keep dynamic user questions at the end, and pin an exact model Snapshot ID.
 - [ ] **C.** Split each filing into fixed-size 500-token chunks in a vector database, retrieve `top_k = 5` passages per question, and lower `temperature` to `0` to guarantee zero missed cross-references.
 - [ ] **D.** Upgrade every query to Claude Opus with Extended Thinking enabled by default and prepend each request's timestamp to the system prompt to support audit traceability.
 
@@ -135,9 +135,9 @@ An enterprise plans to connect four different Claude applications (web copilot, 
 Which TWO architectural decisions address both standardization and the authorization gap? *(Choose TWO.)*
 - [ ] **A.** Package the CRM access logic as a portable Claude Skill so each application executes live SQL queries directly inside its static markdown instructions.
 - [ ] **B.** Deploy a dedicated Agent-to-Agent (A2A) mesh between the four apps while keeping the shared admin service account encrypted inside a server-side secret vault.
-- [ ] **C.** Expose the CRM and billing capabilities through standardized MCP servers with least-privilege, read/write-separated tool definitions shared across all four Claude apps.
+- [x] **C.** Expose the CRM and billing capabilities through standardized MCP servers with least-privilege, read/write-separated tool definitions shared across all four Claude apps.
 - [ ] **D.** Instruct Claude in the system prompt to verify each user's corporate role string before returning any executive compensation fields from the shared CRM connection.
-- [ ] **E.** Replace the shared admin token with per-user OAuth On-Behalf-Of (OBO) identity propagation so backend tools enforce each caller's own permissions deterministically.
+- [x] **E.** Replace the shared admin token with per-user OAuth On-Behalf-Of (OBO) identity propagation so backend tools enforce each caller's own permissions deterministically.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
 > **Đáp án đúng: C và E**
@@ -155,7 +155,7 @@ Which retrieval architecture best solves both accuracy and tenant isolation?
 - [ ] **A.** Use dense vector search alone with `top_k = 30` across a single global index, then instruct Claude in the system prompt to ignore chunks belonging to other tenants.
 - [ ] **B.** Run BM25 keyword search alone on full unchunked manuals, applying a post-generation regex filter to redact any Tenant A part numbers that appear in Tenant B's reply.
 - [ ] **C.** Load all manuals for both tenants into Claude's extended context window with Prompt Caching and tag each manual with an XML `<tenant>` attribute for runtime filtering.
-- [ ] **D.** Enforce deterministic Pre-Retrieval ACL metadata filtering by `tenant_id`, then run Hybrid Search (BM25 + Dense Vector + RRF) followed by a Cross-Encoder Reranker to select top chunks.
+- [x] **D.** Enforce deterministic Pre-Retrieval ACL metadata filtering by `tenant_id`, then run Hybrid Search (BM25 + Dense Vector + RRF) followed by a Cross-Encoder Reranker to select top chunks.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
 > **Đáp án đúng: D**
@@ -170,7 +170,7 @@ Which retrieval architecture best solves both accuracy and tenant isolation?
 A customer-service agent handling 1 million requests/day currently runs at `P95 = 6.2s` (SLA `< 3.5s`). Profiling shows `3.0s` comes from calling three independent backend tools sequentially and `1.4s` comes from re-processing a static 12,000-token policy prefix on every turn. Operations also needs trace visibility into intermittent tool loops without storing customer PII or exploding observability storage costs.
 
 Which combined optimization and telemetry design is best?
-- [ ] **A.** Execute the three independent tool calls in parallel, enable Prompt Caching on the static policy prefix, and export PII-scrubbed traces asynchronously via OTel using Tail-Based Sampling.
+- [x] **A.** Execute the three independent tool calls in parallel, enable Prompt Caching on the static policy prefix, and export PII-scrubbed traces asynchronously via OTel using Tail-Based Sampling.
 - [ ] **B.** Switch the agent immediately to Haiku, drop the policy prefix to 1,000 tokens, and synchronously write 100% of raw unredacted traces to disk before returning each user response.
 - [ ] **C.** Keep the three tool calls sequential to preserve ordering, disable all distributed tracing to save storage budget, and move the live customer chat onto the Message Batch API.
 - [ ] **D.** Use Head-Based Sampling at 1% for all requests including errors, double the RAG `top_k` for faster convergence, and rely on HTTP 200 status codes to monitor agent loop health.
