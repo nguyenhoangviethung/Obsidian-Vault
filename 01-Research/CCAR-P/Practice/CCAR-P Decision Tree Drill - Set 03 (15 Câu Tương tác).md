@@ -192,7 +192,7 @@ After HR uploaded a revised 2026 parental-leave policy PDF to SharePoint, employ
 Where is the root cause, and what is the right fix?
 - [ ] **A.** Layer 4 (Generation): upgrade the model to Claude Opus and add five few-shot examples demonstrating how to prioritize 2026 dates over 2024 dates in HR policy responses.
 - [ ] **B.** Layer 3 (Context Assembly): lower `temperature` to `0` and add a system prompt instruction commanding Claude to disregard any retrieved passages dated earlier than 2026.
-- [ ] **C.** Layer 1 (Ingestion & Indexing): fix incremental document sync and tombstone/remove superseded 2024 vectors, then add this policy-update case to the Golden Dataset regression suite.
+- [x] **C.** Layer 1 (Ingestion & Indexing): fix incremental document sync and tombstone/remove superseded 2024 vectors, then add this policy-update case to the Golden Dataset regression suite.
 - [ ] **D.** Layer 5 (Tool Orchestration): increase RAG `top_k` from 5 to 40 chunks per query so the retriever scans deeper into the vector store until newer HR documents appear.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
@@ -208,9 +208,9 @@ A retail bank has validated a new multi-turn Claude support prompt offline (pass
 
 Which TWO release and experimentation practices should you combine? *(Choose TWO.)*
 - [ ] **A.** Run a two-week Shadow Deployment and promote the new prompt once shadow logs show a higher self-service issue resolution rate among live banking customers.
-- [ ] **B.** Run a brief Shadow or Canary stage first to verify live P95 latency and operational error rates with bounded blast radius before broad customer exposure.
+- [x] **B.** Run a brief Shadow or Canary stage first to verify live P95 latency and operational error rates with bounded blast radius before broad customer exposure.
 - [ ] **C.** Route each individual chat turn randomly (`50/50`) between Control and Treatment, stopping the test after 24 hours if Treatment leads by `+3%` across 150 messages.
-- [ ] **D.** Run a Live A/B Test using sticky session/user bucketing, a pre-calculated sample size over a full weekly cycle, and automatic rollback if latency or safety guardrails breach.
+- [x] **D.** Run a Live A/B Test using sticky session/user bucketing, a pre-calculated sample size over a full weekly cycle, and automatic rollback if latency or safety guardrails breach.
 - [ ] **E.** Bundle a simultaneous switch from Sonnet to Haiku and a new chunking strategy into the same A/B variant so the bank saves time by testing all three upgrades at once.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
@@ -228,7 +228,7 @@ Which TWO release and experimentation practices should you combine? *(Choose TWO
 A corporate treasury assistant prepares international wire transfers. Transfers over `$5,000` are irreversible and high-risk. The system includes an external sanctions-screening guardrail service that occasionally times out during peak banking hours, and reviewers recently started approving queues too quickly without checking underlying invoices.
 
 Which governance design addresses all three risks?
-- [ ] **A.** Enforce Fail-Closed on the sanctions guardrail, require Pre-Execution HITL with a concise evidence package for wires above `$5,000`, and run honeypot seeded-error audits to deter rubber-stamping.
+- [x] **A.** Enforce Fail-Closed on the sanctions guardrail, require Pre-Execution HITL with a concise evidence package for wires above `$5,000`, and run honeypot seeded-error audits to deter rubber-stamping.
 - [ ] **B.** Configure Fail-Open on the sanctions guardrail to protect uptime, let Claude auto-execute wires above `$5,000` at `temperature = 0`, and audit a 2% sample weekly after settlement.
 - [ ] **C.** Route 100% of all routine and high-value wire requests to human reviewers without risk tiering so reviewers examine every transaction equally and never miss a sanctions violation.
 - [ ] **D.** Move sanctions verification into the Claude system prompt so timeouts never occur, and show reviewers only Claude's final "Recommended: Approve" badge to accelerate queue throughput.
@@ -249,7 +249,7 @@ Which revision brings the architecture into full HIPAA compliance?
 - [ ] **A.** Keep the third-party tracing SaaS using TLS 1.3 and AES-256 encryption at rest, and instruct Claude in the system prompt never to repeat patient names or MRNs in its summaries.
 - [ ] **B.** Switch from Amazon Bedrock to the public commercial Claude API with Zero Data Retention (ZDR), relying on ZDR to waive BAA requirements for both the model and the tracing SaaS.
 - [ ] **C.** Disable all application logging, telemetry, and access audit trails across the clinical copilot so zero patient health information can ever leave the primary EHR database.
-- [ ] **D.** Tokenize patient identifiers at a server gateway before Bedrock with deterministic post-merge, and replace the non-BAA SaaS with BAA-covered VPC telemetry or zero-PHI metadata audit logs.
+- [x] **D.** Tokenize patient identifiers at a server gateway before Bedrock with deterministic post-merge, and replace the non-BAA SaaS with BAA-covered VPC telemetry or zero-PHI metadata audit logs.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
 > **Đáp án đúng: D**
@@ -266,11 +266,11 @@ Which revision brings the architecture into full HIPAA compliance?
 An enterprise sponsor demands a contractual SLA guaranteeing **99.99% availability** and **0% hallucinations** for a live legal-research assistant running on a single-region Claude endpoint whose upstream provider SLA is **99.9%**. Meanwhile, Anthropic announces that the pinned Claude model snapshot will be deprecated in 90 days.
 
 Which TWO architectural and lifecycle actions should you take? *(Choose TWO.)*
-- [ ] **A.** Decline impossible SLAs in an ADR, propose measurable SLOs with an Error Budget, and add Graceful Degradation or multi-region failover if higher uptime is required.
+- [x] **A.** Decline impossible SLAs in an ADR, propose measurable SLOs with an Error Budget, and add Graceful Degradation or multi-region failover if higher uptime is required.
 - [ ] **B.** Sign both the 99.99% availability and 0% hallucination SLAs to close the deal, quietly adding a secondary backup model behind the scenes without documenting residual risks in the ADR.
 - [ ] **C.** Switch the production configuration to a floating `-latest` model alias before the 90-day sunset so Anthropic upgrades the assistant automatically without requiring offline regression tests.
 - [ ] **D.** Keep the single-region endpoint unchanged because adding exponential backoff with jitter alone raises composite availability from 99.9% to 99.99% during full regional provider outages.
-- [ ] **E.** Follow a staged migration playbook: inventory pinned IDs, run offline regression and safety evals, inspect behavioral shifts, recalibrate prompts, and roll out via Shadow/Canary with rollback.
+- [x] **E.** Follow a staged migration playbook: inventory pinned IDs, run offline regression and safety evals, inspect behavioral shifts, recalibrate prompts, and roll out via Shadow/Canary with rollback.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
 > **Đáp án đúng: A và E**
@@ -291,7 +291,7 @@ A 120-engineer organization rolling out Claude Code wants to enforce three stand
 Which configuration combination satisfies all three requirements?
 - [ ] **A.** Consolidate all three standards—OTel environment flags, the `migrations/` edit ban, and every microservice build convention—into a single 2,000-line root `CLAUDE.md` file committed to Git.
 - [ ] **B.** Configure `.claude/settings.local.json` on each developer laptop for OTel and permission locks, and use a `PostToolUse` hook to revert edits after `migrations/` files have been modified.
-- [ ] **C.** Enforce OTel and permission locks via MDM `managed-settings.json`, block `migrations/` with a `PreToolUse` hook returning exit `2` + `stderr`, and split lean `CLAUDE.md` by subdirectory.
+- [x] **C.** Enforce OTel and permission locks via MDM `managed-settings.json`, block `migrations/` with a `PreToolUse` hook returning exit `2` + `stderr`, and split lean `CLAUDE.md` by subdirectory.
 - [ ] **D.** Create a custom slash command `/safe-edit` that reminds Claude to check `migrations/` before writing files, and ask developers voluntarily to keep `CLAUDE_CODE_ENABLE_TELEMETRY=1` in their shell profiles.
 
 > [!success]- Đáp án & Đường đi Decision Tree (Bấm để mở)
@@ -308,7 +308,7 @@ After rolling out Claude Code and a nightly headless autofix CI job (`claude -p`
 
 Which remediation plan fixes all three operational failures properly?
 - [ ] **A.** Move the full integration test suite from `PostToolUse` to `PreToolUse`, increase the CI job timeout to 6 hours so retries eventually succeed, and instruct Claude in `CLAUDE.md` not to log proprietary code.
-- [ ] **B.** Keep `PostToolUse` to fast single-file linting and move full tests to `Stop`/CI, add a DB preflight check with `--max-turns` and `--max-budget-usd` caps, and disable raw prompt/code payload logging while keeping OTel metrics enabled.
+- [x] **B.** Keep `PostToolUse` to fast single-file linting and move full tests to `Stop`/CI, add a DB preflight check with `--max-turns` and `--max-budget-usd` caps, and disable raw prompt/code payload logging while keeping OTel metrics enabled.
 - [ ] **C.** Enable `--dangerously-skip-permissions` on developer laptops and CI runners to eliminate hook stalls, switch the nightly job to Opus for faster convergence, and shut off OpenTelemetry completely in Datadog.
 - [ ] **D.** Run `/compact` automatically via a `UserPromptSubmit` hook before turn 1 on every session, remove all hooks from `.claude/settings.json`, and allow the CI job to auto-merge fixes directly into `main`.
 

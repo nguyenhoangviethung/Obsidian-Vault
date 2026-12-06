@@ -244,7 +244,111 @@ Khi gặp câu đề tiếng Anh ngắn nhưng đọc lên thấy "lú" *(VD: "A
 
 ---
 
-## 12. Checklist 3 Giây Trước Khi Bấm Submit Mỗi Câu
+## 12. Bộ Từ vựng Tiếng Anh Thường Xuyên Xuất hiện trong Đề thi CCAR-P
+
+Khác với [[CCAR-P Glossary - Core Terms|Glossary]] (giải thích khái niệm kỹ thuật), bảng này gom **các từ tiếng Anh phổ thông/học thuật** thường xuất hiện trong đề và đáp án — **hiểu lệch 1 từ này là chọn ngược đáp án ngay!**
+
+### A. Động từ hành động & lệnh hỏi (*Verbs*)
+
+| Từ vựng | Nghĩa chuẩn trong đề CCAR-P | Ngữ cảnh / Bẫy hay gặp |
+| :--- | :--- | :--- |
+| **`mitigate` / `remediate`** | Giảm thiểu rủi ro / Khắc phục tận gốc | *"Which mitigation targets this failure mode?"* |
+| **`address`** | Giải quyết trực diện đúng vấn đề | *"directly address these findings"* (khớp 1–1, loại ý lạc đề) |
+| **`isolate`** | Cô lập / Tách riêng | *isolate the root cause* (điều tra); *isolate untrusted content* (bọc XML) |
+| **`enforce`** vs. **`instruct`** | **Ép buộc cứng 100%** (Code/Policy) vs. **Nhắc mềm** (Prompt) | Đề đòi *enforce* $\rightarrow$ **KHÔNG** chọn đáp án chỉ *instruct in system prompt* |
+| **`override`** | Ghi đè / Gạt bỏ quyết định | Chuyên gia *override* gợi ý AI; dev không thể *override* `managed-settings.json` |
+| **`persist`** | Lưu trữ lâu dài xuống DB / đĩa | *persisting validated records to system of record* = **Post-Processing** |
+| **`redact` / `scrub` / `tokenize`** | Che / Xóa sạch / Thay bằng mã ẩn danh | Xử lý PII/PHI trước khi gửi model hoặc trước khi ghi log |
+| **`abstain`** | Từ chối trả lời khi thiếu căn cứ | *permission to abstain* = cho phép nói *"Tôi không đủ thông tin"* |
+| **`retract`** | Thu hồi lại sau khi đã lỡ hiện/gửi | Bẫy Streaming: *retract after display* vẫn vi phạm cấm hiện *"even transiently"* |
+| **`waive`** | Miễn trừ nghĩa vụ pháp lý | Bẫy HIPAA: *ZDR does NOT waive BAA obligations* |
+| **`supersede`** | Thay thế bản cũ (làm bản cũ hết hiệu lực) | *superseded 2024 policy* (cần tombstone/xóa khỏi vector index); *ADR supersedes* |
+| **`deprecate` / `sunset`** | Ngừng hỗ trợ / Khai tử dần | *model deprecation / sunset dates* $\rightarrow$ chạy *6-Step Migration* |
+| **`constrain` / `anchor`** | Ràng buộc chặt / Neo cố định | *constrain to source-supported content*; *anchor JSON field names* |
+| **`recalibrate`** | Hiệu chỉnh lại cho khớp chuẩn | *recalibrate prompts/thresholds* sau khi soi behavioral shifts của model mới |
+| **`surface`** | Đẩy lên / Trả về kết quả truy xuất | *retriever never surfaced the 2026 doc* = lỗi Ingestion/Retrieval |
+| **`propagate`** | Truyền tiếp xuyên suốt các tầng | *propagate per-user OAuth identity (OBO)* chống *Confused Deputy* |
+| **`attribute`** | Quy kết / Gắn rõ nguồn gốc hoặc chủ thể | *actor attribution* (gắn `user_id` vào log); *version-attributed scoring* |
+| **`deter`** | Ngăn chặn / Răn đe | *honeypot audits to deter rubber-stamping* (chống duyệt ẩu HITL) |
+
+### B. Tính từ & Trạng từ "chứa Ràng buộc Cứng / Bẫy" (*Adjectives & Adverbs*)
+
+| Từ vựng                                        | Nghĩa chuẩn                                     | Ý nghĩa khi loại trừ đáp án                                                              |
+| :--------------------------------------------- | :---------------------------------------------- | :--------------------------------------------------------------------------------------- |
+| **`deterministic`** vs. **`probabilistic`**    | **Tất định 100%** (Code) vs. **Xác suất** (LLM) | Toán, RBAC, PII, HITL gate phải **deterministic**                                        |
+| **`transiently`**                              | Thoáng qua (dù chỉ 0.1 giây)                    | *"even transiently"* $\rightarrow$ **CẤM Streaming**, phải Buffer + Post-Check           |
+| **`irreversible`** vs. **`reversible`**        | **Không đảo ngược được** vs. Hoàn tác được      | Chuyển tiền, xóa dữ liệu, gửi khách = *irreversible* $\rightarrow$ bắt buộc **HITL**     |
+| **`infeasible`**                               | Bất khả thi về quy mô / chi phí                 | *reviewing 100% is infeasible* $\rightarrow$ chọn **Risk-stratified sampling**           |
+| **`ephemeral`**                                | Ngắn hạn, dùng 1 lần rồi hủy                    | *ephemeral sandboxed runner* cho `claude -p` trong CI/CD                                 |
+| **`immutable`**                                | Bất biến (chỉ ghi thêm, cấm sửa/xóa)            | *immutable audit log*, *immutable constraint header*                                     |
+| **`unredacted` / `raw`**                       | Nguyên bản thô, chưa che lọc                    | *raw PII/PHI*, *unredacted prompts* $\rightarrow$ cờ đỏ rò rỉ dữ liệu                    |
+| **`untrusted`**                                | Không đáng tin cậy                              | Input user, email, trang web, RAG docs, PR từ fork ngoài                                 |
+| **`stale` / `outdated`**                       | Cũ, hết hạn, không còn khớp thực tế             | *stale index / zombie docs* (lỗi Layer 1 Ingestion)                                      |
+| **`intermittent`**                             | Chập chờn, thi thoảng mới xảy ra                | *intermittent tool loops* $\rightarrow$ cần **Tail-Based Sampling** (không dùng Head 1%) |
+| **`arbitrary`**                                | Tùy ý, không giới hạn                           | *arbitrary bash / code execution* = dấu hiệu **Over-Privileged Tool**                    |
+| **`mandatory` / `strict`** vs. **`voluntary`** | **Bắt buộc cứng** vs. **Tự nguyện**             | Yêu cầu bảo mật/OTel không bao giờ chọn phương án *voluntary*                            |
+| **`standalone`** / **`portable`**              | Đứng độc lập đủ nghĩa / Di động đa nơi          | *standalone query* (Query Rewriting); *portable* (**Claude Skill**)                      |
+| **`parity`**                                   | Sự ngang bằng / Đồng nhất                       | *approval-rate parity ≠ error-rate parity*; *dev/prod parity*                            |
+| **`disaggregated` / `sliced by`**              | Tách lát cắt theo từng nhóm nhỏ                 | Phát hiện tụt điểm ở 1 ngôn ngữ/nhóm bị trung bình tổng che giấu                         |
+
+### C. Danh từ chỉ Lỗi, Rủi ro & Hệ quả (*Failure & Risk Nouns*)
+
+| Từ vựng | Nghĩa chuẩn | Ghi chú dễ dịch nhầm |
+| :--- | :--- | :--- |
+| **`claim`** *(Danh từ!)* | Khẳng định / Thông tin model nêu ra | **Rất hay dịch nhầm thành động từ!** (*claims docs don't support* = thông tin bịa) |
+| **`failure mode`** | Dạng lỗi / Kiểu hỏng đặc thù | Đề hỏi trị *this failure mode* $\rightarrow$ trị đúng bản chất lỗi, không trị thời điểm |
+| **`blast radius`** | Phạm vi ảnh hưởng / thiệt hại khi nổ lỗi | Luôn thu hẹp bằng Least Privilege, Sandbox, Canary, HITL |
+| **`regression`** | Hồi quy / Đi lùi (sửa mới làm hỏng cũ) | Khóa bằng *Regression Suite* chạy tự động trong CI/CD |
+| **`drift` / `silent degradation`** | Trôi lệch / Tụt chất lượng âm thầm | API vẫn `HTTP 200` nhưng chất lượng giảm $\rightarrow$ bắt bằng *Eval + OTel* |
+| **`truncation`** | Bị cắt cụt giữa chừng | Do chạm trần `max_tokens` (`stop_reason = "max_tokens"`) |
+| **`exfiltration` / `egress`** | Tuồn dữ liệu ra ngoài / Luồng mạng đi ra | Chặn bằng *Outbound Tool Allowlist + Egress Filtering* |
+| **`confounding`** | Nhiễu biến (đổi nhiều thứ cùng lúc) | Không biết biến nào làm tăng/giảm điểm $\rightarrow$ phải **cô lập 1 biến** |
+| **`discrepancy` / `mismatch`** | Sự sai lệch / Không khớp | *0% payout math discrepancies*; *fee figure mismatches DB* |
+| **`scope gap`** | Lỗ hổng phạm vi | Hệ thống thiếu dữ liệu/tiêu chí đầu vào cho bài toán thật |
+| **`overhead`** | Chi phí / Độ trễ phụ trội | *tool schema overhead* (phình context vì quá nhiều tool MCP) |
+| **`residual risk`** | Rủi ro tồn dư (còn lại sau khi giảm thiểu) | Phải công khai trong **ADR** & có *Acceptance Owner* ký duyệt |
+
+### D. Từ nối "Lật kèo & Báo hiệu Bẫy" trong Câu Đề (*Signal Connectors*)
+
+| Từ nối xuất hiện | Tín hiệu cảnh báo ngay lập tức |
+| :--- | :--- |
+| **`After...` / `During...` / `When...`** *(đầu câu)* | Thường chỉ là **bối cảnh/thời điểm** — đừng để nó dụ chọn đáp án mồi! |
+| **`yet` / `however` / `despite` / `even though` / `while`** | **ĐIỂM LẬT KÈO!** Lỗi thật hoặc ràng buộc quyết định gần như luôn nằm **ngay sau** các từ này! |
+| **`instead of` / `rather than` / `before adding`** | Đề ép **so sánh 2 hướng** (chọn cái trước, phản biện cái sau). |
+| **`never` / `without` / `regardless of` / `even transiently`** | **Hard Constraint** — bất kỳ đáp án nào vi phạm là loại thẳng tay. |
+| **`may not` / `probably` / `might`** *(trong ĐÁP ÁN)* | **Cờ đỏ suy diễn ngoài đề** — kiểm tra xem đề có thực sự nói tới không! |
+| **`always` / `by default for every` / `guarantees 100%`** *(trong ĐÁP ÁN)* | **Cờ đỏ tuyệt đối hóa** — gần như luôn sai với hệ thống LLM xác suất. |
+
+### E. Từ điển "Từ Đồng nghĩa Khó" (*Đề thi né từ gốc → Dịch ngay về Khái niệm lõi*)
+
+Đề thi CCAR-P thật **hiếm khi viết thẳng từ khóa sách giáo khoa** (như *Hallucination, Bias, HITL, Rubber-Stamping*) mà cố tình diễn giải bằng từ đồng nghĩa học thuật/doanh nghiệp khó hơn. Gặp cột trái $\rightarrow$ dịch ngay sang cột phải:
+
+| Đề thi viết kiểu đồng nghĩa khó *(Paraphrase)*                                                              | Thực chất chính là khái niệm gốc                             |
+| :---------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------- |
+| `claims source docs don't support` · `ungrounded assertions` · `fabricated details` · `confabulation`       | **Hallucination** *(Ảo giác)*                                |
+| `unsupported generalizations about people` · `disparate impact` · `demographic disparity` · `proxy leakage` | **Bias / Fairness Violation** *(Thiên lệch / Định kiến)*     |
+| `gives in to a persistent/pushy user` · `defers to user pressure against policy`                            | **Sycophancy** *(A dua / Mềm lòng)*                          |
+| `assertive tone despite errors` · `high stated confidence on wrong answers` · `uncalibrated certainty`      | **Overconfidence / Miscalibration** *(Tự tin thái quá)*      |
+| `human sign-off` · `analyst approval` · `meaningful human oversight` · `human accountability`               | **HITL** *(Human-in-the-Loop)*                               |
+| `approval fatigue` · `perfunctory review` · `uncritical sign-off` · `blind acceptance`                      | **Rubber-Stamping** *(Duyệt ẩu)*                             |
+| `programmatic enforcement` · `server-side validation` · `hard limit` · `rule-based gate`                    | **Deterministic Code Guardrail** *(Rào chắn bằng code)*      |
+| `adversarial instructions in retrieved content` · `instruction hijacking` · `untrusted payload override`    | **Indirect Prompt Injection** *(Tiêm lệnh gián tiếp)*        |
+| `shared service account beyond caller's rights` · `ambient authority` · `privilege escalation via agent`    | **Confused Deputy Problem** *(Đại diện bị lừa)*              |
+| `excessive agency` · `broad/wildcard scopes` · `unconstrained tool surface`                                 | **Over-Privileged Tool Config** *(Tool quá quyền)*           |
+| `unauthorized outbound transmission` · `unapproved egress` · `leaking data via external calls`              | **Data Exfiltration** *(Tuồn dữ liệu ra ngoài)*              |
+| `context dilution` · `payload inflation` · `attention degradation on long turns` · `signal-to-noise drop`   | **Context Bloat / Lost in the Middle** *(Phình ngữ cảnh)*    |
+| `rolling summarization` · `structured state condensation` · `history distillation`                          | **Context Compaction** *(Nén lịch sử)*                       |
+| `safe fallback` · `reduced-functionality mode` · `non-LLM backup path` · `resilient failover`               | **Graceful Degradation** *(Hạ cấp êm)*                       |
+| `synchronized retry burst` · `simultaneous client retries` · `compounding congestion`                       | **Thundering Herd / Retry Storm** *(Cần Backoff + Jitter)*   |
+| `unobserved quality decay` · `gradual behavioral shift` · `regression masked by HTTP 200`                   | **Silent Quality Drift** *(Tụt chất lượng âm thầm)*          |
+| `bundled changes` · `entangled effects` · `inability to attribute lift`                                     | **Confounding Variables** *(Nhiễu biến — cần cô lập 1 biến)* |
+| `brittle tuning` · `memorizing dev examples` · `degrades on unseen/held-out queries`                        | **Prompt Overfitting** *(Học tủ prompt)*                     |
+| `superseded records` · `orphaned embeddings` · `unpruned outdated chunks`                                   | **Zombie / Stale Docs** *(Thiếu Tombstoning ở Layer 1)*      |
+| `data minimization` · `stripping identifiers pre-inference` · `pseudonymization`                            | **Minimum Necessary / PII-PHI Tokenization** *(HIPAA/GDPR)*  |
+
+---
+
+## 13. Checklist 3 Giây Trước Khi Bấm Submit Mỗi Câu
 
 1. **Đọc lại câu hỏi cuối:** Đề hỏi cái **chặn được** hay cái **bỏ sót**? Hỏi bước **TRƯỚC (`BEFORE`)** hay bước **SAU**?
 2. **Kiểm tra dữ kiện gốc:** Đáp án mình chọn có bám thẳng vào dữ kiện đề nêu không, hay đang tự suy diễn (`may not`, `probably`, `sample size`)?
@@ -254,6 +358,7 @@ Khi gặp câu đề tiếng Anh ngắn nhưng đọc lên thấy "lú" *(VD: "A
 
 ## Liên kết nhanh
 - Hub chính: [[Hub - CCAR-P]]
-- Sơ đồ tư duy & 14 Decision Trees: [[CCAR-P Mindmap - Master Tree]]
+- Sơ đồ tư duy & 15 Decision Trees: [[CCAR-P Mindmap - Master Tree]]
+- Bộ đề tương tác 15 Decision Trees: [[CCAR-P Decision Tree Drill - Set 03 (15 Câu Tương tác)]]
 - Thuật ngữ cốt lõi: [[CCAR-P Glossary - Core Terms]]
 - Tổng hợp bẫy kiến trúc: [[CCAR-P Exam Traps & Anti-Patterns Cheatsheet]]
